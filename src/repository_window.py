@@ -8,7 +8,7 @@ from manager import Problem,token,NO_INSTALL
 from profile_dialog import Modal,dialog_styles,GREEN,WHITE,INK,MUTED,RED
 from repository import Storage,configure,refresh
 from settings_window import switch_image
-from presets import PRESETS
+from presets import stocked_presets
 import nexus_add
 import packs
 import s3_credentials
@@ -105,7 +105,7 @@ class Warehouse(Sheet):
     def __init__(self,ui):
         self.m=ui.m
         s=self.m.cache.storage
-        super().__init__(ui,'模组仓库',f'已收录 {len(self.m.lib.rows)} 个包。切换仓库不会移动原文件或改变已应用的配置。')
+        super().__init__(ui,'模组仓库','切换仓库不会移动原文件或改变已应用的配置。')
         row=self.row(margin=18)
         self.label(row,'存储方式',True,10)
         self.save_btn=self.btn(row,'保存设置',self.save)
@@ -147,8 +147,9 @@ class Warehouse(Sheet):
         tk.Frame(self.panel,bg='#deebe3',height=max(1,ui.px(1))).pack(fill='x',pady=(ui.px(14),0))
         row=self.row()
         self.label(row,'资源包',True,10)
+        self.member_btn=self.btn(row,'会员同步…',self.member,True)
         self.export_btn=self.btn(row,'导出…',self.export)
-        self.scope=self.combo(row,['整个仓库','当前 Profile  ·  '+ui.active]+['预设  ·  '+p.name for p in PRESETS],self.estimate)
+        self.scope=self.combo(row,['整个仓库','当前 Profile  ·  '+ui.active],self.estimate)
         row=self.row(margin=5)
         self.delta=tk.BooleanVar(self.win)
         self.check(row,'增量导出（选择基包）',self.delta)
@@ -215,8 +216,9 @@ class Warehouse(Sheet):
             self.clear_btn.pack(side='right')
         else:self.clear_btn.pack_forget()
         self.save_btn.configure(state='normal' if changed else 'disabled')
-        for b in (self.verify_btn,self.sync_btn,self.import_btn,self.export_btn):
+        for b in (self.verify_btn,self.sync_btn,self.import_btn,self.export_btn,self.member_btn):
             b.configure(state='disabled' if changed else 'normal')
+        if not self.ui.stock:self.export_btn.configure(state='disabled')
         if changed and s.s3:self.note('建议使用 HTTPS。可先测试连接，再点「保存设置」。')
         else:self.note('请先保存仓库设置。' if changed else '资源包会包含原始模组文件。仅分享获得分发许可的内容，请从可信来源导入。')
 
@@ -244,6 +246,7 @@ class Warehouse(Sheet):
             self.access.set('')
             self.secret.set('')
             self.changed()
+            self.estimate()
             if s.s3 and not clearing:self.ui.read_shared_mods()
             self.note('已移除界面保存的密钥。' if clearing else '仓库设置已保存。可点「刷新清单」读取新增模组和已确认的版本。')
             self.ui.status.set('已切换至'+s.label+'。')
@@ -253,12 +256,24 @@ class Warehouse(Sheet):
         n=self.scope.current()
         if n==0:return 'all',None
         if n==1:return 'profile',self.ui.active
-        return 'preset',PRESETS[n-2].key
+        return 'preset',self.presets[n-2].key
 
     def estimate(self,*args):
+        self.presets=stocked_presets(self.ui.stock)
+        options=['整个仓库','当前 Profile  ·  '+self.ui.active]+['预设  ·  '+p.name for p in self.presets]
+        self.scope.configure(values=options)
+        if self.scope.get() not in options:self.scope.current(0)
+        if not self.ui.stock:
+            self.size.configure(text=self.ui.stock_message or '仓库暂无资源包')
+            self.export_btn.configure(state='disabled')
+            return
+        if not self.saving and self.settings()==self.m.cache.storage and not self.access.get() and not self.secret.get():
+            self.export_btn.configure(state='normal')
         try:
             rows,_=packs.contents(self.m,*self.selection())
-            self.size.configure(text=f'预计 {len(rows)} 个包  ·  {sum(x["bytes"] for x in rows)/1e6:.1f} MB')
+            if any(token(x) not in self.ui.stock for x in rows):
+                self.size.configure(text=f'仓库已有 {len(self.ui.stock)} 个包，导出范围内有缺包')
+            else:self.size.configure(text=f'预计 {len(rows)} 个包  ·  {sum(x["bytes"] for x in rows)/1e6:.1f} MB')
         except Problem as exc:self.size.configure(text=str(exc)[:25])
 
     def export(self):
@@ -275,6 +290,12 @@ class Warehouse(Sheet):
             self.ui.status.set('资源包导出完成。')
         self.run(lambda:packs.export_pack(self.m,path,mode,name,base),done,'正在准备导出…')
 
+    def member(self):
+        if self.saving or self.member_btn.instate(['disabled']):return
+        from sync_window import MemberSync
+        self.close()
+        return MemberSync(self.ui)
+
     def choose_pack(self):
         path=filedialog.askopenfilename(parent=self.ui.root,title='选择受信任的资源包',filetypes=PACKS)
         if path:self.preview(path)
@@ -290,7 +311,8 @@ class Warehouse(Sheet):
 
     def sync(self):
         def done(lib):
-            self.note(f'已刷新，共收录 {len(lib.rows)} 个包。')
+            self.estimate()
+            self.note('已刷新仓库清单。' if self.m.cache.storage.s3 else f'已刷新，仓库中有 {len(self.ui.stock)} 个包。')
             self.ui.status.set('已刷新仓库。')
         self.run(lambda:refresh(self.m),done,'正在读取新增模组清单…')
 

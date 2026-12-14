@@ -3,7 +3,7 @@ import tkinter as tk
 import unittest
 from unittest.mock import patch
 from desktop import Window, create_root, window_dpi
-from manager import Cache, Manager, Problem, write
+from manager import Cache, Manager, Problem, write, token
 
 
 class ProfileSwitch(unittest.TestCase):
@@ -78,6 +78,12 @@ class ProfileSwitch(unittest.TestCase):
         self.assertCountEqual(self.m.names(),['甲',ui.active])
 
 class Smoke(unittest.TestCase):
+    def setUp(self):
+        # These interaction tests exercise a completely populated repository.
+        inventory=patch('desktop.available_packages',side_effect=lambda cache,rows:{token(e) for e in rows})
+        inventory.start()
+        self.addCleanup(inventory.stop)
+
     def test_controls(self):
         with tempfile.TemporaryDirectory() as tmp:
             m=Manager(home=tmp,log=lambda _:None,saves_root=tmp+'/Saves')

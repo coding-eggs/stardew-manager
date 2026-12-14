@@ -58,6 +58,49 @@ def safe_path(root,key):
         raise Problem('仓库路径包含链接或指向目录外部。')
     return path
 
+def available_packages(cache,rows):
+    """Inventory by key and length only. Installation still verifies SHA-256."""
+    from versions import load_history,latest
+    storage=cache.storage
+    history=load_history(cache)
+    candidates={}
+    for e in rows:
+        if e.get('unavailable'):continue
+        current=latest(history,e) or e
+        for key in (current['key'],blob_key(current)):
+            if key.startswith('archives/'):
+                candidates[key]=(token(e),current['bytes'])
+    found=set()
+    if not storage.s3:
+        root=Path(storage.folder)
+        if not root.is_dir():return found
+        for key,(k,size) in candidates.items():
+            if k in found:continue
+            path=root/relative(key)
+            try:
+                if path.is_file() and path.stat().st_size==size and path.resolve()==path:
+                    found.add(k)
+            except OSError:continue
+        return found
+
+    from minio.error import S3Error
+    client=cache.connect()
+    try:
+        for obj in client.list_objects(storage.bucket,prefix=PREFIX+'archives/',recursive=True):
+            item=candidates.get(obj.object_name.removeprefix(PREFIX))
+            if item and item[1]==obj.size:found.add(item[0])
+    except S3Error as exc:
+        if exc.code!='AccessDenied':raise
+        # Some accounts can read objects but cannot list the bucket.
+        for key,(k,size) in candidates.items():
+            if k in found:continue
+            try:actual=client.stat_object(storage.bucket,PREFIX+key).size
+            except S3Error as err:
+                if err.code not in ('NoSuchKey','NoSuchObject','NotFound'):raise
+            else:
+                if actual==size:found.add(k)
+    return found
+
 def check_entry(r):
     """Allow only new Nexus IDs and derive all paths, links and installation rules locally."""
     if not isinstance(r,dict):raise Problem('新增模组记录无效。')

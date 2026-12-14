@@ -119,6 +119,7 @@ class SettingsTests(unittest.TestCase):
             move.assert_not_called()
 
     def test_change_and_restore_path_keep_draft(self):
+        self.ui.set_stock({'2736'})
         self.ui.term.set('speed')
         self.ui.tree.selection_set('2736')
         self.root.update()

@@ -47,6 +47,10 @@ PRESETS = (
 )
 
 
+def stocked_presets(stock):
+    return [p for p in PRESETS if all(k in stock for k in p.roots)]
+
+
 def get_preset(text):
     from manager import Problem
     query=text.strip().casefold()

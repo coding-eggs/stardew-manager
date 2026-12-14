@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from manager import Problem, safe_name, token
-from presets import PRESETS, get_preset
+from presets import PRESETS, get_preset, stocked_presets
 
 
 class PresetWindow:
@@ -63,7 +63,7 @@ class PresetWindow:
             if float(start)<=0 and float(end)>=1:choices_scroll.pack_forget()
             else:choices_scroll.pack(side='right',fill='y')
         self.tree.configure(yscrollcommand=scroll_choices)
-        for preset in PRESETS:
+        for preset in stocked_presets(ui.stock):
             self.tree.insert('','end',iid=preset.key,values=('  '+preset.name,))
         sheet=tk.Frame(area,bg='white',padx=px(15),pady=px(12))
         sheet.pack(side='left',fill='both',expand=True)
@@ -77,8 +77,15 @@ class PresetWindow:
         self.detail.configure(yscrollcommand=scroll.set)
         scroll.pack(side='right',fill='y')
         self.detail.pack(side='left',fill='both',expand=True)
-        self.tree.selection_set(PRESETS[0].key)
-        self.tree.focus(PRESETS[0].key)
+        choices=self.tree.get_children()
+        if choices:
+            self.tree.selection_set(choices[0])
+            self.tree.focus(choices[0])
+        else:
+            self.detail.insert('end','暂无可用预设','title')
+            self.detail.insert('end','\n请先在模组仓库导入资源包，或切换到已有模组的仓库。','sub')
+            self.detail.configure(state='disabled')
+            for control in (self.create_btn,self.entry,self.check):control.configure(state='disabled')
         self.tree.bind('<<TreeviewSelect>>',self.preview)
         self.preview()
         win.grab_set()

@@ -316,6 +316,7 @@ class Updating(unittest.TestCase):
         root.withdraw()
         self.addCleanup(root.destroy)
         ui=Window(root,m)
+        ui.tabs['已选择'].invoke()
         ui.tree.selection_set('2736')
         ui.show()
         panel=ui.history_dialog()

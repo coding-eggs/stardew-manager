@@ -297,6 +297,7 @@ class UpdateWindow(Modal):
         def finish():
             self.checks.reports.pop(ui.active,None)
             self.win.destroy()
+            ui.refresh_stock()
             ui.load(report.name)
             ui.status.set(f'已更新 {count} 个包并同步到{ui.m.cache.storage.label} · {ui.m.last_install}。')
         def failure(text):

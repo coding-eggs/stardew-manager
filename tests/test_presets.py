@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from desktop import Window, create_root
-from manager import Manager, Problem
+from manager import Manager, Problem, token
 from presets import PRESETS
 
 
@@ -22,7 +22,8 @@ class PresetTests(unittest.TestCase):
         self.root=create_root()
         self.root.withdraw()
         self.addCleanup(self.root.destroy)
-        self.ui=Window(self.root,self.m)
+        with patch('desktop.available_packages',return_value={token(e) for e in self.m.lib.rows}):
+            self.ui=Window(self.root,self.m)
         dialog=self.ui.presets()
         self.root.update()
         return dialog

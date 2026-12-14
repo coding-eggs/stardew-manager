@@ -1,6 +1,7 @@
 param(
     [ValidateSet('All', 'Plugin', 'Programs')][string]$Phase = 'All',
-    [switch]$UseReferenceContracts
+    [switch]$UseReferenceContracts,
+    [string]$PrivatePack
 )
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot
@@ -17,10 +18,12 @@ if ($Phase -eq 'Plugin') { return }
 if (!(Test-Path -LiteralPath 'src/SaveLink/FarmMods.SaveLink.dll' -PathType Leaf)) { throw 'Build SaveLink first.' }
 $env:PYTHONPATH=(Resolve-Path '.\local\build-deps').Path
 $env:PYINSTALLER_CONFIG_DIR=(Join-Path $PSScriptRoot 'local/pyinstaller')
+$dist = if ($PrivatePack) { '.\local\private' } else { '.\local\release' }
 $options = @(
     '--noconfirm', '--log-level', 'WARN', '--onefile',
     '--manifest', 'resources/FarmMods.manifest',
-    '--specpath', '.', '--distpath', '.\local\release', '--workpath', '.\local\build',
+    '--icon', 'resources/FarmMods.ico',
+    '--specpath', '.', '--distpath', $dist, '--workpath', '.\local\build',
     '--add-data', 'src/SaveLink/manifest.json;SaveLink',
     '--add-data', 'src/SaveLink/FarmMods.SaveLink.dll;SaveLink'
 )
@@ -30,9 +33,19 @@ foreach ($file in 'guide.txt','catalog.json','catalog_files.json.gz','relationsh
 foreach ($module in 'numpy','torch','matplotlib','pandas','pytest','IPython','scipy','PIL','setuptools') {
     $options += '--exclude-module', $module
 }
-python -m PyInstaller @options --windowed --name FarmMods --version-file local/FarmMods.version src/desktop.py
+$cliOptions = $options
+if (Test-Path -LiteralPath 'resources/zh-deltas.json' -PathType Leaf) {
+    $options += '--add-data', 'resources/zh-deltas.json;.'
+}
+if ($PrivatePack) {
+    python -B -X utf8 scripts/private_translations.py $PrivatePack
+    if ($LASTEXITCODE) { exit $LASTEXITCODE }
+    $options += '--add-data', 'local/build/private-zh.zip;.'
+}
+python -m PyInstaller @options --windowed --name FarmMods --version-file local/FarmMods.version --add-data 'resources/FarmMods.ico;.' src/desktop.py
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-python -m PyInstaller @options --console --name sdv --version-file local/sdv.version src/sdv.py
+if ($PrivatePack) { return }
+python -m PyInstaller @cliOptions --console --name sdv --version-file local/sdv.version src/sdv.py
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 & .\scripts\publish.ps1
 

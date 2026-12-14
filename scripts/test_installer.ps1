@@ -99,7 +99,14 @@ try {
     Set-TestValue 'Environment' 'Path' $original 'ExpandString'
     Invoke-TestSetup 'install' ('/TASKS="desktopicon,startmenu,addpath,fileassoc,autostart,importportable" /PORTABLE="{0}"' -f $portable)
     Assert-TestPath "$original;$bin" 'ExpandString'
-    foreach ($path in $linkPaths) { Assert-InstallerTest (Test-Path -LiteralPath $path -PathType Leaf) "Missing $path" }
+    $shell = New-Object -ComObject WScript.Shell
+    foreach ($path in $linkPaths) {
+        Assert-InstallerTest (Test-Path -LiteralPath $path -PathType Leaf) "Missing $path"
+        $link = $shell.CreateShortcut($path)
+        Assert-InstallerTest ($link.TargetPath -ieq $exe) "Wrong shortcut target in $path"
+        Assert-InstallerTest ($link.IconLocation -imatch ('^"?' + [Regex]::Escape($exe) + '"?,\s*0$')) "Wrong icon location in $path"
+    }
+    Assert-InstallerTest ((Get-TestValue 'Software\Classes\FarmMods.ResourcePack\DefaultIcon') -ieq ('"{0}",0' -f $exe)) 'Wrong resource pack icon.'
     Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq ('"{0}"' -f $exe)) 'Unexpected startup command.'
     Assert-InstallerTest ((Get-TestValue $extKey) -ceq 'FarmMods.ResourcePack') 'Missing file association.'
     Assert-InstallerTest ((Get-TestValue $commandKey) -ceq ('"{0}" "%1"' -f $exe)) 'Wrong pack command.'
@@ -133,6 +140,7 @@ try {
     Assert-InstallerTest ($null -eq (Get-TestValue $runKey 'FarmMods')) 'Startup command remained.'
     Assert-InstallerTest ($null -eq (Get-TestValue $extKey)) 'Default association remained.'
     Assert-InstallerTest ($null -eq (Get-TestValue $commandKey)) 'Pack command remained.'
+    Assert-InstallerTest ($null -eq (Get-TestValue 'Software\Classes\FarmMods.ResourcePack\DefaultIcon')) 'Pack icon remained.'
     Assert-InstallerTest ([IO.File]::ReadAllText($migrated) -ceq $owner) 'Uninstall deleted user data.'
 
     # Existing entries and their registry types must survive install and uninstall.

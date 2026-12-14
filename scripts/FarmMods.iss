@@ -22,7 +22,8 @@ VersionInfoProductTextVersion={#AppVersion}
 AppPublisher=coding-eggs
 AppPublisherURL=https://github.com/coding-eggs/stardew-manager
 AppUpdatesURL=https://github.com/coding-eggs/stardew-manager/releases
-UninstallDisplayIcon={app}\FarmMods.exe
+SetupIconFile=..\resources\FarmMods.ico
+UninstallDisplayIcon={app}\FarmMods.exe,0
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -84,8 +85,8 @@ Name: "importportable"; Description: "从便携版导入数据，保留原目录
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
 [Icons]
-Name: "{#DesktopDir}\FarmMods"; Filename: "{app}\FarmMods.exe"; WorkingDir: "{app}"; Tasks: desktopicon; Check: not WizardNoIcons
-Name: "{#StartDir}\FarmMods"; Filename: "{app}\FarmMods.exe"; WorkingDir: "{app}"; Tasks: startmenu; Check: not WizardNoIcons
+Name: "{#DesktopDir}\FarmMods"; Filename: "{app}\FarmMods.exe"; IconFilename: "{app}\FarmMods.exe"; IconIndex: 0; WorkingDir: "{app}"; Tasks: desktopicon; Check: not WizardNoIcons
+Name: "{#StartDir}\FarmMods"; Filename: "{app}\FarmMods.exe"; IconFilename: "{app}\FarmMods.exe"; IconIndex: 0; WorkingDir: "{app}"; Tasks: startmenu; Check: not WizardNoIcons
 
 [Run]
 Filename: "{app}\FarmMods.exe"; Description: "启动 FarmMods"; Flags: postinstall skipifsilent nowait unchecked; Check: CanLaunch

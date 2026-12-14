@@ -19,6 +19,15 @@ from manager import Problem, digest, read, relative
 MAX_INDEX=12*1024**2
 MAX_PACKAGE=3*1024**3
 NEXUS='https://api.nexusmods.com/v1/games/stardewvalley/mods/'
+VALIDATE='https://api.nexusmods.com/v1/users/validate.json'
+
+
+class RateLimited(Problem):
+    pass
+
+
+class PermissionDenied(Problem):
+    pass
 
 
 def api_key():
@@ -84,8 +93,8 @@ def request(url,domains,*,key=False,out=None,limit=MAX_INDEX):
     url=u._replace(path=urllib.parse.quote(u.path,safe="/%:@!$&'()*+,;=-._~")).geturl()
     headers={'User-Agent':f'FarmMods/{VERSION}','Accept':'application/json' if out is None else 'application/octet-stream'}
     if key:
-        if not url.startswith(NEXUS):raise Problem('Nexus 地址无效')
-        headers.update({'apikey':api_key(),'application-name':'FarmMods','application-version':VERSION})
+        if not url.startswith(NEXUS) and url!=VALIDATE:raise Problem('Nexus 地址无效')
+        headers.update({'apikey':api_key() if key is True else key,'application-name':'FarmMods','application-version':VERSION})
     req=urllib.request.Request(url,headers=headers)
     try:
         if out is None:return _metadata(url,headers,limit)
@@ -95,9 +104,9 @@ def request(url,domains,*,key=False,out=None,limit=MAX_INDEX):
                     if f.tell()+len(chunk)>limit:raise Problem('更新包大小超限')
                     f.write(chunk)
     except urllib.error.HTTPError as exc:
-        if exc.code==429:raise Problem('达到接口限额，稍后重试') from None
+        if exc.code==429:raise RateLimited('达到接口限额，稍后重试') from None
         if exc.code in (401,403):
-            raise Problem('账号或密钥无下载权限，请检查授权或从原站下载后入库' if 'download_link' in url else '接口拒绝访问，请检查密钥或限额') from None
+            raise PermissionDenied('账号或密钥无下载权限，请检查授权或从原站下载后入库' if 'download_link' in url else '接口拒绝访问，请检查密钥或限额') from None
         raise Problem(f'服务器返回 HTTP {exc.code}') from None
     except (OSError,ValueError,http.client.HTTPException) as exc:
         raise Problem('网络或响应异常 '+type(exc).__name__) from None
@@ -111,7 +120,7 @@ def github_repo(e):
     return '/'.join(parts[1:3])
 
 
-def fetch_upstream(e,tmp,authorization=None):
+def fetch_upstream(e,tmp,authorization=None,*,credential=True):
     if e['updateSource']=='GitHub':
         url=e['asset']
         if not url.startswith('https://github.com/'+github_repo(e)+'/releases/download/'):
@@ -121,7 +130,7 @@ def fetch_upstream(e,tmp,authorization=None):
         endpoint=f"{NEXUS}{int(e['modId'])}/files/{int(e['updateFileId'])}/download_link.json"
         if authorization:
             endpoint+='?'+urllib.parse.urlencode(authorization)
-        mirrors=request(endpoint,('api.nexusmods.com',),key=True)
+        mirrors=request(endpoint,('api.nexusmods.com',),key=credential)
         if not isinstance(mirrors,list) or not mirrors:raise Problem('Nexus 没有可用下载地址')
         url=mirrors[0]['URI']
         domains=('nexusmods.com','nexus-cdn.com')

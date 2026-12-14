@@ -1,11 +1,14 @@
 """A native Treeview for the mod families. Package IDs stay unchanged in profiles."""
 from tkinter import ttk
 
-from manager import NO_AUTO, NO_INSTALL
+from manager import NO_AUTO, NO_INSTALL, token
 
 
-def translation_source(lib,entry):
+def translation_source(lib,entry,stock=None):
     ids=entry.get('translationFileIds',[])
+    if stock is not None and ids:
+        ids=[i for i in ids if token(lib.by_file[i]) in stock]
+        if not ids and 'embedded' not in entry['zhStatus']:return '未入库'
     if 'embedded' in entry['zhStatus']:
         return '内置＋独立' if ids else '内置中文'
     if ids:
@@ -79,7 +82,7 @@ class ModTree(ttk.Treeview):
             state='已选' if key in selected else '手动' if key in NO_INSTALL else '＋'
         available=self.ui.versions.get(key,e)['version']
         self.insert(parent,'end',iid=key,text=label,tags=tags,
-                    values=(e['name'],key,self.ui.saved['packages'].get(key,available),translation_source(self.lib,e),state))
+                    values=(e['name'],key,self.ui.saved['packages'].get(key,available),translation_source(self.lib,e,self.ui.stock),state))
 
     def _insert_group(self,owner,index,group,children,selected,query,only,opened):
         gid=f'group:{owner}:{index}'
@@ -120,12 +123,13 @@ class ModTree(ttk.Treeview):
         candidates=[]
         def allowed(k):
             return k in selected if only else tab=='全部模组' or self.rules.category[k]==tab
+        visible=selected if only else self.ui.stock
         for owner in self.owners:
-            family=self.families.get(owner,[])
+            if owner not in visible:continue
+            family=[c for c in self.families.get(owner,[]) if c in visible]
             match_owner=allowed(owner) and (not query or owner in matches)
             children=[]
             for child in family:
-                if only and child not in selected:continue
                 if match_owner or (allowed(child) and (not query or child in matches)):
                     children.append(child)
             if not match_owner and not children:continue

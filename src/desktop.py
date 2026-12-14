@@ -6,8 +6,9 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from profile_dialog import ProfileDialog, sprout
 import webbrowser
-from manager import IncompleteInstall, Manager, Problem, NO_AUTO, NO_INSTALL, SEED, token
+from manager import APP, IncompleteInstall, Manager, Problem, NO_AUTO, NO_INSTALL, SEED, token
 from mod_tree import ModTree, translation_source
+from repository import available_packages
 from relationships import CATEGORIES
 
 INK='#173e33'
@@ -47,8 +48,11 @@ def window_dpi(root):
 class Window:
     def __init__(self,root,manager=None):
         self.root=root
-        self.app_icon=sprout(root,2)
-        root.iconphoto(True,self.app_icon)
+        if os.name=='nt':
+            root.iconbitmap(default=str(APP/'FarmMods.ico'))
+        else:
+            self.app_icon=sprout(root,2)
+            root.iconphoto(True,self.app_icon)
         root.title('农场模组管理器  ·  Stardew Valley')
         self.dpi_job=None
         self.profile_dialog=None
@@ -58,6 +62,10 @@ class Window:
         self.m=manager or Manager()
         self.m.log=lambda line:self.events.put(('log',line))
         self.lib=self.m.lib
+        self.stock=set()
+        self.stock_ticket=None
+        self.stock_message=''
+        self.stock_storage=None
         self.busy=False
         self.name=tk.StringVar()
         self.zh=tk.BooleanVar()
@@ -74,6 +82,7 @@ class Window:
         self.updates=UpdateChecks(self,automatic=manager is None)
         self.style()
         self.layout()
+        self.refresh_stock()
         self.open_default()
         self.pending_catalog=None
         if manager is None and self.m.cache.storage.s3:self.read_shared_mods()
@@ -182,7 +191,7 @@ class Window:
         tk.Label(bar,text='农场模组管理器',bg=INK,fg='#fff5cf',font=self.font(22,'bold')).pack(side='left')
         tk.Label(bar,text='  /  STARDEW VALLEY',bg=INK,fg='#adcdbb',font=('Consolas',-px(14))).pack(side='left')
         self.button(bar,'设置',self.settings_dialog,side='right',padx=(px(9),0))
-        self.button(bar,'查看 HTML 清单',self.guide,side='right')
+        self.guide_btn=self.button(bar,'内置参考清单',self.guide,side='right')
         self.button(bar,'存档管理',self.manage_saves,side='right',padx=px(9))
         self.updates_btn=self.button(bar,'模组更新',self.update_dialog,side='right')
         self.repo_btn=self.button(bar,self.repo_label(),self.warehouse,side='right',padx=(0,px(9)))
@@ -206,7 +215,7 @@ class Window:
         ttk.Label(foot,textvariable=self.status,foreground=GREEN,anchor='w').pack(fill='x',expand=True,side='left')
         main=ttk.Frame(pane)
         main.pack(fill='both',expand=True)
-        right=tk.Frame(main,bg='white',width=px(340),padx=px(15),pady=px(12))
+        self.right=right=tk.Frame(main,bg='white',width=px(340),padx=px(15),pady=px(12))
         right.pack(side='right',fill='y',padx=(px(12),px(0)))
         right.pack_propagate(False)
         self.title=tk.Label(right,font=self.font(18,'bold'),anchor='w',bg='white',fg=INK,wraplength=px(304),justify='left')
@@ -236,7 +245,7 @@ class Window:
         self.detail.config(yscrollcommand=detail_scroll.set)
         detail_scroll.pack(side='right',fill='y')
         self.detail.pack(fill='both',expand=True)
-        left=ttk.Frame(main)
+        self.left=left=ttk.Frame(main)
         left.pack(side='left',fill='both',expand=True)
         filters=ttk.Frame(left)
         filters.pack(fill='x',pady=(0,px(8)))
@@ -258,6 +267,12 @@ class Window:
         table=ttk.Frame(left)
         table.pack(fill='both',expand=True)
         self.tree=ModTree(table,self)
+        self.empty=ttk.Frame(table,padding=px(16))
+        self.empty_title=ttk.Label(self.empty,font=self.font(19,'bold'),foreground=INK)
+        self.empty_title.pack()
+        self.empty_hint=ttk.Label(self.empty,foreground=MUTED,justify='center',wraplength=px(520))
+        self.empty_hint.pack(pady=(px(6),px(14)))
+        self.button(self.empty,'打开模组仓库',self.warehouse,True)
         self.tree.bind('<<TreeviewSelect>>',self.show)
         self.tree.bind('<Button-1>',self.click_choice)
         self.tree.bind('<space>',self.space_choice)
@@ -407,6 +422,21 @@ class Window:
     def render(self):
         parents,children=self.tree.populate(self.active,self.group.get(),self.term.get(),self.listed,self.current_key)
         self.total.set(f'{parents} 个主模组  ·  {children} 个子模组')
+        empty=not self.stock and self.group.get()!='已选择'
+        if empty:
+            self.right.pack_forget()
+            self.empty_title.configure(text=self.stock_message or '仓库暂无模组')
+            hint='打开模组仓库，使用「会员同步」、导入资源包或连接已有仓库。'
+            if self.stock_message:hint='可在模组仓库中查看设置或刷新清单。'
+            if self.listed:hint+='\n当前配置的模组仍可在「已选择」中查看。'
+            self.empty_hint.configure(text=hint)
+            self.empty.place(relx=.5,rely=.5,anchor='center')
+            self.empty.lift()
+        else:
+            self.empty.place_forget()
+            if not self.right.winfo_manager():
+                self.right.pack(side='right',fill='y',padx=(self.px(12),0),before=self.left)
+        self.guide_btn.configure(state='normal' if self.stock and not self.busy else 'disabled')
         self.show()
         self.apply_btn.configure(state='normal' if self.dirty() and not self.busy else 'disabled')
 
@@ -428,13 +458,14 @@ class Window:
             line(f"{self.rules.category[k]}   ·   ID {e['modId']}   ·   {e['bytes']/1e6:.2f} MB",'sub')
             if k in self.rules.parent:
                 line('所属模组  '+self.lib.info[self.rules.parent[k]][0],'heading')
-            elif k in self.rules.groups:
+            elif k in self.rules.groups and any(c in self.stock or c in self.listed for c in self.tree.families[k]):
                 children=self.tree.families[k]
                 active=[self.lib.info[c][0] for c in children if c in self.listed]
                 if active:line('已选子模组  '+'、'.join(active),'heading')
                 elif self.tree.get_children(k):line('点击名称左侧箭头，展开或收起子模组。','sub')
                 else:line('在「全部模组」里展开主模组，查看可选内容。','sub')
-            ids=e.get('translationFileIds',[])
+            ids=[i for i in e.get('translationFileIds',[]) if token(self.lib.by_file[i]) in self.stock
+                 or i in self.saved['translations']]
             if ids:
                 applied=len(set(ids).intersection(self.saved['translations']))
                 line(f'当前配置已应用 {applied} 个独立汉化包。','sub')
@@ -456,7 +487,7 @@ class Window:
                 if self.show_deps:
                     line('SMAPI 已由游戏提供' if (self.m.game/'StardewModdingAPI.exe').exists() else '游戏目录未找到 SMAPI','sub')
                     for dep in tech:line(self.lib.info[dep][0]+' · '+self.lib.items[dep]['name'],'sub')
-                patches=[x for x in p.patches if x['targetFileId']==e.get('fileId')]
+                patches=[x for x in p.patches if x['targetFileId']==e.get('fileId') and token(x) in self.stock]
                 if patches:line('自动安装可合并 '+str(len(patches))+' 个汉化包。')
                 for w in dict.fromkeys(p.warnings):
                     if w!=e.get('note'):line(w,'notice')
@@ -565,7 +596,9 @@ class Window:
                 from manager import locked
                 storage,rows=self.pending_catalog
                 self.pending_catalog=None
-                if storage==self.m.cache.storage and rows is None:self.replan()
+                if storage==self.m.cache.storage and rows is None:
+                    self.refresh_stock()
+                    self.replan()
                 if storage==self.m.cache.storage and rows is not None:
                     try:
                         with locked(self.m.home):commit_catalog(self.m,rows,False,replace=True)
@@ -576,6 +609,16 @@ class Window:
                 event,value=self.events.get_nowait()
                 if event=='log':self.status.set(value[:55])
                 elif event=='shared-catalog':self.pending_catalog=value
+                elif event=='member-progress':
+                    ticket,info=value
+                    if getattr(self.profile_dialog,'sync_ticket',None) is ticket:
+                        self.profile_dialog.progress(*info)
+                elif event=='stock':
+                    ticket,storage,stock,message=value
+                    if ticket is self.stock_ticket and storage==self.m.cache.storage:
+                        self.set_stock(stock,message)
+                        self.render()
+                        if hasattr(self.profile_dialog,'estimate'):self.profile_dialog.estimate()
                 elif event=='app-release':
                     ticket,tag,error=value
                     if getattr(self.profile_dialog,'release_ticket',None) is ticket:
@@ -604,7 +647,34 @@ class Window:
         return SettingsWindow(self)
 
     def repo_label(self):
-        return self.m.cache.storage.label+' · '+str(len(self.lib.rows))
+        label=self.m.cache.storage.label
+        return label+' · '+str(len(self.stock)) if self.stock else label
+
+    def set_stock(self,stock,message=''):
+        self.stock=stock
+        self.stock_message=message
+        self.repo_btn.configure(text=self.repo_label())
+
+    def refresh_stock(self):
+        # Never list S3 on Tk's thread or apply a previous warehouse's result.
+        from copy import copy
+        cache=copy(self.m.cache)
+        ticket=self.stock_ticket=object()
+        rows=self.lib.rows
+        if cache.storage!=self.stock_storage:
+            self.stock_storage=cache.storage
+            self.set_stock(set())
+        if not cache.storage.s3:
+            try:self.set_stock(available_packages(cache,rows))
+            except (OSError,Problem):self.set_stock(set(),'无法读取本地仓库')
+            return
+        self.set_stock(self.stock,'正在读取 S3 仓库…')
+        events=self.events
+        def scan():
+            try:stock,message=available_packages(cache,rows),''
+            except Exception:stock,message=set(),'无法读取 S3 仓库'
+            events.put(('stock',(ticket,cache.storage,stock,message)))
+        threading.Thread(target=scan,name='FarmMods inventory',daemon=True).start()
 
     def read_shared_mods(self):
         from manager import Cache
@@ -617,9 +687,11 @@ class Window:
             try:
                 cache=Cache(home)
                 if not cache.storage.s3:return
+                try:previous=load_history(cache)
+                except Problem:previous=None
                 try:
-                    load_history(cache,refresh=True)
-                    events.put(('shared-catalog',(cache.storage,None)))
+                    if load_history(cache,refresh=True)!=previous:
+                        events.put(('shared-catalog',(cache.storage,None)))
                 except Problem:events.put(('log','未能刷新 S3 版本清单，继续使用本机记录。'))
                 rows,_=read_remote(cache)
                 if known!={token(e):e['sha256'] for e in rows}:
@@ -634,7 +706,7 @@ class Window:
         self.tree.lib=self.lib
         self.tree.rules=self.rules
         self.tree.owners=[k for k in self.lib.guide_order if k not in self.rules.hidden and k not in self.rules.parent]
-        self.repo_btn.configure(text=self.repo_label())
+        self.refresh_stock()
         if self.updates.running:self.updates.stop()
         self.updates.discard()
         self.updates.display()
@@ -777,8 +849,11 @@ def self_test():
         root=create_root()
         root.withdraw()
         try:
-            ui=Window(root,Manager(home=tmp,saves_root=os.path.join(tmp,'Saves')))
+            ui=Window(root,Manager(home=tmp,seed=None,saves_root=os.path.join(tmp,'Saves')))
+            assert not ui.stock and not ui.tree.get_children() and not ui.current_key
+            assert ui.repo_label()=='本地仓库' and ui.empty.winfo_manager()=='place'
             warehouse=ui.warehouse()
+            assert warehouse.export_btn.instate(['disabled'])
             if os.name=='nt':
                 import s3_credentials
                 warehouse.mode.current(1)
@@ -790,6 +865,20 @@ def self_test():
                 assert warehouse.secret_input.cget('show')
                 assert s3_credentials.credentials(warehouse.key_settings())==('test-id','example-only')
             warehouse.close()
+            ui.warehouse().member_btn.invoke()
+            sync=ui.profile_dialog
+            assert sync.key_entry.cget('show') and len(sync.rows)==183
+            if sync.has_rules:
+                assert sync.complete.get()
+                sync.complete_btn.invoke()
+                assert len(sync.rows)==168 and not sync.complete.get()
+                sync.complete_btn.invoke()
+                assert len(sync.rows)==183
+            if sync.bundled:
+                sync.scope.current(sync.keys.index('translations'))
+                sync.preview()
+                assert len(sync.rows)==15 and sync.key_entry.instate(['disabled'])
+            sync.close()
             ui.add_mod().close()
             updates=ui.update_dialog()
             assert updates.apply_btn.instate(['disabled'])
@@ -803,6 +892,9 @@ def self_test():
             create.name.set('新农场')
             assert not create.error.get() and create.submit_btn.instate(['!disabled'])
             create.close()
+            # Exercise browsing without shipping third-party archives in the executable.
+            ui.set_stock({token(e) for e in ui.lib.rows})
+            ui.render()
             presets=ui.presets()
             root.update()
             assert presets.plan.roots and presets.current.key=='light'

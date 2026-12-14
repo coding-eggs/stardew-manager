@@ -1,3 +1,5 @@
 # The application verifies this catalog byte-for-byte on every platform.
 /resources/catalog.json -text
+/resources/zh-deltas.json -text
 /resources/catalog_files.json.gz binary
+/resources/FarmMods.ico binary
