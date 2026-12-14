@@ -17,7 +17,8 @@ RELEASE = ROOT / 'local/release'
 GUI = ROOT / 'FarmMods.exe'
 CLI = RELEASE / 'sdv.exe'
 RULES = ROOT / 'resources/relationships.json'
-COMMON = {name: ROOT / name for name in ('00-首次使用指南.html', 'README.md', 'index.html')}
+COMMON = {name: ROOT / name for name in ('00-首次使用指南.html', 'README.md', 'LICENSE')}
+COMMON['index.html'] = RELEASE / 'index.html'
 COMMON['FarmMods.exe'] = GUI
 PORTABLE = {**COMMON, 'sdv.exe': CLI, 'sdv.cmd': ROOT / 'sdv.cmd', 'relationships.json': RULES}
 INSTALLED = {**COMMON, 'bin/sdv.exe': CLI, 'resources/relationships.json': RULES}
@@ -114,6 +115,8 @@ def main():
         parser.error('--iscc is required to build an installer')
     verify_exe(GUI, False)
     verify_exe(CLI, True)
+    from generate_guide import generate
+    generate(COMMON['index.html'])
     if not args.test_root:
         portable()
     if args.iscc:

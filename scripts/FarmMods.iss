@@ -16,6 +16,9 @@
 AppName=FarmMods
 AppVersion={#AppVersion}
 VersionInfoVersion={#AppVersion}.0
+VersionInfoProductName=FarmMods
+VersionInfoProductVersion={#AppVersion}.0
+VersionInfoProductTextVersion={#AppVersion}
 AppPublisher=coding-eggs
 AppPublisherURL=https://github.com/coding-eggs/stardew-manager
 AppUpdatesURL=https://github.com/coding-eggs/stardew-manager/releases

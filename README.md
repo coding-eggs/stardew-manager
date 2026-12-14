@@ -2,6 +2,10 @@
 
 **[下载 Windows x64 安装版](https://github.com/coding-eggs/stardew-manager/releases/latest/download/FarmMods-Setup.exe)** · [下载便携版](https://github.com/coding-eggs/stardew-manager/releases/latest/download/FarmMods-Portable.zip) · [版本说明与校验值](https://github.com/coding-eggs/stardew-manager/releases/latest)
 
+[Code signing policy](docs/code-signing.md) · [自动构建与发布](docs/release.md) · [MIT 许可证](LICENSE)
+
+当前 v1.3.0 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
+
 > **第一次下载？** 运行 `FarmMods-Setup.exe` 或完整解压 `FarmMods-Portable.zip`。两种版本均可直接运行，无需另装 Python。打开程序目录里的 [00-首次使用指南.html](./00-首次使用指南.html)，先核对游戏路径，再选择模组来源。首次使用旧存档，请先看指南第 3 页。
 
 面向 Windows 版星露谷物语的独立 Profile 管理工具。桌面和命令行共用仓库。新安装使用本地目录，可选私有 S3。不会接管其他管理器的 NXM 关联。
@@ -271,7 +275,7 @@ sdv export 3753 2736
 
 ## 从源码构建
 
-下载 [GitHub 源码](https://github.com/coding-eggs/stardew-manager) 后，在项目根目录打开 PowerShell。构建需要 Python 3.10 或更高版本、.NET SDK、net6.0 目标框架，以及安装了 SMAPI 的游戏目录。可用 `SDV_GAME` 指定游戏路径。便携版用户无需构建。
+下载 [GitHub 源码](https://github.com/coding-eggs/stardew-manager) 后，在项目根目录打开 PowerShell。构建需要 Python 3.10 或更高版本、.NET SDK和 net6.0 目标框架。常规构建用 `SDV_GAME` 指向安装了 SMAPI 的游戏目录。没有游戏的构建机可用 `.\build.ps1 -UseReferenceContracts`，编译时仅引用接口声明。便携版用户无需构建。
 
 | 目录 | 内容 |
 | --- | --- |
@@ -295,10 +299,14 @@ python -X utf8 -m unittest discover -v
 python -X utf8 scripts\check_archive.py
 ```
 
-更新内置清单后，在归档完整的开发机上运行 `python -X utf8 scripts\index_catalog.py`，为旧版配置生成文件校验索引。制作便携包时，将单独生成的离线清单 `index.html` 放在项目根目录，运行 `python -X utf8 scripts\package_release.py`。脚本验证程序的 DPI 设置、内置资源和 SaveLink，再按固定文件列表生成 `FarmMods-Portable.zip`。校验通过后才替换旧包。便携包不含 `local\`、模组原包、测试或构建脚本。
+更新内置清单后，在归档完整的开发机上运行 `python -X utf8 scripts\index_catalog.py`，为旧版配置生成文件校验索引。制作便携包时，运行 `python -X utf8 scripts\package_release.py`。脚本从 `resources` 自动生成离线清单 `index.html`，验证程序的 DPI 设置、内置资源和 SaveLink，再按固定文件列表生成 `FarmMods-Portable.zip`。校验通过后才替换旧包。便携包不含 `local\`、模组原包、测试或构建脚本。
 
 制作安装版需使用 Inno Setup 6.7.4 和同版本的简体中文语言文件。下面的示例会同时生成便携包和 `local\release\FarmMods-Setup.exe`，两个发行包的 SHA-256 校验文件均位于 `local\release`。
 
 ```powershell
 python -X utf8 scripts\package_release.py --iscc "C:\Tools\Inno Setup 6\ISCC.exe" --language "C:\Tools\Inno Setup 6\Languages\ChineseSimplified.isl"
 ```
+
+## 许可范围
+
+FarmMods 原创代码及其配套文档采用 [MIT 许可证](LICENSE)。游戏、SMAPI、第三方模组、翻译、素材以及其他依赖的权利归各自权利人所有。清单收录和导入导出功能不授予第三方内容的复制或再分发许可。

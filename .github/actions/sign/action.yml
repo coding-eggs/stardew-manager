@@ -1,0 +1,40 @@
+name: Sign a FarmMods build stage
+description: Submit only the named first-party binaries and require valid timestamped signatures
+inputs:
+  stage:
+    description: plugin, programs or installer
+    required: true
+  version:
+    description: Validated product version
+    required: true
+  api-token:
+    description: SignPath submitter token
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      id: unsigned
+      with:
+        name: unsigned-${{ inputs.stage }}-${{ github.run_attempt }}
+        path: local/to-sign/${{ inputs.stage }}/
+        if-no-files-found: error
+        retention-days: 1
+    - uses: SignPath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3
+      with:
+        api-token: ${{ inputs.api-token }}
+        organization-id: ${{ env.SP_ORGANIZATION }}
+        project-slug: ${{ env.SP_PROJECT }}
+        signing-policy-slug: ${{ env.SP_POLICY }}
+        artifact-configuration-slug: farmmods-${{ inputs.stage }}
+        github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+        parameters: |
+          version: "${{ inputs.version }}"
+        wait-for-completion: true
+        wait-for-completion-timeout-in-seconds: 3600
+        output-artifact-directory: local/signed/${{ inputs.stage }}
+    - shell: pwsh
+      env:
+        STAGE: ${{ inputs.stage }}
+        PRODUCT_VERSION: ${{ inputs.version }}
+      run: ./scripts/verify_signing.ps1 -Stage $env:STAGE -Mode accept -Version $env:PRODUCT_VERSION

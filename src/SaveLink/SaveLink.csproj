@@ -2,6 +2,8 @@
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>FarmMods.SaveLink</AssemblyName>
+    <Product>FarmMods</Product>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GamePath Condition="'$(GamePath)' == ''">$(SDV_GAME)</GamePath>
@@ -11,6 +13,16 @@
     <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Contracts/**/*.cs" />
+  </ItemGroup>
+  <!-- Always use the real game by default. CI compiles against a minimal API
+       surface, never against redistributed game or SMAPI implementation files. -->
+  <ItemGroup Condition="'$(UseReferenceContracts)' == 'true'">
+    <ProjectReference Include="Contracts\Game\Game.csproj" Private="false" ExcludeAssets="runtime" />
+    <ProjectReference Include="Contracts\SMAPI\SMAPI.csproj" Private="false" ExcludeAssets="runtime" />
+    <ProjectReference Include="Contracts\Harmony\Harmony.csproj" Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseReferenceContracts)' != 'true'">
     <Reference Include="Stardew Valley" HintPath="$(GamePath)\Stardew Valley.dll" Private="false" />
     <Reference Include="StardewModdingAPI" HintPath="$(GamePath)\StardewModdingAPI.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(GamePath)\smapi-internal\0Harmony.dll" Private="false" />

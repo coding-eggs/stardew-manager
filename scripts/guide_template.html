@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<title>FarmMods · 星露谷物语模组清单</title>
+<style>
+:root{--ink:#203d33;--green:#22664b;--muted:#586d65;--line:#dbe2d8;--paper:#fffefa;--cream:#f5f5ed}
+*{box-sizing:border-box}
+html{scroll-padding-top:15px}
+body{margin:0;font:15px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+main,header{width:min(1180px,94%);margin:auto}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{background:none;border:none}
+button:hover,a:hover{color:#a24817}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d09a27;outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand,.help{display:flex;align-items:center;gap:10px}
+.brand{font-size:17px;font-weight:800;letter-spacing:1px}
+.help{font-size:14px;color:var(--green);font-weight:600;text-decoration:none}
+.hero{background:#e4efdf;position:relative;overflow:hidden;border:1px solid #d2e1d2;border-radius:18px;padding:32px 36px}
+.land{position:absolute;right:0;bottom:0;height:100%;max-width:72%}
+.cover{position:relative;width:fit-content}
+.over{color:#4c705a;letter-spacing:2.2px;font:700 12px/1.5 ui-monospace,Consolas,monospace}
+.cover h1{font-size:clamp(30px,3.5vw,44px);margin:5px 0 12px;font-weight:850;line-height:1.35;letter-spacing:-1px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;color:#3b5b48;font-size:14px}
+.stats b{font-size:17px;font-variant-numeric:tabular-nums}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:17px 0}
+nav button{border-radius:9px;font-size:14px;white-space:nowrap;padding:7px 13px;font-weight:550}
+nav button small{margin-left:6px;opacity:.83}
+nav button[aria-pressed=true]{background:var(--green);color:white}
+nav button:hover:not([aria-pressed=true]){background:#e3eadd}
+.tools{margin-top:22px;display:flex;align-items:stretch;gap:10px}
+.search,select,.reset{border:1px solid #cbd7cc;background:var(--paper);border-radius:10px;min-height:47px}
+.search{display:flex;align-items:center;gap:10px;padding:5px 15px;flex:1;min-width:150px}
+.search input{border:0;outline:none;background:transparent;padding:5px;flex:1;min-width:0}
+.search:focus-within{box-shadow:0 0 0 2px #79a589}
+.search svg{flex:none}
+.search kbd{border:1px solid var(--line);border-radius:4px;padding:0 7px;color:#596e5d}
+select,.reset{padding:5px 14px;font-size:14px}
+.reset{font-weight:600}
+.above{display:flex;align-items:center;justify-content:space-between;margin:19px 1px 10px;color:var(--muted);font-size:13px}
+.above strong{font-size:16px;color:var(--ink)}
+#toggle{color:var(--green);font-weight:600}
+.list{background:var(--paper);border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:0 3px 12px #18382605}
+.grid{display:grid;grid-template-columns:minmax(210px,1.25fr) 108px minmax(195px,1.45fr) 120px 28px;gap:20px;padding:17px 22px;align-items:center}
+.head{background:#e9eee4;color:#486250;font-size:13px;padding-top:10px;padding-bottom:10px;font-weight:600}
+.item{border-top:1px solid var(--line)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f6f8f0}
+.item[open]>summary{background:#edf4e8}
+.item[open] .arr{transform:rotate(180deg)}
+.arr{display:grid;place-items:center;color:var(--green)}
+.name{display:flex;gap:13px;align-items:center;min-width:0}
+.tile{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;flex:none;background:var(--bg);color:var(--c)}
+.name b{font-size:16px;line-height:1.45}
+.en{font-size:12px;line-height:1.45;color:var(--muted);display:block;overflow-wrap:anywhere;margin-top:3px}
+.id{font-family:Consolas,monospace;font-size:14px;line-height:1.5}
+.id small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.desc{color:#40534a;font-size:14px}
+.tag{font-size:12px;background:#f0f0ea;color:#536254;border-radius:6px;padding:4px 8px;display:inline-block}
+.tag.ok{background:#def0e4;color:#20603f}
+.tag.patch{background:#e8e9fa;color:#4d5190}
+.tag.warn{background:#fff0ce;color:#8a4b0f}
+.body{padding:20px 25px 24px;background:#fafbf6;font-size:14px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1.16fr 1fr;gap:15px 35px}
+.body h3{font-size:14px;margin:15px 0 5px}
+.body section>h3:first-child{margin-top:0}
+.body p{margin:5px 0}
+.chip,.src,.copy{display:inline-block;border:1px solid #cbdccf;background:white;text-decoration:none;border-radius:7px;padding:4px 9px;margin:3px 6px 3px 0;font-size:13px}
+.src{background:var(--green);color:white;border:0;padding:7px 13px;font-weight:600}
+.src:hover{background:#124f36;color:#fff}
+.note{border-left:3px solid #dd9b45;padding:8px 13px;background:#fff3d9;color:#744615;margin-top:12px}
+.storage{margin-top:15px;padding-top:12px;border-top:1px dashed #c4d2c5;color:var(--muted);font-size:13px}
+.storage code,.ids{font-family:Consolas,monospace;user-select:all;font-size:13px;word-break:break-all}
+.copy{font-size:12px;padding:2px 7px}
+.guide{border:1px solid var(--line);background:var(--paper);border-radius:12px;margin-top:14px}
+.guide summary{padding:13px 20px;font-weight:650}
+.guide summary:after{content:"＋";float:right}
+.guide[open] summary:after{content:"−"}
+.guide ol{margin:0 24px 20px;padding-left:1.5em}
+.guide li{margin:6px 0}
+.empty{text-align:center;padding:40px 14px}
+footer{font-size:13px;color:var(--muted);padding:20px 0 50px}
+#top{position:fixed;bottom:22px;right:3%;background:var(--green);color:#fff;border-radius:50%;width:42px;height:42px;box-shadow:0 2px 10px #182e3428;font-size:21px}
+#message{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#143f32;color:white;border-radius:8px}
+#message:empty,[hidden]{display:none!important}
+.item[data-group="utility"]{--bg:#e9f1df;--c:#437740}
+.item[data-group="dependency"]{--bg:#e2edf6;--c:#486886}
+.item[data-group="loader"]{--bg:#d6eee7;--c:#1b6b58}
+.item[data-group="expansion"]{--bg:#ffeed3;--c:#976127}
+.item[data-group="zh-CN"]{--bg:#eee8f7;--c:#735199}
+.item[data-group="visual"]{--bg:#f1e6f0;--c:#945575}
+.item[data-group="optional"]{--bg:#fae1d5;--c:#985033}
+.tile svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arr{font-size:21px}
+.name,.desc{overflow-wrap:anywhere}
+.lang{display:flex;gap:4px;flex-wrap:wrap}
+@media(max-width:950px){.grid{grid-template-columns:1fr 89px 1fr 99px 20px;gap:12px;padding:14px}
+.hero{padding:23px}
+.land{max-width:60%}
+.tile{width:32px;height:32px}
+.name{gap:8px}
+.cols{gap:18px}
+.search kbd{display:none}}
+@media(max-width:760px){main,header{width:93%}
+.hero{padding:20px 18px 103px}
+.land{width:100%;max-width:none;height:106px}
+.stats{font-size:12px;gap:7px 13px}
+.stats b{font-size:14px}
+.cover h1{font-size:29px}
+.tools{flex-wrap:wrap;gap:7px;margin-top:15px}
+.search{flex-basis:100%}
+.tools select{flex:1;min-width:0}
+.tools select,.reset{padding:4px 7px;min-height:40px;font-size:13px}
+nav{gap:4px;margin:12px 0}
+nav button{font-size:13px;padding:5px 8px}
+.head{display:none}
+.grid:not(.head){grid-template-columns:1fr auto 17px;gap:9px 7px;padding:15px}
+.name{grid-column:1/3}
+.id{grid-column:1;grid-row:3;color:#57735f;font-size:13px}
+.id:before{content:"ID "}
+.id small{display:inline;margin-left:12px}
+.desc{grid-row:2;grid-column:1/-1}
+.arr{grid-column:3;grid-row:1}
+.lang{grid-row:3;grid-column:2/4}
+.cols{grid-template-columns:1fr}
+.body{padding:16px}
+.above span.hint{display:none}
+.brand{font-size:15px}
+.search input{font-size:16px}
+.guide ol{font-size:14px}
+.en{font-size:12px}
+.name b{font-size:15px}
+.item:first-of-type{border:0}}
+@media print{.tools,nav,.above button,#top,.copy,.land,.help{display:none}
+body{background:white}
+.item{break-inside:avoid}
+.grid{display:block}
+.cols{display:block}
+.body{padding:5px}
+.src{color:black;background:white}
+.src:after{content:" " attr(href)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="icon-utility" viewBox="0 0 24 24"><path d="M4 20l9-9a6 6 0 0 1 7-8l-4 4 2 2 4-4a6 6 0 0 1-7 8l-9 9z"/></symbol>
+<symbol id="icon-dependency" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="icon-loader" viewBox="0 0 24 24"><path d="M12 22V10M6 15l6-6 6 6M4 9V3h16v6"/></symbol>
+<symbol id="icon-expansion" viewBox="0 0 24 24"><path d="M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3z M8 3v15M16 6v15"/></symbol>
+<symbol id="icon-zh-CN" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3M5 8c1 4 3 6 7 8M12 5C11 11 8 15 3 18M12 21l5-13 5 13M14 17h6"/></symbol>
+<symbol id="icon-visual" viewBox="0 0 24 24"><path d="M12 22C-1 22-1 3 12 2c11 0 13 14 5 13-8-2 2 7-5 7z M6 12h1m1-5h1m4-1h1m3 4h1"/></symbol>
+<symbol id="icon-optional" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3z M12 11v6M9 14h6"/></symbol>
+</defs></svg>
+<header><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#245b43"/><path d="M16 26V15" stroke="#e7e693" stroke-width="2.5"/><path d="M16 19Q4 19 5 8Q16 8 16 19" fill="#ffdb74"/><path d="M16 16Q16 4 27 5Q28 16 16 16" fill="#b8df85"/></svg>FarmMods · 星露谷物语</div><a class="help" href="#guide">安装指南 <span>↘</span></a></header>
+<main><section class="hero"><svg class="land" viewBox="0 0 600 166" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky"><stop stop-color="#e4efdf"/><stop offset=".8" stop-color="#bddee0"/></linearGradient><linearGradient id="mist"><stop stop-color="#e4efdf"/><stop offset=".36" stop-color="#e4efdf" stop-opacity="0"/></linearGradient>
+<g id="tree"><path d="M-3 0v-39h7V0" fill="#694832"/><path d="M0-88L-16-54H-9L-23-32H-16L-29-11H29L16-32H23L9-54H16Z" fill="#235846"/><path d="M0-88L-16-54H-9L-23-32H-16L-29-11L-7-20L-1-37L-9-35L1-58L-4-55Z" fill="#3c8057"/></g>
+<g id="flower"><path d="M0 0v-8" stroke="#427443" stroke-width="2"/><circle cy="-9" r="3" fill="#fff9d6"/><circle cy="-9" r="1.5" fill="#df9140"/></g>
+<g id="post"><path fill="#926141" d="M0 0v-21l3-3 4 3V0z"/><path stroke="#d99c5a" stroke-width="3" d="M2-20v19"/></g></defs>
+<path fill="url(#sky)" d="M0 0H600V166H0z"/><circle cx="335" cy="46" r="26" fill="#ffdf88"/>
+<path fill="#fffdf1" opacity=".9" d="M180 36q4-11 18-10q8-17 30-10q9 2 12 13q13-4 21 7zM420 28q1-7 12-7q7-15 22-9q6 1 10 9q14-1 18 7zM275 59q3-8 14-6q7-13 23-2q8-1 13 8z"/>
+<path fill="#92bcc0" d="M0 132L130 91L187 64L216 73L263 47L322 88L395 53L433 67L495 36L562 64L600 47V166H0Z"/>
+<path fill="#679e89" d="M0 115L162 64L250 93L305 73L385 99L441 75L510 86L600 51V166H0Z"/>
+<path fill="#9abf69" d="M0 120Q103 78 215 102T410 102T600 88V166H0Z"/>
+<path fill="#679957" d="M0 122Q123 128 239 106Q309 90 420 116T600 85V166H0Z"/>
+<path fill="#bfd36f" d="M0 142Q184 96 304 127T600 104V166H0Z"/>
+<use href="#tree" transform="translate(312 119) scale(.61)"/><use href="#tree" transform="translate(331 124) scale(.85)"/>
+<path fill="#f4d195" d="M413 121Q458 140 404 146T362 166H465Q438 159 467 151T441 121Z"/>
+<g transform="translate(367 48)" stroke="#653f32" stroke-width="2.8" stroke-linejoin="round">
+<path d="M3 76V31L33 5H92L119 33V76Z" fill="#aa4936"/><path d="M2 76V34L12 14L34 2L56 14L68 34V76Z" fill="#d97047"/>
+<path d="M67 36L55 15L34 2H91L112 14L126 36Z" fill="#874135"/><path d="M54 16H112M65 30H121" stroke="#ab5741"/>
+<path d="M-4 37L9 12L34-2L58 12L72 37" fill="none" stroke-width="7"/><path d="M-4 37L9 12L34-2L58 12L72 37" fill="none" stroke="#fff1c7" stroke-width="3"/>
+<path fill="#754334" d="M17 76V43H51V76"/><path d="M17 76V43H51V76M18 44L50 75M50 44L18 75M34 44V76" stroke="#ffe8b6" fill="none"/>
+<path fill="#fff1bd" d="M27 19H41V32H27ZM80 45H94V58H80ZM102 45H116V58H102Z"/><path d="M34 20V32M27 26H41M87 45V58M109 45V58"/>
+<path d="M78 3V-8H88V3Z" fill="#bf6b46"/></g>
+<path d="M449 35q-10-5 1-10t-2-10" fill="none" stroke="#ffffee" opacity=".65" stroke-width="5" stroke-linecap="round"/>
+<use href="#tree" transform="translate(523 134) scale(1.13)"/><use href="#tree" transform="translate(573 140) scale(1.52)"/><use href="#tree" transform="translate(603 144) scale(.98)"/>
+<path d="M198 166Q252 132 350 149L376 166M450 166Q528 123 600 132V166" fill="#508952"/>
+<path d="M233 136l128-2M233 146l128-2M493 146l107-8M493 155l107-8" stroke="#875535" stroke-width="5"/>
+<use href="#post" x="240" y="154"/><use href="#post" x="277" y="153"/><use href="#post" x="315" y="152"/><use href="#post" x="353" y="151"/>
+<use href="#post" x="495" y="164"/><use href="#post" x="535" y="161"/><use href="#post" x="575" y="158"/>
+<path d="M0 166V134Q137 117 262 151L344 166Z" fill="#74a354"/>
+<use href="#flower" x="290" y="164"/><use href="#flower" x="306" y="160"/><use href="#flower" x="242" y="163"/><use href="#flower" x="554" y="165"/><use href="#flower" x="520" y="160"/><use href="#flower" x="381" y="143"/><use href="#flower" x="188" y="150"/>
+<path d="M0 0H600V166H0z" fill="url(#mist)"/></svg><div class="cover"><div class="over">STARDEW VALLEY &nbsp; / &nbsp; MOD LIBRARY</div><h1>农场模组清单</h1><div class="stats"><span><b>{{count}}</b> 个安装包</span><span><b>{{translations}}</b> 个汉化包</span><span><b>{{megabytes}}</b> MB</span></div></div></section>
+<details id="guide" class="guide"><summary>从安装 SMAPI 到启用汉化</summary>
+<ol>
+<li>先备份存档，退出游戏，安装 <a href="{{smapi}}">SMAPI</a>。可到 <a href="https://smapi.io/mods" target="_blank" rel="noopener noreferrer">SMAPI 兼容性查询 ↗</a> 查看适配情况。</li>
+<li>在 FarmMods 中选择目标 Profile。可导入可信的 .fmpack 资源包，或使用「新增模组」导入作者提供的安装包。浏览清单无需联网，访问原站可能要求登录。</li>
+<li>选择模组后，核对前置、汉化和地图选项，再应用更改。同一个 SMAPI UniqueID 通常只保留一份。负数代表本地编号。</li>
+<li>手动安装汉化时，先核对目标文件版本和覆盖顺序，备份要替换的配置和资源。通过管理器启动游戏，查看 SMAPI 的提示。</li>
+</ol></details>
+<div class="tools"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#527060" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><input type="search" id="q" aria-label="搜索模组" placeholder="搜索名称、用途、MOD ID 或文件 ID" autocomplete="off"><kbd>/</kbd></label>
+<select id="zh" aria-label="中文支持"><option value="">全部中文状态</option><option value="built">含内置中文</option><option value="ext">关联汉化包</option><option value="local">本地汉化</option><option value="check">汉化需核对</option><option value="other">未检出中文资源</option></select>
+<select id="sort" aria-label="排序方式"><option value="">常用优先</option><option value="id">MOD ID 升序</option><option value="abc">名称排序</option><option value="size">大小降序</option></select><button class="reset" id="reset">重置</button></div>
+<nav aria-label="按分类筛选">{{tabs}}</nav>
+<div class="above"><div><strong id="num" aria-live="polite">全部 {{count}} 个包</strong><span class="hint">　点击展开使用方法、前置与下载地址</span></div><button id="toggle">展开全部 ↓</button></div>
+<noscript>当前环境禁用了脚本。仍可展开条目查看资料，使用浏览器的查找功能搜索。</noscript>
+<div class="list"><div class="grid head"><span>模组名称</span><span>MOD ID / 版本</span><span>作用</span><span>中文支持</span><span></span></div>
+<div id="rows">
+{{rows}}
+</div><div class="empty" hidden>没有找到匹配的安装包。<button id="clear">清除筛选</button></div></div>
+<footer>FarmMods · 离线清单仅列出收录时的版本和前置关系。更新前请查看作者说明。</footer></main>
+<button id="top" aria-label="回到顶部" hidden>↑</button><div id="message" role="status"></div><script>
+'use strict';
+const $=s=>document.querySelector(s),box=$('#rows'),q=$('#q'),zh=$('#zh'),sort=$('#sort'),all=Array.from(box.children),tabs=Array.from(document.querySelectorAll('nav button')),toggle=$('#toggle');
+let group='',shown=all.slice(),timer;
+function norm(v){return v.toLowerCase().normalize('NFKC').replace(/[\s·'’._-]/g,'')}
+for(const [i,r] of all.entries()){
+ r.original=i;
+ r.queryText=norm(['summary','.metadata','code'].map(s=>r.querySelector(s).textContent).join(' '))
+}
+function filter(){
+ const words=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ shown=[];
+ for(const t of tabs)t.setAttribute('aria-pressed',String(t.dataset.key===group));
+ for(const r of all){
+ const d=r.dataset;
+ const matched=(!group||d.group===group)&&(!zh.value||d.language.split(' ').includes(zh.value))&&words.every(w=>/^#?-?\d+$/.test(w)?[d.mid,d.fid].includes(w.replace('#','')):r.queryText.includes(norm(w)));
+ r.hidden=!matched;if(matched)shown.push(r)
+ }
+ $('#num').textContent=(shown.length===all.length?'全部 ':'找到 ')+shown.length+' 个包';
+ $('.empty').hidden=!!shown.length; toggle.hidden=!shown.length; toggleLabel()
+}
+function order(){let a=all.slice();a.sort((x,y)=>{let m=x.dataset,n=y.dataset;
+ if(sort.value==='size')return +n.size-m.size;
+ if(sort.value==='id')return (+m.mid<0)-(+n.mid<0)||m.mid-n.mid;
+ if(sort.value==='abc')return m.name.localeCompare(n.name,'en');
+ return x.original-y.original
+ });box.append(...a)}
+function toggleLabel(){toggle.textContent=shown.every(x=>x.open)?'收起全部 ↑':'展开全部 ↓'}
+function reset(){group='';q.value=zh.value=sort.value='';order();filter()}
+for(const b of tabs)b.onclick=()=>{group=b.dataset.key;filter()};
+q.oninput=zh.onchange=filter;sort.onchange=order;$('#clear').onclick=$('#reset').onclick=reset;
+toggle.onclick=()=>{let open=shown.some(r=>!r.open);for(let r of shown)r.open=open;toggleLabel()};
+box.addEventListener('toggle',toggleLabel,true);
+function jump(id){
+ const dst=document.getElementById(id);if(!dst||dst.tagName!=='DETAILS')return;
+ if(dst.hidden)reset();dst.open=true;
+ requestAnimationFrame(()=>{dst.scrollIntoView({block:'start'});dst.querySelector('summary').focus({preventScroll:true})})
+}
+document.addEventListener('click',ev=>{
+ let link=ev.target.closest('a[href^="#"]');if(!link)return;
+ ev.preventDefault();let id=link.hash.slice(1);
+ if(location.hash!==link.hash){try{history.pushState(null,'',link.hash)}catch{location.hash=id}}
+ jump(id)
+});
+window.addEventListener('hashchange',()=>jump(location.hash.slice(1)));
+window.addEventListener('keydown',ev=>{if(ev.key==='/'&&!ev.ctrlKey&&!ev.metaKey&&!['INPUT','SELECT'].includes(ev.target.tagName)){ev.preventDefault();q.focus();q.select()}});
+const topBtn=$('#top');window.addEventListener('scroll',()=>topBtn.hidden=scrollY<500,{passive:true});topBtn.onclick=()=>{scrollTo(0,0);q.focus({preventScroll:true})};
+box.addEventListener('click',async ev=>{
+ let b=ev.target.closest('.copy');if(!b)return;
+ let el=b.previousElementSibling;
+ try{await navigator.clipboard.writeText(el.textContent);$('#message').textContent='已复制校验值'}
+ catch{const range=document.createRange();range.selectNodeContents(el);let sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('#message').textContent='已选中校验值，请手动复制'}
+ clearTimeout(timer);timer=setTimeout(()=>$('#message').textContent='',2300)
+});
+filter();if(location.hash)jump(location.hash.slice(1))
+</script></body></html>

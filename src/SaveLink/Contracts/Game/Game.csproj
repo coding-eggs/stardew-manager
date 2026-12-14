@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Stardew Valley</AssemblyName>
+    <AssemblyVersion>1.6.15.24356</AssemblyVersion>
+  </PropertyGroup>
+</Project>

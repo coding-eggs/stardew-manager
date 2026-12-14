@@ -1,0 +1,150 @@
+name: Windows packages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      signed_release:
+        type: boolean
+        description: Sign and publish an existing matching vX.Y.Z tag after SignPath approvals
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 215
+    env:
+      PYTHONUTF8: '1'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      SP_ORGANIZATION: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+      SP_PROJECT: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+      SP_POLICY: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Read product version and guard release inputs
+        id: product
+        env:
+          RELEASE: ${{ inputs.signed_release }}
+        run: |
+          $version = python scripts/windows_version.py
+          if ($LASTEXITCODE -or $version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid product version' }
+          if ($env:RELEASE -eq 'true') {
+            if ($env:GITHUB_REPOSITORY -ne 'coding-eggs/stardew-manager' -or $env:GITHUB_REF -cne "refs/tags/v$version") {
+              throw 'A signed release requires the exact version tag in the upstream repository.'
+            }
+            if (!$env:SP_ORGANIZATION -or !$env:SP_PROJECT -or !$env:SP_POLICY) { throw 'Missing SignPath configuration' }
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "PRODUCT_VERSION=$version" >> $env:GITHUB_ENV
+          "SDV_HOME=$env:RUNNER_TEMP/FarmMods-Test" >> $env:GITHUB_ENV
+          "SDV_ARCHIVE=$env:RUNNER_TEMP/empty-archive" >> $env:GITHUB_ENV
+          "SDV_CREDENTIALS=$env:RUNNER_TEMP/no-credentials" >> $env:GITHUB_ENV
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: |
+            6.0.428
+            10.0.202
+      - name: Prepare Windows build dependencies
+        run: |
+          ./scripts/ci_inno.ps1
+          python -m pip install -r requirements.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install --target ./local/build-deps pyinstaller==6.22.3
+      - name: Build SaveLink without a game installation
+        run: |
+          ./build.ps1 -Phase Plugin -UseReferenceContracts
+          ./scripts/verify_signing.ps1 -Stage plugin -Mode prepare -Version $env:PRODUCT_VERSION
+      - name: Offline checks
+        run: >-
+          python -m unittest -v tests.test_app_updates tests.test_distribution
+          tests.test_generate_guide tests.test_portable_import tests.test_startup
+          tests.test_preset_cli tests.test_signing
+      - name: Approve and sign SaveLink before embedding it
+        if: inputs.signed_release
+        uses: ./.github/actions/sign
+        with:
+          stage: plugin
+          version: ${{ steps.product.outputs.version }}
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      - name: Build GUI and CLI
+        run: |
+          ./build.ps1 -Phase Programs
+          ./scripts/verify_signing.ps1 -Stage programs -Mode prepare -Version $env:PRODUCT_VERSION
+      - name: Approve and sign both executables
+        if: inputs.signed_release
+        uses: ./.github/actions/sign
+        with:
+          stage: programs
+          version: ${{ steps.product.outputs.version }}
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      - name: Test CLI and package the verified programs
+        run: |
+          $cliVersion = ./local/release/sdv.exe --version
+          if ($LASTEXITCODE -or $cliVersion -ne "FarmMods $env:PRODUCT_VERSION") { throw 'Unexpected CLI version' }
+          ./local/release/sdv.exe presets
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/package_release.py --iscc "$env:ISCC" --language "$env:ISLANG"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/verify_signing.ps1 -Stage installer -Mode prepare -Version $env:PRODUCT_VERSION
+      - name: Approve and sign the finished installer
+        if: inputs.signed_release
+        uses: ./.github/actions/sign
+        with:
+          stage: installer
+          version: ${{ steps.product.outputs.version }}
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      - name: Verify final outputs and hash after signing
+        env:
+          RELEASE: ${{ inputs.signed_release }}
+        run: |
+          if ($env:RELEASE -eq 'true') {
+            foreach ($stage in 'plugin','programs','installer') {
+              ./scripts/verify_signing.ps1 -Stage $stage -Mode verify -Version $env:PRODUCT_VERSION
+            }
+          }
+          New-Item -ItemType Directory -Path 'local/outputs' | Out-Null
+          foreach ($path in 'FarmMods-Portable.zip','local/release/FarmMods-Setup.exe') {
+            $file = Copy-Item -LiteralPath $path -Destination 'local/outputs' -PassThru
+            $sha = (Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant()
+            "$sha  $($file.Name)" | Set-Content -Encoding ascii -LiteralPath ($file.FullName + '.sha256')
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: FarmMods-${{ inputs.signed_release && 'signed' || 'unsigned-test' }}-${{ github.run_attempt }}
+          path: local/outputs/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.signed_release && github.ref_type == 'tag' && github.repository == 'coding-eggs/stardew-manager'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: FarmMods-signed-${{ github.run_attempt }}
+          path: files
+      - name: Publish exactly the two signed distributions and their checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: files
+        run: |
+          sha256sum -c FarmMods-Setup.exe.sha256 FarmMods-Portable.zip.sha256
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "FarmMods $GITHUB_REF_NAME · Windows x64" --generate-notes \
+            --notes "[Code signing policy](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/docs/code-signing.md)" \
+            FarmMods-Setup.exe FarmMods-Setup.exe.sha256 FarmMods-Portable.zip FarmMods-Portable.zip.sha256

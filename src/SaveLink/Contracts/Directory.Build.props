@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <!-- Emit metadata only. These references cannot be loaded for execution. -->
+    <TargetFramework>net6.0</TargetFramework>
+    <!-- Assembly names may contain spaces, NuGet project IDs must not. -->
+    <PackageId>FarmMods.Contract.$(MSBuildProjectName)</PackageId>
+    <ProduceOnlyReferenceAssembly>true</ProduceOnlyReferenceAssembly>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+</Project>
