@@ -243,7 +243,7 @@ class Updating(unittest.TestCase):
         self.assertEqual(m.state('一个'),state)
 
     def test_s3_profile_edit_and_missing_release_rebuild_use_exact_old_archive(self):
-        from test_repository import FakeS3
+        from tests.test_repository import FakeS3
         m=self.m
         m.create('A','一个',offline=True)
         fake=FakeS3()
@@ -300,7 +300,7 @@ class Updating(unittest.TestCase):
         self.assertEqual(m.state('一个'),state)
 
     def test_s3_picker_loads_and_reinstalls_archived_update_without_republishing(self):
-        from test_repository import FakeS3
+        from tests.test_repository import FakeS3
         m=self.m
         fake=FakeS3()
         self.add_dependency(fake)
@@ -387,7 +387,7 @@ class Updating(unittest.TestCase):
     def nexus_download(self,e,path):path.write_bytes(self.archive.read_bytes())
 
     def test_s3_sync_is_conditional_and_available_without_upstream(self):
-        from test_repository import FakeS3
+        from tests.test_repository import FakeS3
         m=self.m
         fake=FakeS3()
         self.add_dependency(fake)

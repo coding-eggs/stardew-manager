@@ -1,5 +1,9 @@
 """Slow archive integration check. Builds only in a private temporary directory."""
+import sys
 import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from manager import Manager, HOME, NO_INSTALL, token
 
 with tempfile.TemporaryDirectory(dir=HOME if HOME.exists() else None) as tmp:

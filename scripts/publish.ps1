@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
-Set-Location -LiteralPath $PSScriptRoot
-$root=(Resolve-Path -LiteralPath $PSScriptRoot).Path
+$root=Split-Path -Parent $PSScriptRoot
+Set-Location -LiteralPath $root
 $built=(Resolve-Path -LiteralPath '.\local\release\FarmMods.exe').Path
 $current=Join-Path $root 'FarmMods.exe'
 $backup=Join-Path $root ('local\release\previous-'+[Guid]::NewGuid().ToString('N')+'.exe')

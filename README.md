@@ -1,6 +1,8 @@
 # 农场模组管理器 · FarmMods
 
-> **第一次下载？** 解压后双击 [00-首次使用指南.html](./00-首次使用指南.html)。先核对游戏路径，再按手里的 `.fmpack`、S3 仓库或 Nexus 原包选择对应步骤。首次使用旧存档，请先看指南第 3 页。
+**[下载 Windows x64 便携版](https://github.com/coding-eggs/stardew-manager/releases/latest/download/FarmMods-Portable.zip)** · [版本说明与校验值](https://github.com/coding-eggs/stardew-manager/releases/latest)
+
+> **第一次下载？** 完整解压 `FarmMods-Portable.zip`，双击 [00-首次使用指南.html](./00-首次使用指南.html)。先核对游戏路径，再按手里的 `.fmpack`、S3 仓库或 Nexus 原包选择对应步骤。首次使用旧存档，请先看指南第 3 页。
 
 面向 Windows 版星露谷物语的独立 Profile 管理工具。桌面和命令行共用仓库。新安装使用本地目录，可选私有 S3。不会接管其他管理器的 NXM 关联。
 
@@ -248,7 +250,14 @@
 
 ## 从源码构建
 
-构建脚本需要 .NET SDK、net6.0 目标框架和已装 SMAPI 的本机游戏目录（可用 SDV_GAME 指定）。首次克隆后运行下列命令，构建脚本会编译 SaveLink 插件并用 PyInstaller 打包。已编译的桌面版无需安装 SDK。发布时在 local\release 保留旧程序，关闭旧窗口后重新打开 FarmMods.exe 即可使用新版。
+下载 [GitHub 源码](https://github.com/coding-eggs/stardew-manager) 后，在项目根目录打开 PowerShell。构建需要 Python 3.10 或更高版本、.NET SDK、net6.0 目标框架，以及安装了 SMAPI 的游戏目录。可用 `SDV_GAME` 指定游戏路径。便携版用户无需构建。
+
+| 目录 | 内容 |
+| --- | --- |
+| `src/` | 桌面和命令行源码，`src/SaveLink/` 为存档联动插件 |
+| `resources/` | 内置清单、文件校验索引、默认规则和 Windows 应用清单 |
+| `tests/` | 自动化测试 |
+| `scripts/` | 归档检查、索引生成和打包脚本 |
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -256,8 +265,13 @@ python -m pip install --target .\local\build-deps pyinstaller==6.22.3
 .\build.ps1
 ```
 
-完整测试需要另行准备本地模组归档（`SDV_ARCHIVE`）。源码仓库不含模组原包、编译后的插件或单独生成的离线清单 `index.html`。准备好归档后可运行 `python -X utf8 -m unittest discover -v` 和 `python -X utf8 check_archive.py`。如需制作便携包，将离线清单放在项目根目录，再运行 `python -X utf8 package_release.py`。
+构建脚本先编译 SaveLink，再用 PyInstaller 生成根目录下的 `FarmMods.exe`。原程序备份在 `local\release`。也可运行 `python -X utf8 src\desktop.py` 启动源码版，或使用 `.\sdv.cmd presets` 验证命令行。两个入口默认共用项目根目录下的 `local\`。从旧源码版升级且启用了开机启动时，请先在旧版关闭自启动，再在新版启用。EXE 路径未变的用户无需调整。
 
-常规测试使用本地归档和模拟 S3。设置 LIVE_S3=1 后，仓库直读测试会从本机 S3 取所需的包。`check_archive.py` 在临时目录验证可自动安装的完整项目集合。更新内置清单后，可在具有完整本机归档的开发机上运行 `python index_catalog.py`，离线生成旧版配置校验索引。索引只包含路径和校验信息。
+完整测试需要本地模组归档，可用 `SDV_ARCHIVE` 指定含 `archives` 的目录。常规测试使用本地归档和模拟 S3。仅在设置 `LIVE_S3=1` 时，仓库直读测试才会读取真实 S3。
 
-制作便携包前，确认工具目录有离线清单 index.html。package_release.py 会检查程序的 DPI 设置和内置归档、说明及关系文件，再按固定文件清单创建 FarmMods-Portable.zip。校验通过后才替换旧便携包。local 目录中的配置、仓库版本清单、存档关联和备份不随包分发。
+```powershell
+python -X utf8 -m unittest discover -v
+python -X utf8 scripts\check_archive.py
+```
+
+更新内置清单后，在归档完整的开发机上运行 `python -X utf8 scripts\index_catalog.py`，为旧版配置生成文件校验索引。制作便携包时，将单独生成的离线清单 `index.html` 放在项目根目录，运行 `python -X utf8 scripts\package_release.py`。脚本验证程序的 DPI 设置、内置资源和 SaveLink，再按固定文件列表生成 `FarmMods-Portable.zip`。校验通过后才替换旧包。便携包不含 `local\`、模组原包、测试或构建脚本。

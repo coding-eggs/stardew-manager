@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from manager import APP, FLAGS, Problem, is_link, locked, read, safe_name, write
+from manager import SRC, FLAGS, Problem, is_link, locked, read, safe_name, write
 from steam_saves import UNKNOWN, account, steam_root
 
 SAVES = Path(os.environ.get('APPDATA', Path.home()/'.config'))/'StardewValley'/'Saves'
@@ -27,7 +27,7 @@ def deploy(mods):
         raise Problem('存档插件目录不能是链接。')
     target.mkdir(exist_ok=True)
     for name in (PLUGIN+'.dll','manifest.json'):
-        source=APP/'SaveLink'/name
+        source=SRC/'SaveLink'/name
         dest=target/name
         if dest.exists():
             if is_link(dest):raise Problem('存档插件文件不能是链接。')

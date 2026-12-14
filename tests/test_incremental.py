@@ -11,7 +11,7 @@ import zipfile
 
 import repository as repo
 from manager import Manager, PREFIX, Problem
-from test_repository import FakeS3
+from tests.test_repository import FakeS3
 from updates import Preferences, apply_report, check
 
 

@@ -1,9 +1,11 @@
 """Build the legacy profile integrity manifest offline from verified catalog archives."""
 import gzip
 import json
+import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from incremental import Deployment
 from manager import APP, PIN, NO_INSTALL, Manager, Plan, apply_translation, token, unpack
 

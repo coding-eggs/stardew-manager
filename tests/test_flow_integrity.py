@@ -6,8 +6,8 @@ from unittest.mock import patch
 import zipfile
 
 import repository as repo
-import test_incremental as fx
-from test_incremental import FIRST, SECOND, STANDALONE, FRAMEWORK
+from tests import test_incremental as fx
+from tests.test_incremental import FIRST, SECOND, STANDALONE, FRAMEWORK
 from incremental import INDEX
 from manager import Manager, Problem, IncompleteInstall, PREFIX, read
 from updates import check, apply_report, Preferences

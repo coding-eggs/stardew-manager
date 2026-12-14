@@ -3,9 +3,9 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 
-import test_incremental as fixtures
+from tests import test_incremental as fixtures
 from manager import PREFIX, Problem
-from test_incremental import FIRST
+from tests.test_incremental import FIRST
 from update_window import UpdateChecks
 from updates import Preferences, Report, apply_report, check
 

@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 import packs
 import repository
-import test_repository as fixtures
+from tests import test_repository as fixtures
 import versions
 from manager import PREFIX,Problem,digest
 

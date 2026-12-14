@@ -14,8 +14,14 @@ import uuid
 import zipfile
 from dataclasses import dataclass, field
 
-APP = Path(__file__).resolve().parent
-BASE = Path(sys.executable).parent if getattr(sys, 'frozen', False) else APP
+SRC = Path(__file__).resolve().parent
+# Keep user data next to the executable or at the checkout root, never inside src/.
+if getattr(sys, 'frozen', False):
+    BASE = Path(sys.executable).parent
+    APP = SRC  # PyInstaller extracts the bundled resources beside the modules.
+else:
+    BASE = SRC.parent
+    APP = BASE / 'resources'
 HOME = Path(os.environ.get('SDV_HOME', BASE / 'local')).resolve()
 SEED = Path(os.environ.get('SDV_ARCHIVE', BASE.parent / 'temp' / 'sdv-personal-sync-20261214'))
 GAME = Path(os.environ.get('SDV_GAME', r'D:\SteamLibrary\steamapps\common\Stardew Valley'))

@@ -8,9 +8,10 @@ output/
 FarmMods.exe
 FarmMods-Portable.zip
 index.html
-SaveLink/obj/
-SaveLink/bin/
-SaveLink/FarmMods.SaveLink.dll
+**/SaveLink/obj/
+**/SaveLink/bin/
+**/SaveLink/FarmMods.SaveLink.dll
+/relationships.json
 tmp/
 *.fmpack
 .env

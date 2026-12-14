@@ -3,9 +3,9 @@ import json
 import unittest
 
 import repository
-import test_incremental as fixtures
+from tests import test_incremental as fixtures
 from manager import Manager, PREFIX, Problem, token
-from test_incremental import FIRST, SECOND, FRAMEWORK, STANDALONE
+from tests.test_incremental import FIRST, SECOND, FRAMEWORK, STANDALONE
 from updates import Preferences, apply_report, check
 from versions import INDEX, latest, load_history
 

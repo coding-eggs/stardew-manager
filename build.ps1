@@ -1,12 +1,25 @@
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot
-dotnet build .\SaveLink -c Release --ignore-failed-sources
+dotnet build .\src\SaveLink -c Release --ignore-failed-sources
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-Copy-Item -LiteralPath '.\SaveLink\bin\Release\net6.0\FarmMods.SaveLink.dll' -Destination '.\SaveLink\' -Force
+Copy-Item -LiteralPath '.\src\SaveLink\bin\Release\net6.0\FarmMods.SaveLink.dll' -Destination '.\src\SaveLink\' -Force
 $env:PYTHONPATH=(Resolve-Path '.\local\build-deps').Path
 $env:PYINSTALLER_CONFIG_DIR=(Join-Path $PSScriptRoot 'local/pyinstaller')
-python -m PyInstaller --noconfirm --log-level WARN --windowed --onefile --manifest FarmMods.manifest --name FarmMods --specpath . --distpath .\local\release --workpath .\local\build --add-data 'SaveLink/manifest.json;SaveLink' --add-data 'SaveLink/FarmMods.SaveLink.dll;SaveLink' --add-data 'guide.txt;.' --add-data 'catalog.json;.' --add-data 'catalog_files.json.gz;.' --add-data 'relationships.json;.' --exclude-module numpy --exclude-module torch --exclude-module matplotlib --exclude-module pandas --exclude-module pytest --exclude-module IPython --exclude-module scipy --exclude-module PIL --exclude-module setuptools desktop.py
+$options = @(
+    '--noconfirm', '--log-level', 'WARN', '--windowed', '--onefile',
+    '--manifest', 'resources/FarmMods.manifest', '--name', 'FarmMods',
+    '--specpath', '.', '--distpath', '.\local\release', '--workpath', '.\local\build',
+    '--add-data', 'src/SaveLink/manifest.json;SaveLink',
+    '--add-data', 'src/SaveLink/FarmMods.SaveLink.dll;SaveLink'
+)
+foreach ($file in 'guide.txt','catalog.json','catalog_files.json.gz','relationships.json') {
+    $options += '--add-data', "resources/$file;."
+}
+foreach ($module in 'numpy','torch','matplotlib','pandas','pytest','IPython','scipy','PIL','setuptools') {
+    $options += '--exclude-module', $module
+}
+python -m PyInstaller @options src/desktop.py
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-& .\publish.ps1
+& .\scripts\publish.ps1
 
 
