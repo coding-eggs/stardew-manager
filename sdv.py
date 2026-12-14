@@ -1,0 +1,258 @@
+"""Stardew Valley archive command line."""
+import argparse
+import os
+import sys
+from collections import Counter
+from manager import Manager, Problem, locked, token, LABEL, SEED, PIN, digest, tempfile, Path
+
+def parser():
+    p=argparse.ArgumentParser(description='星露谷模组管理器 · 不指定 -p 时使用当前 Profile')
+    sub=p.add_subparsers(dest='cmd',required=True)
+    add=sub.add_parser('add',help='从 Nexus 新增模组到当前仓库，不改 Profile')
+    add.add_argument('url',help='模组 ID 或官网链接')
+    add.add_argument('--file-id',type=int,help='明确选择文件编号')
+    add.add_argument('--archive',type=Path,help='已从原站下载的压缩包')
+    pack=sub.add_parser('pack',help='导出 .fmpack，默认全库')
+    pack.add_argument('path',type=Path)
+    grp=pack.add_mutually_exclusive_group()
+    grp.add_argument('--preset')
+    grp.add_argument('-p','--profile')
+    pack.add_argument('--base',type=Path,help='选择基包，只导出差异文件')
+    unpack=sub.add_parser('import-pack',help='导入受信任的 .fmpack')
+    unpack.add_argument('path',type=Path)
+    unpack.add_argument('--create',help='同时新建独立 Profile')
+    repo=sub.add_parser('repository',help='查看、刷新或校验仓库')
+    repo.add_argument('action',choices=['show','refresh','verify'],nargs='?',default='show')
+    create=sub.add_parser('create',help='创建独立配置')
+    create.add_argument('name')
+    source=create.add_mutually_exclusive_group()
+    source.add_argument('--clone',metavar='源配置')
+    source.add_argument('--preset',metavar='预设',help='使用预设编号或中文名，见 presets')
+    create.add_argument('--offline',action='store_true',help='只使用本地仓库和本机归档')
+    presets=sub.add_parser('presets',help='列出预设或预览指定预设的安装清单')
+    presets.add_argument('preset',nargs='?',metavar='预设',help='预设编号或中文名')
+    for command in (create,presets):
+        command.add_argument('--no-zh',dest='chinese',action='store_false',help='不自动安装预设的独立汉化包')
+    export=sub.add_parser('export',help='按编号导出原包和全部关联汉化，不启用')
+    export.add_argument('mods',nargs='+')
+    export.add_argument('--offline',action='store_true')
+    sub.add_parser('use',help='切换默认配置').add_argument('name')
+    sub.add_parser('profiles',help='列出所有配置')
+    update=sub.add_parser('updates',help='检查当前 Profile 的模组和汉化更新')
+    update.add_argument('-p','--profile',help='目标 Profile')
+    update.add_argument('--s3-only',action='store_true',help='只查当前仓库，不查 Nexus 或 GitHub')
+    update.add_argument('--prepare',action='store_true',help='临时下载新版并检查兼容性，命令结束后释放')
+    update.add_argument('--apply',action='store_true',help='应用并同步到当前仓库，保留上一版清单，新配置默认用新版')
+    for cmd,helptext in [('saves','列出存档与归属'),('bind','给存档分配 Profile'),('unbind','解除存档关联'),
+                         ('clone-save','复制存档到目标 Profile'),('backup','备份指定存档')]:
+        s=sub.add_parser(cmd,help=helptext)
+        if cmd!='saves':s.add_argument('slot',help='saves 列出的完整存档目录名')
+        if cmd=='saves':s.add_argument('--all-steam',action='store_true',help='同时列出其他账号在本机的只读存档缓存')
+        if cmd in ('saves','bind','clone-save'):s.add_argument('-p','--profile',help='目标 Profile')
+    sub.add_parser('search',help='按名称、用途或 ID 搜索').add_argument('text',nargs='?',default='')
+    sub.add_parser('doctor',help='检查本地环境').add_argument('--s3',action='store_true',help='只读校验 S3 索引')
+    for cmd,helptext in [('plan','预览安装及依赖'),('install','安装到指定配置'),('remove','从指定配置移除'),('list','列出该配置的模组'),('launch','通过 SMAPI 启动'),('rollback','增量恢复上一版，模组设置恢复默认'),('path','显示当前 Mods 目录'),('fetch','逐包读取并校验，不保留下载副本')]:
+        s=sub.add_parser(cmd,help=helptext)
+        s.add_argument('-p','--profile',help='配置名称')
+        if cmd in ('install','plan','remove','fetch'):
+            s.add_argument('mods',nargs='+',help='项目 ID、别名或可选包编号')
+            s.add_argument('--offline',action='store_true',help='禁止联网取包')
+            s.add_argument('--zh',action=argparse.BooleanOptionalAction,default=None,help='整个配置是否自动安装汉化')
+        if cmd=='launch':
+            s.add_argument('--dry-run',action='store_true',help='只打印启动参数')
+            s.add_argument('--allow-missing',action='store_true',help='确认缺少扩展或农场地图变化时仍启动')
+    return p
+
+def show_presets(m,name,chinese):
+    lib=m.lib
+    from presets import PRESETS, get_preset
+    if name is None:
+        for preset in PRESETS:
+            print(preset.key,preset.name,preset.summary,sep='  ')
+        print('使用 sdv.cmd presets 预设名 查看详细清单。')
+        return
+    preset=get_preset(name)
+    plan=m.install_plan(lib.preset_plan(preset.key,chinese),refresh=True)
+    print(preset.name,preset.key)
+    print(preset.summary)
+    if preset.note:print('提示',preset.note)
+    size=sum(e['bytes'] for e in plan.files)
+    print('本体及前置',len(plan.packages),'汉化包',len(plan.patches),f'归档总大小 {size/1e6:.2f} MB')
+    for e in plan.packages:
+        k=token(e)
+        print('已选择' if k in plan.roots else '前置',k,lib.info[k][0],e['name'],e['version'])
+    for e in plan.patches:print('汉化',token(e),e['name'],e['version'])
+    for w in dict.fromkeys(plan.warnings):print('提示',w)
+
+def run(argv=None):
+    args=parser().parse_args(argv)
+    cmd=args.cmd
+    m=Manager()
+    lib=m.lib
+    if cmd=='repository':
+        from repository import refresh
+        from packs import audit
+        if args.action=='refresh':refresh(m)
+        print(m.cache.storage.label,len(m.lib.rows),'个包')
+        if args.action=='verify':print(audit(m))
+        return
+    if cmd=='pack':
+        from packs import export_pack
+        mode='preset' if args.preset else 'profile' if args.profile else 'all'
+        if args.path.exists():raise Problem('目标文件已存在，请使用新文件名。')
+        print('导出文件数',export_pack(m,args.path,mode,args.preset or args.profile,args.base))
+        return
+    if cmd=='import-pack':
+        from packs import import_pack
+        print('新入库文件数',import_pack(m,args.path,args.create))
+        return
+    if cmd=='add':
+        import nexus_add as nx
+        raw=args.url
+        mid,fid,_=nx.parse_link(raw)
+        if args.file_id:
+            if fid and fid!=args.file_id:raise Problem('文件编号不一致。')
+            raw=nx.webpage(mid,args.file_id)
+        if args.archive:rows=[nx.offline_entry(raw,args.archive)]
+        else:rows=nx.discover(m,raw)
+        if len(rows)>1:
+            for e in rows:print(e['fileId'],e['version'],e['fileName'])
+            raise Problem('请选择 --file-id 指定要添加的文件。')
+        print('已入库',nx.ingest(m,raw,rows[0],args.archive))
+        return
+    if cmd=='presets':
+        show_presets(m,args.preset,args.chinese)
+        return
+    if cmd=='search':
+        pins=m.version_choices(lib.rows)
+        for k in lib.search(args.text):
+            cn,en,about,_=lib.info[k]
+            print(k,cn,en,pins.get(k,lib.items[k])['version'],about,sep='  ')
+        return
+    if cmd=='export':
+        files=[]
+        for s in args.mods:
+            e=next(x for x in lib.rows if x['modId']==2400) if s=='2400' else lib.items[lib.resolve(s)]
+            files.extend([e]+[lib.by_file[i] for i in e.get('translationFileIds',[])])
+        pins=m.version_choices(files,refresh=not args.offline)
+        print(m.export([{**e,**pins.get(token(e),{})} for e in files],args.offline))
+        return
+    if cmd=='doctor':
+        import shutil
+        print('游戏目录',m.game,'SMAPI', (m.game/'StardewModdingAPI.exe').is_file())
+        print('7-Zip',shutil.which('7z') or '未发现，RAR 和 7z 需要安装 7-Zip')
+        print('索引',len(lib.rows),'个包，当前来源',m.cache.storage.label)
+        print('本机原包归档',SEED if SEED.is_dir() else '未找到')
+        if args.s3:
+            if not m.cache.storage.s3:raise Problem('当前为本地仓库，未连接 S3。')
+            with tempfile.TemporaryDirectory() as tmp:
+                f=Path(tmp)/'index.json'
+                m.cache.download('index.json',f,8*1024**2)
+                if digest(f)!=PIN:raise Problem('S3 清单已变化，当前版本继续使用本地锁定索引。')
+                print('S3 索引一致')
+        return
+    if cmd=='create':
+        if not args.chinese and args.preset is None:raise Problem('--no-zh 需要和 --preset 一起使用。')
+        m.create(args.name,args.clone,preset=args.preset,chinese=args.chinese,offline=args.offline)
+        if args.preset is not None:
+            from presets import get_preset
+            preset=get_preset(args.preset)
+            if preset.note:print('提示',preset.note)
+        return
+    if not m.names():m.create('默认')
+    name=getattr(args,'profile',None) or m.default()
+    if cmd=='updates':
+        from updates import Preferences,check,apply_report
+        options=Preferences(upstream=not args.s3_only,prepare=args.prepare or args.apply)
+        report=check(m,[name],options)[name]
+        print(name,report.runtime,report.message())
+        for issue in report.issues:print('提示',issue)
+        for item in report.changes:
+            origin=m.cache.storage.label if item.source=='S3' else item.source
+            print(item.key,item.name,item.old,'→',item.new,origin,item.status,item.reason)
+        if not report.rev:raise Problem('检查未完成。')
+        if args.apply and report.ready:apply_report(m,report)
+        return
+    if cmd=='saves':
+        from steam_saves import Inventory
+        inventory=Inventory(m.saves)
+        for row in inventory.rows:
+            s=row.live
+            if not s and not args.all_steam:continue
+            if args.profile and (not s or args.profile!=s.profile):continue
+            print(row.name,'只读' if row.readonly else s.profile or '未分配',row.status or '游戏目录',
+                  inventory.label(row.account),sep='\t')
+        return
+    if cmd=='backup':
+        print(m.saves.backup(args.slot))
+        return
+    if cmd in ('bind','unbind','clone-save'):
+        if cmd=='clone-save':
+            slot=m.saves.clone(args.slot,name)
+        else:
+            slot=args.slot
+            m.saves.assign(slot,name if cmd=='bind' else '')
+        s=m.saves.get(slot)
+        print(s.name,'→',s.profile or '未分配')
+        if s.profile:
+            missing=m.saves.missing(s,m.current(name)['packages'])
+            if missing:print('缺少内容扩展','、'.join(missing))
+        return
+    if cmd=='profiles':
+        for n in m.names():print('*' if n==m.default() else ' ',n,len(m.current(n)['packages']),'个模组')
+        return
+    if cmd=='use':
+        m.use(args.name)
+        print('默认配置',args.name)
+        return
+    state=m.state(name)
+    current=m.current(name)
+    print('Profile',name)
+    if cmd=='launch':
+        slots=m.saves.scan()
+        print('此配置可见',sum(s.profile==name for s in slots),'个存档，未分配',sum(not s.profile for s in slots),'个。用 saves 查看，bind 分配。')
+        m.launch(name,args.dry_run,args.allow_missing)
+    elif cmd=='path':print(m.release(name)/'Mods')
+    elif cmd=='rollback':
+        m.rollback(name)
+        print('当前目录',m.release(name)/'Mods')
+    elif cmd=='list':
+        for k,v in current['packages'].items():
+            print(k,lib.info[k][0],v,'已选择' if k in current['roots'] else '依赖')
+        print('汉化文件 ID',*current['translations'])
+        for w in current['warnings']:print('提示',w)
+    else:
+        ids=[lib.resolve(s) for s in args.mods]
+        roots=list(current['roots'])
+        zh=current['chinese'] if args.zh is None else args.zh
+        if cmd=='fetch':roots=ids
+        elif cmd=='remove':
+            for k in set(ids):
+                if k not in roots:raise Problem(lib.info[k][0]+' 未被直接选择，不能直接移除自动前置。')
+                roots.remove(k)
+        else:roots.extend(ids)
+        plan=lib.plan(roots,zh)
+        if cmd in ('plan','fetch'):
+            plan=m.install_plan(plan,None if cmd=='fetch' else current,refresh=not getattr(args,'offline',False))
+        print('本体及前置',len(plan.packages),'汉化包',len(plan.patches))
+        if cmd=='plan':
+            for e in plan.files:
+                print(token(e),e['name'],e['version'])
+            for w in plan.warnings:print('提示',w)
+        elif cmd=='fetch':
+            with locked(m.home):m.fetch(plan,args.offline)
+        else:
+            if plan.matches(current):
+                print('已是目标配置。')
+                return
+            data=m.apply(name,plan,args.offline,state['current'])
+            if cmd=='remove':
+                for k in set(ids)&set(data['packages']):print('仍是其他组件所需的前置，已保留',lib.info[k][0])
+            print(m.release(name)/'Mods')
+
+if __name__=='__main__':
+    try:run()
+    except Exception as exc:
+        print('操作失败',str(exc),file=sys.stderr)
+        sys.exit(1)
+

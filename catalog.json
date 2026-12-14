@@ -1,0 +1,4909 @@
+[
+  {
+    "modId": 239,
+    "name": "NPC Map Locations",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/239?tab=files&file_id=165575",
+    "source": "nexus",
+    "version": "3.5.2",
+    "fileId": 165575,
+    "fileName": "NPC Map Locations 3.5.2-239-3-5-2-1777140225.zip",
+    "bytes": 122700,
+    "sha256": "448e58279be48bcbd56b2a3fa22cbff83c77af4c76d85cdf4c83ac1d31700d59",
+    "key": "archives/239/165575/NPC Map Locations 3.5.2-239-3-5-2-1777140225.zip",
+    "components": [
+      {
+        "uniqueId": "Bouhm.NPCMapLocations",
+        "version": "3.5.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 541,
+    "name": "Lookup Anything",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/541?tab=files&file_id=160470",
+    "source": "nexus",
+    "version": "1.55.0",
+    "fileId": 160470,
+    "fileName": "Lookup Anything 1.55.0-541-1-55-0-1773543281.zip",
+    "bytes": 631425,
+    "sha256": "25087ab8dd49535c93d2ad7366cb504bf11ec8caac928d64bf0b94e714efc6ab",
+    "key": "archives/541/160470/Lookup Anything 1.55.0-541-1-55-0-1773543281.zip",
+    "components": [
+      {
+        "uniqueId": "Pathoschild.LookupAnything",
+        "version": "1.55.0"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 1063,
+    "name": "Automate",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1063?tab=files&file_id=160585",
+    "source": "nexus",
+    "version": "2.6.1",
+    "fileId": 160585,
+    "fileName": "Automate 2.6.1-1063-2-6-1-1773591401.zip",
+    "bytes": 224321,
+    "sha256": "36ac15fc325eb5a71ffccc22db3a85f491c0c31fc4ca451a307592813e270801",
+    "key": "archives/1063/160585/Automate 2.6.1-1063-2-6-1-1773591401.zip",
+    "components": [
+      {
+        "uniqueId": "Pathoschild.Automate",
+        "version": "2.6.1"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 1348,
+    "name": "SpaceCore",
+    "group": "dependency",
+    "version": "1.28.4",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1348?tab=files&file_id=145986",
+    "source": "nexus",
+    "fileId": 145986,
+    "fileName": "SpaceCore 1.28.4-1348-1-28-4-1760884041.zip",
+    "bytes": 366701,
+    "sha256": "38e3023be12c3f4353587d3a3259e7d4756b4916e0070fe68d2f1f9db365de79",
+    "key": "archives/1348/145986/SpaceCore 1.28.4-1348-1-28-4-1760884041.zip",
+    "components": [
+      {
+        "uniqueId": "spacechase0.SpaceCore",
+        "version": "1.28.4"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [
+      167014
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 1915,
+    "name": "Content Patcher",
+    "group": "dependency",
+    "version": "2.9.1",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1915?tab=files&file_id=160463",
+    "source": "nexus",
+    "fileId": 160463,
+    "fileName": "Content Patcher 2.9.1-1915-2-9-1-1773542770.zip",
+    "bytes": 389967,
+    "sha256": "22962ecbeda204d207f66f4dded727a2ce67134f7decdd249c1024bbc4576817",
+    "key": "archives/1915/160463/Content Patcher 2.9.1-1915-2-9-1-1773542770.zip",
+    "components": [
+      {
+        "uniqueId": "Pathoschild.ContentPatcher",
+        "version": "2.9.1"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 2400,
+    "name": "SMAPI",
+    "group": "loader",
+    "version": "4.5.2",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/2400?tab=files&file_id=160380",
+    "source": "nexus",
+    "fileId": 160380,
+    "fileName": "SMAPI 4.5.2-2400-4-5-2-1773515243.zip",
+    "bytes": 41889142,
+    "sha256": "dd01ddca7b566bfe0d3b3d2d03833496abc56c53da976241f2ab443f5484acc4",
+    "key": "archives/2400/160380/SMAPI 4.5.2-2400-4-5-2-1773515243.zip",
+    "components": [],
+    "requiresModIds": [],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 3231,
+    "name": "Farm Type Manager",
+    "group": "dependency",
+    "version": "1.26.1",
+    "url": "https://github.com/Esca-MMC/FarmTypeManager/releases/download/1.26.1/FarmTypeManager.1.26.1.zip",
+    "source": "github",
+    "fileName": "FarmTypeManager.1.26.1.zip",
+    "bytes": 133975,
+    "sha256": "0b388cc93931f3c46609eedc55ac2ba6357ba6ed1b6adba0e2ae0f291db0f338",
+    "key": "archives/github/Esca-MMC/FarmTypeManager/1.26.1/FarmTypeManager.1.26.1.zip",
+    "components": [
+      {
+        "uniqueId": "Esca.FarmTypeManager",
+        "version": "1.26.1"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 3753,
+    "name": "Stardew Valley Expanded",
+    "group": "expansion",
+    "version": "1.15.11",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3753?tab=files&file_id=135998",
+    "source": "nexus",
+    "fileId": 135998,
+    "fileName": "-Stardew Valley Expanded--3753-1-15-11-1751325459.zip",
+    "bytes": 102328355,
+    "sha256": "eebd9edbe9df7c14d23acb0b1282b53fa494f0484cb18ee7ee4dfda48819ac80",
+    "key": "archives/3753/135998/-Stardew Valley Expanded--3753-1-15-11-1751325459.zip",
+    "components": [
+      {
+        "uniqueId": "FlashShifter.SVECode",
+        "version": "1.15.11"
+      },
+      {
+        "uniqueId": "FlashShifter.StardewValleyExpandedCP",
+        "version": "1.15.11"
+      },
+      {
+        "uniqueId": "FlashShifter.SVE-FTM",
+        "version": "1.15.11"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400,
+      3231
+    ],
+    "translationFileIds": [
+      136325
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 5098,
+    "name": "Generic Mod Config Menu",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5098?tab=files&file_id=145906",
+    "source": "nexus",
+    "version": "1.16.0",
+    "fileId": 145906,
+    "fileName": "Generic Mod Config Menu 1.16.0-5098-1-16-0-1760816937.zip",
+    "bytes": 108656,
+    "sha256": "9de4e26f1453adde4d7cdb0913e5af4cb2d36c1aff4d92447a659dd9adc01ef8",
+    "key": "archives/5098/145906/Generic Mod Config Menu 1.16.0-5098-1-16-0-1760816937.zip",
+    "components": [
+      {
+        "uniqueId": "spacechase0.GenericModConfigMenu",
+        "version": "1.16.0"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 5787,
+    "name": "East Scarp Remastered",
+    "group": "expansion",
+    "version": "3.0.9",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5787?tab=files&file_id=169442",
+    "source": "nexus",
+    "fileId": 169442,
+    "fileName": "East Scarp Remastered-5787-3-0-10-1780105585.zip",
+    "bytes": 40751667,
+    "sha256": "374491e0a7b70c01f02c19af0cb74d54758a0e8c26b84cdc955aa8ce44f4f7bb",
+    "key": "archives/5787/169442/East Scarp Remastered-5787-3-0-10-1780105585.zip",
+    "components": [
+      {
+        "uniqueId": "atravita.EastScarp",
+        "version": "3.0.9"
+      },
+      {
+        "uniqueId": "Lemurkat.EastScarp",
+        "version": "3.0.9"
+      },
+      {
+        "uniqueId": "Lemurkat.EastScarpe.FTM",
+        "version": "3.0.9"
+      },
+      {
+        "uniqueId": "Lemurkat.EastScarpNPCs",
+        "version": "3.0.9"
+      },
+      {
+        "uniqueId": "ES.BarberShop",
+        "version": "3.0.9"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      1915,
+      2400,
+      3231,
+      9599,
+      10448,
+      14493,
+      20139
+    ],
+    "translationFileIds": [
+      169581,
+      -169442
+    ],
+    "zhStatus": "embedded+separate",
+    "translationInstallOrder": [
+      169581,
+      -169442
+    ]
+  },
+  {
+    "modId": 7098,
+    "name": "UI Info Suite 2",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/7098?tab=files&file_id=116310",
+    "source": "nexus",
+    "version": "v2.3.7",
+    "fileId": 116310,
+    "fileName": "UI Info Suite 2 v2.3.7-7098-v2-3-7-1731439440.zip",
+    "bytes": 604187,
+    "sha256": "27ad51a664d37db1aeffc51bfa8493966f99614fc106383b18ae2fa5b800f975",
+    "key": "archives/7098/116310/UI Info Suite 2 v2.3.7-7098-v2-3-7-1731439440.zip",
+    "components": [
+      {
+        "uniqueId": "Annosz.UiInfoSuite2",
+        "version": "2.3.7"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 7286,
+    "name": "Ridgeside Village",
+    "group": "expansion",
+    "version": "2.5.17",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/7286?tab=files&file_id=116329",
+    "source": "nexus",
+    "fileId": 116329,
+    "fileName": "Ridgeside Village 2.5.17-7286-2-5-17-1731446698.zip",
+    "bytes": 55644254,
+    "sha256": "5dec6c6f9915f34290fca0ed6cff615e131bfd131a364dfda99447f89a17c2b4",
+    "key": "archives/7286/116329/Ridgeside Village 2.5.17-7286-2-5-17-1731446698.zip",
+    "components": [
+      {
+        "uniqueId": "Rafseazz.RSVCC",
+        "version": "2.5.17"
+      },
+      {
+        "uniqueId": "Rafseazz.RSVCP",
+        "version": "2.5.17"
+      },
+      {
+        "uniqueId": "Rafseazz.RSVFTM",
+        "version": "2.5.17"
+      },
+      {
+        "uniqueId": "Rafseazz.RidgesideVillage",
+        "version": "2.5.17"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      1915,
+      2400,
+      3231,
+      8626
+    ],
+    "translationFileIds": [
+      117495,
+      94538
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 8626,
+    "name": "Custom Companions",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/8626?tab=files&file_id=150992",
+    "source": "nexus",
+    "version": "5.1.0",
+    "fileId": 150992,
+    "fileName": "Custom Companions 5.1.0-8626-5-1-0-1766182318.zip",
+    "bytes": 79573,
+    "sha256": "c9c5a6d5f8cadaf67a1fb636e488eda12d34340a48f310d51074e308dbf40c62",
+    "key": "archives/8626/150992/Custom Companions 5.1.0-8626-5-1-0-1766182318.zip",
+    "components": [
+      {
+        "uniqueId": "PeacefulEnd.CustomCompanions",
+        "version": "5.1.0"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 9247,
+    "name": "Ridgeside Village - Chinese",
+    "group": "zh-CN",
+    "version": "2.5.17",
+    "target": 7286,
+    "url": "https://www.nexusmods.com/stardewvalley/mods/9247?tab=files&file_id=117495",
+    "source": "nexus",
+    "fileId": 117495,
+    "fileName": "Ridgeside Village chinese-9247-2-5-17-1732449848.zip",
+    "bytes": 820578,
+    "sha256": "90d92a9aa7dbf66e6a25ca2d38a10dc8954fd2dd9476232f99ce1b87385c66ad",
+    "key": "archives/9247/117495/Ridgeside Village chinese-9247-2-5-17-1732449848.zip",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      7286
+    ],
+    "targetFileId": 116329,
+    "targetVersion": "2.5.17",
+    "versionLabelMatch": true,
+    "manualReview": true
+  },
+  {
+    "modId": 9599,
+    "name": "Lumisteria Tilesheets - Indoor",
+    "group": "dependency",
+    "version": "1.4.0",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/9599?tab=files&file_id=83792",
+    "source": "nexus",
+    "fileId": 83792,
+    "fileName": "Lumisteria Tilesheets - Indoor-9599-1-4-0-1711044159.zip",
+    "bytes": 1560547,
+    "sha256": "3675a2eaaa75826094c49ba7986fb87b541042019d6b17bc553d084d376d6c20",
+    "key": "archives/9599/83792/Lumisteria Tilesheets - Indoor-9599-1-4-0-1711044159.zip",
+    "components": [
+      {
+        "uniqueId": "Lumisteria.LumiTilesheetsIndoor",
+        "version": "1.4.0"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 10342,
+    "name": "Stardew Valley Expanded - Chinese",
+    "group": "zh-CN",
+    "version": "1.15.11",
+    "target": 3753,
+    "url": "https://www.nexusmods.com/stardewvalley/mods/10342?tab=files&file_id=136325",
+    "source": "nexus",
+    "fileId": 136325,
+    "fileName": "Stardew Valley Expanded chinese-10342-1-15-11-1751722937.zip",
+    "bytes": 437208,
+    "sha256": "8b6aa2a0e84159af5da0beb34a5859e50cdf111c1c04d731f73beb6bf7defe66",
+    "key": "archives/10342/136325/Stardew Valley Expanded chinese-10342-1-15-11-1751722937.zip",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      3753
+    ],
+    "targetFileId": 135998,
+    "targetVersion": "1.15.11",
+    "versionLabelMatch": true,
+    "manualReview": true
+  },
+  {
+    "modId": 10448,
+    "name": "Lumisteria Tilesheets - Outdoor",
+    "group": "dependency",
+    "version": "1.4.0",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/10448?tab=files&file_id=83413",
+    "source": "nexus",
+    "fileId": 83413,
+    "fileName": "Lumisteria Tilesheets - Outdoor-10448-1-4-0-1710966924.zip",
+    "bytes": 1099863,
+    "sha256": "607c928453f5d03132c5c18f51be3ce8dd9e88937f8d6af26a9e32c5209709c8",
+    "key": "archives/10448/83413/Lumisteria Tilesheets - Outdoor-10448-1-4-0-1710966924.zip",
+    "components": [
+      {
+        "uniqueId": "Lumisteria.TtilesheetsOutdoor",
+        "version": "1.4.0"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 12414,
+    "name": "East Scarp Remastered Chinese Translation",
+    "group": "zh-CN",
+    "version": "3.0.9",
+    "target": 5787,
+    "url": "https://www.nexusmods.com/stardewvalley/mods/12414?tab=files&file_id=169581",
+    "source": "nexus",
+    "fileId": 169581,
+    "fileName": "East Scarp Remastered Chinese Translation-12414-3-0-9-1780233597.zip",
+    "bytes": 544178,
+    "sha256": "034ee61a17221bedbc774831079a5a893004c7049360e022f56a04649d68ea8a",
+    "key": "archives/12414/169581/East Scarp Remastered Chinese Translation-12414-3-0-9-1780233597.zip",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      5787
+    ],
+    "targetFileId": 169442,
+    "targetVersion": "3.0.9",
+    "versionLabelMatch": true,
+    "manualReview": true
+  },
+  {
+    "modId": 14493,
+    "name": "Mapping Extensions and Extra Properties",
+    "group": "dependency",
+    "version": "2.5.3",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/14493?tab=files&file_id=165323",
+    "source": "nexus",
+    "fileId": 165323,
+    "fileName": "MEEP-14493-2-5-3-1776948801.zip",
+    "bytes": 88852,
+    "sha256": "65848443a8762460cce29eadf3af80bb77c7f0aeefe073e52914a5567b131f41",
+    "key": "archives/14493/165323/MEEP-14493-2-5-3-1776948801.zip",
+    "components": [
+      {
+        "uniqueId": "DecidedlyHuman.MappingExtensionsAndExtraProperties",
+        "version": "2.5.3"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-player-text-found",
+    "note": "MEEP 2.5.3 唯一语言键为翻译检查提示，未发现玩家界面使用，无需另装。"
+  },
+  {
+    "modId": 20139,
+    "name": "HxW Tilesheets",
+    "group": "dependency",
+    "version": "2.0.0",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/20139?tab=files&file_id=137494",
+    "source": "nexus",
+    "fileId": 137494,
+    "fileName": "HxW Tilesheets-20139-2-0-0-1752884272.zip",
+    "bytes": 11988980,
+    "sha256": "0642c5cb0d96f47dc31ffc87b18d8855619ce247bfe63f2a61aa56b22f53db0f",
+    "key": "archives/20139/137494/HxW Tilesheets-20139-2-0-0-1752884272.zip",
+    "components": [
+      {
+        "uniqueId": "hxw.tilesheets",
+        "version": "2.0.0"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 8587,
+    "name": "Downtown Zuzu",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/8587?tab=files&file_id=115599",
+    "source": "nexus",
+    "version": "0.9.4",
+    "fileId": 115599,
+    "fileName": "Downtown Zuzu-8587-0-9-4-1731001938.zip",
+    "bytes": 117176106,
+    "sha256": "8b0a092ca558df761de0b58d18765556b94aad25059d00c59c8a41c98b00255d",
+    "key": "archives/8587/115599/Downtown Zuzu-8587-0-9-4-1731001938.zip",
+    "components": [
+      {
+        "uniqueId": "DTZ.DowntownZuzuBL",
+        "version": "0.9.4"
+      },
+      {
+        "uniqueId": "DTZ.DowntownZuzuCC",
+        "version": "0.9.4"
+      },
+      {
+        "uniqueId": "DTZ.DowntownZuzuCP",
+        "version": "0.9.4"
+      },
+      {
+        "uniqueId": "DTZ.DowntownZuzuDLL",
+        "version": "0.9.4"
+      },
+      {
+        "uniqueId": "DTZ.DowntownZuzuFTM",
+        "version": "0.9.4"
+      },
+      {
+        "uniqueId": "DTZ.DowntownZuzuMFM",
+        "version": "0.9.4"
+      },
+      {
+        "uniqueId": "DTZ.DowntownZuzuTS",
+        "version": "0.9.4"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      1536,
+      1915,
+      2400,
+      3231,
+      6183,
+      8626,
+      21264
+    ],
+    "translationFileIds": [
+      119586
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 8630,
+    "name": "Walk to the Desert Redux - 1.3.3",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/8630?tab=files&file_id=93567",
+    "source": "nexus",
+    "version": "1.3.3",
+    "fileId": 93567,
+    "fileName": "Walk to the Desert Redux - 1.3.3-8630-1-3-3-1713517492.zip",
+    "bytes": 4221039,
+    "sha256": "e51bf5fc9b97ab5466215336fb879c21e18ddbdb8e5456b9040116ca705f19b5",
+    "key": "archives/8630/93567/Walk to the Desert Redux - 1.3.3-8630-1-3-3-1713517492.zip",
+    "components": [
+      {
+        "uniqueId": "Tarniyar.CP.WalkToDesert",
+        "version": "1.3.3"
+      },
+      {
+        "uniqueId": "Tarniyar.FTM.WalkToDesert",
+        "version": "1.3.3"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400,
+      3231
+    ],
+    "translationFileIds": [
+      93664
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 12369,
+    "name": "Sword and Sorcery for East Scarp Remastered",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/12369?tab=files&file_id=149916",
+    "source": "nexus",
+    "version": "2.3.10",
+    "fileId": 149916,
+    "fileName": "Sword and Sorcery for East Scarp Remastered-12369-2-3-10-1764951289.zip",
+    "bytes": 71720699,
+    "sha256": "a140b36871317b54dc37eff7324861067fded264b60c6893d2c4b590ed62e28e",
+    "key": "archives/12369/149916/Sword and Sorcery for East Scarp Remastered-12369-2-3-10-1764951289.zip",
+    "components": [
+      {
+        "uniqueId": "DN.SnS",
+        "version": "2.3.10"
+      },
+      {
+        "uniqueId": "KCC.SnS",
+        "version": "2.3.10"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      1915,
+      2400,
+      5787,
+      9599,
+      10448,
+      14493
+    ],
+    "translationFileIds": [
+      149974,
+      -149916
+    ],
+    "zhStatus": "separate",
+    "translationInstallOrder": [
+      149974,
+      -149916
+    ]
+  },
+  {
+    "modId": 10770,
+    "name": "Lurking in the Dark (ESR)",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/10770?tab=files&file_id=147258",
+    "source": "nexus",
+    "version": "3.0.11",
+    "fileId": 147258,
+    "fileName": "Lurking in the Dark (ESR)-10770-3-0-11-1762323807.zip",
+    "bytes": 7168300,
+    "sha256": "153b56c57c9435450a6187bf300185858f38498ffff6a5e27311e6755f754e05",
+    "key": "archives/10770/147258/Lurking in the Dark (ESR)-10770-3-0-11-1762323807.zip",
+    "components": [
+      {
+        "uniqueId": "7thAxis.LitD.CP",
+        "version": "3.0.11"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400,
+      5787
+    ],
+    "translationFileIds": [
+      147164
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 16197,
+    "name": "BearFam",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/16197?tab=files&file_id=147520",
+    "source": "nexus",
+    "version": "1.1.1",
+    "fileId": 147520,
+    "fileName": "BearFam-16197-1-1-1-1762614251.zip",
+    "bytes": 21927236,
+    "sha256": "e90f9d4de4b283c118d7ec6dc2b2b11b917ad3dfd6ed99511b4f1d5c16ca5407",
+    "key": "archives/16197/147520/BearFam-16197-1-1-1-1762614251.zip",
+    "components": [
+      {
+        "uniqueId": "MadDog.HashtagBearFam",
+        "version": "1.1.1"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      1915,
+      2400,
+      5098,
+      14493,
+      27100
+    ],
+    "translationFileIds": [
+      147523
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 13883,
+    "name": "Eli and Dylan",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/13883?tab=files&file_id=147734",
+    "source": "nexus",
+    "version": "1.4.4",
+    "fileId": 147734,
+    "fileName": "Eli and Dylan-13883-1-4-4-1762808696.zip",
+    "bytes": 20597065,
+    "sha256": "699499cebe08c713d5bf95f032e538f01496d71a3745b6c96c4a45a3c1c7d9e2",
+    "key": "archives/13883/147734/Eli and Dylan-13883-1-4-4-1762808696.zip",
+    "components": [
+      {
+        "uniqueId": "atravita.NovaNPCTest",
+        "version": "1.4.4"
+      },
+      {
+        "uniqueId": "TenebrousNova.EliDylanCC",
+        "version": "1.4.4"
+      },
+      {
+        "uniqueId": "TenebrousNova.EliDylan.CP",
+        "version": "1.4.4"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400,
+      5787,
+      8626,
+      27100
+    ],
+    "translationFileIds": [
+      194166
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 18176,
+    "name": "Nora the Herpetologist",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/18176?tab=files&file_id=155655",
+    "source": "nexus",
+    "version": "2.9.2",
+    "fileId": 155655,
+    "fileName": "Nora the Herpetologist-18176-2-9-2-1769998485.zip",
+    "bytes": 6086450,
+    "sha256": "bc37f6821c2079704bc3ce9956883ac4a1c6c043994d8938dcbffc0090b7e6a4",
+    "key": "archives/18176/155655/Nora the Herpetologist-18176-2-9-2-1769998485.zip",
+    "components": [
+      {
+        "uniqueId": "Bagi.Nora.CP",
+        "version": "2.9.2"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400,
+      5787
+    ],
+    "translationFileIds": [
+      155694
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 29995,
+    "name": "Metalcore Goes Cottagecore",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/29995?tab=files&file_id=153355",
+    "source": "nexus",
+    "version": "1.1.2",
+    "fileId": 153355,
+    "fileName": "Metalcore Goes Cottagecore-29995-1-1-2-1768284295.zip",
+    "bytes": 3030360,
+    "sha256": "81bfddd672f9e9541ac595c580a626949061b6921ffac3c7e26744c0a8f91e68",
+    "key": "archives/29995/153355/Metalcore Goes Cottagecore-29995-1-1-2-1768284295.zip",
+    "components": [
+      {
+        "uniqueId": "Squeaks.MGCCC",
+        "version": "1.0.0"
+      },
+      {
+        "uniqueId": "Squeaks.MGC.CP",
+        "version": "1.1.2"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      1915,
+      2400,
+      5787,
+      8626,
+      14493,
+      20139,
+      27100,
+      38116
+    ],
+    "translationFileIds": [
+      152320
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 18109,
+    "name": "Distant Lands - Witch Swamp Overhaul",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/18109?tab=files&file_id=183905",
+    "source": "nexus",
+    "version": "2.3.0",
+    "fileId": 183905,
+    "fileName": "Distant Lands - Witch Swamp Overhaul 18109 2.3.0 2026-09-23T18-20Z GpzvK76KT.zip",
+    "bytes": 2388010,
+    "sha256": "2a811b611a46ee1e4e75adfeba599547a262b47e451e306017ec61959de84190",
+    "key": "archives/18109/183905/Distant Lands - Witch Swamp Overhaul 18109 2.3.0 2026-09-23T18-20Z GpzvK76KT.zip",
+    "components": [
+      {
+        "uniqueId": "AimonsWitchSwampOverhaulPatches",
+        "version": "2.3.0"
+      },
+      {
+        "uniqueId": "Aimon111.WitchSwampOverhaulCP",
+        "version": "2.3.0"
+      },
+      {
+        "uniqueId": "Aimon111.WitchSwampOverhaulFTM",
+        "version": "2.3.0"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      1915,
+      2400,
+      3231
+    ],
+    "translationFileIds": [
+      167945
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 6372,
+    "name": "Stardew Aquarium",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/6372?tab=files&file_id=126216",
+    "source": "nexus",
+    "version": "2.3.0",
+    "fileId": 126216,
+    "fileName": "Stardew Aquarium-6372-2-3-0-1740690401.zip",
+    "bytes": 5617296,
+    "sha256": "a7cef3cea92c7f8c4ca195e9fc02f9111d35c13a7874c16d456439ec018f3af5",
+    "key": "archives/6372/126216/Stardew Aquarium-6372-2-3-0-1740690401.zip",
+    "components": [
+      {
+        "uniqueId": "Cherry.StardewAquarium",
+        "version": "2.3.0"
+      },
+      {
+        "uniqueId": "Gervig91.StardewAquariumCC",
+        "version": "2.3.0"
+      },
+      {
+        "uniqueId": "Gervig91.StardewAquariumCP",
+        "version": "2.3.0"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400,
+      8000,
+      8626,
+      9296,
+      20139
+    ],
+    "translationFileIds": [
+      128534,
+      -126216
+    ],
+    "zhStatus": "embedded+separate",
+    "translationInstallOrder": [
+      128534,
+      -126216
+    ]
+  },
+  {
+    "modId": 6830,
+    "name": "Love of Cooking",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/6830?tab=files&file_id=187886",
+    "source": "nexus",
+    "version": "2.0.9",
+    "fileId": 187886,
+    "fileName": "Love of Cooking 6830 2.0.9 2026-10-22T02-00Z M3Q90NtdG.zip",
+    "bytes": 415195,
+    "sha256": "5911444325c3cc21604719fddada36ff854748ee8b31448aa7e926586cb88828",
+    "key": "archives/6830/187886/Love of Cooking 6830 2.0.9 2026-10-22T02-00Z M3Q90NtdG.zip",
+    "components": [
+      {
+        "uniqueId": "blueberry.LoveOfCooking",
+        "version": "2.0.9"
+      },
+      {
+        "uniqueId": "blueberry.LoveOfCooking.CP",
+        "version": "2.0.9"
+      },
+      {
+        "uniqueId": "blueberry.LoveOfCooking.EN",
+        "version": "2.0.9"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      1915,
+      2400
+    ],
+    "translationFileIds": [
+      146319
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 6966,
+    "name": "Community Center Reimagined",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/6966?tab=files&file_id=152808",
+    "source": "nexus",
+    "version": "1.3.2",
+    "fileId": 152808,
+    "fileName": "Community Center Reimagined-6966-1-3-2-1767898393.zip",
+    "bytes": 140271,
+    "sha256": "5b49b7d2840b7bfb091100d0fe37a903d81123131b6c844487df2d40950e2b90",
+    "key": "archives/6966/152808/Community Center Reimagined-6966-1-3-2-1767898393.zip",
+    "components": [
+      {
+        "uniqueId": "LemurKat.CommunityCenter.CP",
+        "version": "1.3.2"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [
+      66018
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 4,
+    "name": "CJB Cheats Menu 1.42.0",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/4?tab=files&file_id=164952",
+    "source": "nexus",
+    "version": "1.42.0",
+    "fileId": 164952,
+    "fileName": "CJB Cheats Menu 1.42.0-4-1-42-0-1776647245.zip",
+    "bytes": 209819,
+    "sha256": "2b203c3de7ef28008ce432c0120c5d94bdaccb12b99538088268544ae92dd9ae",
+    "key": "archives/4/164952/CJB Cheats Menu 1.42.0-4-1-42-0-1776647245.zip",
+    "components": [
+      {
+        "uniqueId": "CJBok.CheatsMenu",
+        "version": "1.42.0"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 93,
+    "name": "CJB Item Spawner 2.5.6",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/93?tab=files&file_id=160593",
+    "source": "nexus",
+    "version": "2.5.6",
+    "fileId": 160593,
+    "fileName": "CJB Item Spawner 2.5.6-93-2-5-6-1773593367.zip",
+    "bytes": 84124,
+    "sha256": "fcc01bb94f4690af8317f099e5772e24edb260bed056408ed67add86de95d850",
+    "key": "archives/93/160593/CJB Item Spawner 2.5.6-93-2-5-6-1773593367.zip",
+    "components": [
+      {
+        "uniqueId": "CJBok.ItemSpawner",
+        "version": "2.5.6"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 1401,
+    "name": "Tractor Mod 4.24.4",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1401?tab=files&file_id=160476",
+    "source": "nexus",
+    "version": "4.24.4",
+    "fileId": 160476,
+    "fileName": "Tractor Mod 4.24.4-1401-4-24-4-1773543639.zip",
+    "bytes": 368856,
+    "sha256": "7042c057f53c8ff27c3ef9d6d3de84d5d6035c0a12501be647c8ca2bad6c5d9c",
+    "key": "archives/1401/160476/Tractor Mod 4.24.4-1401-4-24-4-1773543639.zip",
+    "components": [
+      {
+        "uniqueId": "Pathoschild.TractorMod",
+        "version": "4.24.4"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 518,
+    "name": "Chests Anywhere 1.30.1",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/518?tab=files&file_id=160464",
+    "source": "nexus",
+    "version": "1.30.1",
+    "fileId": 160464,
+    "fileName": "Chests Anywhere 1.30.1-518-1-30-1-1773542861.zip",
+    "bytes": 190526,
+    "sha256": "27484771c8b359bb404acd7a42ac39cd69b0a0a3c36d62572fbeab6717ad208e",
+    "key": "archives/518/160464/Chests Anywhere 1.30.1-518-1-30-1-1773542861.zip",
+    "components": [
+      {
+        "uniqueId": "Pathoschild.ChestsAnywhere",
+        "version": "1.30.1"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 859,
+    "name": "BetterRanching",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/859?tab=files&file_id=190873",
+    "source": "nexus",
+    "version": "2.0.6",
+    "fileId": 190873,
+    "fileName": "BetterRanching 859 2.0.6 2026-11-11T01-39Z q0sG1crbG.zip",
+    "bytes": 24779,
+    "sha256": "581b02a1fea69ff4e92aeda78bd8124b346205234ab0d4df464c518c1512c6df",
+    "key": "archives/859/190873/BetterRanching 859 2.0.6 2026-11-11T01-39Z q0sG1crbG.zip",
+    "components": [
+      {
+        "uniqueId": "BetterRanching",
+        "version": "2.0.6"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 963,
+    "name": "SkullCavernElevator",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/963?tab=files&file_id=115452",
+    "source": "nexus",
+    "version": "1.6.2",
+    "fileId": 115452,
+    "fileName": "SkullCavernElevator-963-1-6-2-1730921454.zip",
+    "bytes": 177512,
+    "sha256": "f9d80157bd1241cedb9a2011d4e8ac11eeeb0c1a354d1d9a7bb1353f9a4544e1",
+    "key": "archives/963/115452/SkullCavernElevator-963-1-6-2-1730921454.zip",
+    "components": [
+      {
+        "uniqueId": "SkullCavernElevator",
+        "version": "1.6.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [
+      -115452
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 1845,
+    "name": "Bigger Backpack",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1845?tab=files&file_id=102115",
+    "source": "nexus",
+    "version": "7.3",
+    "fileId": 102115,
+    "fileName": "Bigger Backpack-1845-7-3-1717278557.zip",
+    "bytes": 43439,
+    "sha256": "e652ee3612a631886543e55e4ef3bb3b9d72df44ce0cef83817b53381d1412f5",
+    "key": "archives/1845/102115/Bigger Backpack-1845-7-3-1717278557.zip",
+    "components": [
+      {
+        "uniqueId": "spacechase0.BiggerBackpack",
+        "version": "7.3"
+      }
+    ],
+    "requiresModIds": [
+      2400,
+      3213
+    ],
+    "translationFileIds": [
+      137322
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 6304,
+    "name": "Destroyable Bushes v1.5.2",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/6304?tab=files&file_id=131878",
+    "source": "nexus",
+    "version": "1.5.2",
+    "fileId": 131878,
+    "fileName": "Destroyable Bushes v1.5.2-6304-1-5-2-1746667417.zip",
+    "bytes": 44252,
+    "sha256": "e8e19ad1bad80ea399789cae97143d70bb343a6ac8166f5234931d8492b502ac",
+    "key": "archives/6304/131878/Destroyable Bushes v1.5.2-6304-1-5-2-1746667417.zip",
+    "components": [
+      {
+        "uniqueId": "Esca.DestroyableBushes",
+        "version": "1.5.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 2736,
+    "name": "Movement Speed",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/2736?tab=files&file_id=115436",
+    "source": "nexus",
+    "version": "7.3",
+    "fileId": 115436,
+    "fileName": "Movement Speed-2736-7-3-1730903962.zip",
+    "bytes": 16434,
+    "sha256": "1e8c1ddbd58008e42b5161144d7074482326f94fbcf1a8d2a0e46e6722e07b71",
+    "key": "archives/2736/115436/Movement Speed-2736-7-3-1730903962.zip",
+    "components": [
+      {
+        "uniqueId": "bcmpinc.MovementSpeed",
+        "version": "7.3"
+      }
+    ],
+    "requiresModIds": [
+      2400,
+      3213
+    ],
+    "translationFileIds": [
+      107561
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 169,
+    "name": "TimeSpeed 2.8.1",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/169?tab=files&file_id=160619",
+    "source": "nexus",
+    "version": "2.8.1",
+    "fileId": 160619,
+    "fileName": "TimeSpeed 2.8.1-169-2-8-1-1773598869.zip",
+    "bytes": 58881,
+    "sha256": "3790088dd3ceebdab6d2b2cf015a30a6449f8c4f59d86d1f642d511f62ef3483",
+    "key": "archives/169/160619/TimeSpeed 2.8.1-169-2-8-1-1773598869.zip",
+    "components": [
+      {
+        "uniqueId": "cantorsdust.TimeSpeed",
+        "version": "2.8.1"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 8897,
+    "name": "Visible FIsh 0.4.2",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/8897?tab=files&file_id=100507",
+    "source": "nexus",
+    "version": "0.4.2",
+    "fileId": 100507,
+    "fileName": "Visible FIsh 0.4.2-8897-0-4-2-1716408510.zip",
+    "bytes": 42255,
+    "sha256": "6a5daeb712d83af4a59662a6546ffaa1e761e6a9363d4a5d5ac81c70cd3f6267",
+    "key": "archives/8897/100507/Visible FIsh 0.4.2-8897-0-4-2-1716408510.zip",
+    "components": [
+      {
+        "uniqueId": "shekurika.WaterFish",
+        "version": "0.4.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [
+      118138
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 3623,
+    "name": "Fishing Made Easy Suite 7.2.1",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3623?tab=files&file_id=177496",
+    "source": "nexus",
+    "version": "7.2.1",
+    "fileId": 177496,
+    "fileName": "Fishing Made Easy Suite 7.2.1 3623 7.2.1 2026-08-06T03-08Z ARjN6rZ44.zip",
+    "bytes": 264840,
+    "sha256": "bb242a4ff8541eeaf259009667d7a69d2ee91be6bce2b9c66350a34ceb80e1f0",
+    "key": "archives/3623/177496/Fishing Made Easy Suite 7.2.1 3623 7.2.1 2026-08-06T03-08Z ARjN6rZ44.zip",
+    "components": [
+      {
+        "uniqueId": "Ericlegacy.FishingMadeEasy",
+        "version": "7.2.1"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400,
+      5098
+    ],
+    "translationFileIds": [
+      84326
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 4713,
+    "name": "Stardew Notifications",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/4713?tab=files&file_id=86945",
+    "source": "nexus",
+    "version": "1.8.19",
+    "fileId": 86945,
+    "fileName": "Stardew Notifications-4713-1-8-19-1711749626.zip",
+    "bytes": 52531,
+    "sha256": "383d0b296fe290c4f16df04e057d31536c4afcab536e6b97918543b195fc3f04",
+    "key": "archives/4713/86945/Stardew Notifications-4713-1-8-19-1711749626.zip",
+    "components": [
+      {
+        "uniqueId": "mondopandora.stardewnotification",
+        "version": "1.8.19"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [
+      111870
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 15223,
+    "name": "PassableCrops",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/15223?tab=files&file_id=192485",
+    "source": "nexus",
+    "version": "1.3.2",
+    "fileId": 192485,
+    "fileName": "PassableCrops 15223 1.3.2 2026-11-24T21-13Z q0sG1cCD1.zip",
+    "bytes": 23825,
+    "sha256": "4d163f7c6dc97f4f7b99fb125a8f9e6d13bd06b9fa7c579b9bec76877bb89f98",
+    "key": "archives/15223/192485/PassableCrops 15223 1.3.2 2026-11-24T21-13Z q0sG1cCD1.zip",
+    "components": [
+      {
+        "uniqueId": "NCarigon.PassableCrops",
+        "version": "1.3.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [
+      139531,
+      -192485
+    ],
+    "zhStatus": "separate",
+    "translationInstallOrder": [
+      139531,
+      -192485
+    ]
+  },
+  {
+    "modId": 3213,
+    "name": "Stardew Hack",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3213?tab=files&file_id=115429",
+    "source": "nexus",
+    "version": "7.4",
+    "fileId": 115429,
+    "fileName": "Stardew Hack-3213-7-4-1730901861.zip",
+    "bytes": 33427,
+    "sha256": "c1b1ba866f9fd73edd423186dd2863b4b69e20b1ce869c23a90c089fcfda6641",
+    "key": "archives/3213/115429/Stardew Hack-3213-7-4-1730901861.zip",
+    "components": [
+      {
+        "uniqueId": "bcmpinc.StardewHack",
+        "version": "7.4"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [
+      117004
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 1720,
+    "name": "Json Assets 1.11.11",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1720?tab=files&file_id=145905",
+    "source": "nexus",
+    "version": "1.11.11",
+    "fileId": 145905,
+    "fileName": "Json Assets 1.11.11-1720-1-11-11-1760816874.zip",
+    "bytes": 169244,
+    "sha256": "e07d0fe3b477f057ced2cb9e9aa24b6312720c705aa8d2b7e2d8d4976669e3ba",
+    "key": "archives/1720/145905/Json Assets 1.11.11-1720-1-11-11-1760816874.zip",
+    "components": [
+      {
+        "uniqueId": "spacechase0.JsonAssets",
+        "version": "1.11.11"
+      }
+    ],
+    "requiresModIds": [
+      1348,
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 1536,
+    "name": "MailFrameworkMod-v1.20.0",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1536?tab=files&file_id=128517",
+    "source": "nexus",
+    "version": "1.20.0",
+    "fileId": 128517,
+    "fileName": "MailFrameworkMod-v1.20.0-1536-1-20-0-1743142619.zip",
+    "bytes": 50662,
+    "sha256": "dc7287fce3659f529d28de1579fbca5d2271805247257b45c29345ad14f43951",
+    "key": "archives/1536/128517/MailFrameworkMod-v1.20.0-1536-1-20-0-1743142619.zip",
+    "components": [
+      {
+        "uniqueId": "DIGUS.MailFrameworkMod",
+        "version": "1.20.0"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 6183,
+    "name": "Train Station 2.2.2",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/6183?tab=files&file_id=160662",
+    "source": "nexus",
+    "version": "2.2.2",
+    "fileId": 160662,
+    "fileName": "Train Station 2.2.2-6183-2-2-2-1773613528.zip",
+    "bytes": 35184,
+    "sha256": "9b671bd1b90ed4342ef0a1de4236594b840a5bb2978ead79073e291977c46af5",
+    "key": "archives/6183/160662/Train Station 2.2.2-6183-2-2-2-1773613528.zip",
+    "components": [
+      {
+        "uniqueId": "Cherry.TrainStation",
+        "version": "2.2.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 21264,
+    "name": "BusLocations.zip",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/21264?tab=files&file_id=152139",
+    "source": "nexus",
+    "version": "v2.1.1",
+    "fileId": 152139,
+    "fileName": "BusLocations.zip-21264-v2-1-1-1767356944.zip",
+    "bytes": 18218,
+    "sha256": "4a7533655111a6897f363477fb0b653b8e3dec564fbb64057da568c830c7b6dc",
+    "key": "archives/21264/152139/BusLocations.zip-21264-v2-1-1-1767356944.zip",
+    "components": [
+      {
+        "uniqueId": "hootless.BusLocations",
+        "version": "2.1.1"
+      },
+      {
+        "uniqueId": "hootless.BLDesert",
+        "version": "1.0.5"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [
+      -152139
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 6529,
+    "name": "Expanded Preconditions Utility 1.1.2",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/6529?tab=files&file_id=160649",
+    "source": "nexus",
+    "version": "1.1.2",
+    "fileId": 160649,
+    "fileName": "Expanded Preconditions Utility 1.1.2-6529-1-1-2-1773612039.zip",
+    "bytes": 23268,
+    "sha256": "699a672701358a7d2ba505d9d43d3c8f7bccdf8ebad0ce02725462b09a85f72e",
+    "key": "archives/6529/160649/Expanded Preconditions Utility 1.1.2-6529-1-1-2-1773612039.zip",
+    "components": [
+      {
+        "uniqueId": "Cherry.ExpandedPreconditionsUtility",
+        "version": "1.1.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 4736,
+    "name": "DaisyNiko's Tilesheets",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/4736?tab=files&file_id=189236",
+    "source": "nexus",
+    "version": "2.0.2",
+    "fileId": 189236,
+    "fileName": "DaisyNiko_s Tilesheets 4736 2.0.2 2026-10-30T04-41Z sewzgC3vf.zip",
+    "bytes": 5549952,
+    "sha256": "3bf41abfbe379e91c24475d49181f82d947616cb999ba0674553fc52ac7a286a",
+    "key": "archives/4736/189236/DaisyNiko_s Tilesheets 4736 2.0.2 2026-10-30T04-41Z sewzgC3vf.zip",
+    "components": [
+      {
+        "uniqueId": "DaisyNiko.Tilesheets",
+        "version": "2.0.2"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 38116,
+    "name": "PC's Tilesheets",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/38116?tab=files&file_id=153808",
+    "source": "nexus",
+    "version": "1.1.0",
+    "fileId": 153808,
+    "fileName": "PC_s Tilesheets-38116-1-1-0-1768632413.zip",
+    "bytes": 551637,
+    "sha256": "8a382e76eaf9fbbab79a8269cac50b5b3acf024db67ab40c6749d6cfefce9974",
+    "key": "archives/38116/153808/PC_s Tilesheets-38116-1-1-0-1768632413.zip",
+    "components": [
+      {
+        "uniqueId": "PC.Tilesheets",
+        "version": "1.1.0"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 27100,
+    "name": "Button's Extra Trigger Action Stuff",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/27100?tab=files&file_id=182388",
+    "source": "nexus",
+    "version": "3.5.2",
+    "fileId": 182388,
+    "fileName": "Button_s Extra Trigger Action Stuff 27100 3.5.2 2026-09-11T21-46Z KAEi8aXDI.zip",
+    "bytes": 125455,
+    "sha256": "b8c8b170d8d9c87b70aa22c240bb9437d92d8e21c611b61f3f88f8abdd5d3abc",
+    "key": "archives/27100/182388/Button_s Extra Trigger Action Stuff 27100 3.5.2 2026-09-11T21-46Z KAEi8aXDI.zip",
+    "components": [
+      {
+        "uniqueId": "Spiderbuttons.BETAS",
+        "version": "3.5.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 29073,
+    "name": "TrinketTinker",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/29073?tab=files&file_id=194046",
+    "source": "nexus",
+    "version": "1.9.4",
+    "fileId": 194046,
+    "fileName": "TrinketTinker 29073 1.9.4 2026-12-06T01-49Z IxTXlKETb.zip",
+    "bytes": 164877,
+    "sha256": "d259634846279dc78769a0424f8e233622f6fd7d03697c7cbe29e3511cacad80",
+    "key": "archives/29073/194046/TrinketTinker 29073 1.9.4 2026-12-06T01-49Z IxTXlKETb.zip",
+    "components": [
+      {
+        "uniqueId": "mushymato.TrinketTinker",
+        "version": "1.9.4"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 9246,
+    "name": "Alternative Textures 8.1.1",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/9246?tab=files&file_id=152290",
+    "source": "nexus",
+    "version": "8.1.1",
+    "fileId": 152290,
+    "fileName": "Alternative Textures 8.1.1-9246-8-1-1-1767465692.zip",
+    "bytes": 160507,
+    "sha256": "100fb305a35b0891009ad5280ec63bc4d20e6c99202905b3e2ff05689acb6748",
+    "key": "archives/9246/152290/Alternative Textures 8.1.1-9246-8-1-1-1767465692.zip",
+    "components": [
+      {
+        "uniqueId": "PeacefulEnd.AlternativeTextures",
+        "version": "8.1.1"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [
+      154675
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 9969,
+    "name": "Fashion Sense 7.6.0",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/9969?tab=files&file_id=193526",
+    "source": "nexus",
+    "version": "7.6.0",
+    "fileId": 193526,
+    "fileName": "Fashion Sense 7.6.0 9969 7.6.0 2026-12-03T02-42Z ml7ZDQBMc.zip",
+    "bytes": 318934,
+    "sha256": "53cdbb980d9fd6d2702e7ce5b69af04457fa3f1e1b209149b621deb461023c66",
+    "key": "archives/9969/193526/Fashion Sense 7.6.0 9969 7.6.0 2026-12-03T02-42Z ml7ZDQBMc.zip",
+    "components": [
+      {
+        "uniqueId": "PeacefulEnd.FashionSense",
+        "version": "7.6.0"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 8000,
+    "name": "Central Station 1.7.0",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/8000?tab=files&file_id=160461",
+    "source": "nexus",
+    "version": "1.7.0",
+    "fileId": 160461,
+    "fileName": "Central Station 1.7.0-8000-1-7-0-1773542663.zip",
+    "bytes": 297020,
+    "sha256": "488efad02ee619c37ea50c24d50e5682610b59d46aead5c359c7d393de1bde16",
+    "key": "archives/8000/160461/Central Station 1.7.0-8000-1-7-0-1773542663.zip",
+    "components": [
+      {
+        "uniqueId": "Pathoschild.CentralStation",
+        "version": "1.7.0"
+      },
+      {
+        "uniqueId": "Pathoschild.CentralStation.Content",
+        "version": "1.7.0"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 9296,
+    "name": "EMP v1.7.2",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/9296?tab=files&file_id=147269",
+    "source": "nexus",
+    "version": "1.7.2",
+    "fileId": 147269,
+    "fileName": "EMP v1.7.2-9296-1-7-2-1762334786.zip",
+    "bytes": 56668,
+    "sha256": "f83455443dd7f5ff40435e8e94510b750df1216e45c24b56a8dc12fb0b826d9e",
+    "key": "archives/9296/147269/EMP v1.7.2-9296-1-7-2-1762334786.zip",
+    "components": [
+      {
+        "uniqueId": "Esca.EMP",
+        "version": "1.7.2"
+      }
+    ],
+    "requiresModIds": [
+      2400
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded"
+  },
+  {
+    "modId": 5450,
+    "name": "Seasonal Cute Characters",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5450?tab=files&file_id=188508",
+    "source": "nexus",
+    "version": "6.1.4",
+    "fileId": 188508,
+    "fileName": "Seasonal Cute Characters 5450 6.1.4 2026-10-25T17-35Z sewzgC37U.zip",
+    "bytes": 33371765,
+    "sha256": "352aa44fa7a3adf7bf0b6d05c2ede9d4d5c5512b5c445c8282c0c879355e2b8b",
+    "key": "archives/5450/188508/Seasonal Cute Characters 5450 6.1.4 2026-10-25T17-35Z sewzgC37U.zip",
+    "components": [
+      {
+        "uniqueId": "Poltergeister.SeasonalCuteCharacters",
+        "version": "6.1.4"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [
+      167038
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 5969,
+    "name": "Seasonal Cute Characters- SVE",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5969?tab=files&file_id=99115",
+    "source": "nexus",
+    "version": "3.0.0",
+    "fileId": 99115,
+    "fileName": "Seasonal Cute Characters- SVE-5969-3-0-0-1715713453.zip",
+    "bytes": 17610112,
+    "sha256": "8e8af497d133ee23aa6333b97d3f9105a86ab931c2b55498e2dcc1190fa34c98",
+    "key": "archives/5969/99115/Seasonal Cute Characters- SVE-5969-3-0-0-1715713453.zip",
+    "components": [
+      {
+        "uniqueId": "Poltergeister.SeasonalCuteSpritesSVE",
+        "version": "3.0.0"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400,
+      3753
+    ],
+    "translationFileIds": [
+      107719
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 5255,
+    "name": "DaisyNiko's Earthy Recolour",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5255?tab=files&file_id=115793",
+    "source": "nexus",
+    "version": "1.4.4",
+    "fileId": 115793,
+    "fileName": "DaisyNiko_s Earthy Recolour-5255-1-4-4-1731115201.zip",
+    "bytes": 8353072,
+    "sha256": "f146618d23a2497dbcd00ed41a052d376ac6017b0d15610e8995901a51a17599",
+    "key": "archives/5255/115793/DaisyNiko_s Earthy Recolour-5255-1-4-4-1731115201.zip",
+    "components": [
+      {
+        "uniqueId": "DaisyNiko.EarthyRecolour",
+        "version": "1.4.4"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [
+      134104
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 6166,
+    "name": "Overgrown Flowery Interface",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/6166?tab=files&file_id=96126",
+    "source": "nexus",
+    "version": "1.6.4",
+    "fileId": 96126,
+    "fileName": "Overgrown Flowery Interface-6166-1-6-4-1714358805.zip",
+    "bytes": 1722940,
+    "sha256": "4caf920d320e8ebb6b673b8c5fe302b62d7f7167f930ab1c2dd4da7720f56ff2",
+    "key": "archives/6166/96126/Overgrown Flowery Interface-6166-1-6-4-1714358805.zip",
+    "components": [
+      {
+        "uniqueId": "Maraluna.OvergrownFloweryInterface",
+        "version": "1.6.4"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [
+      194299
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 4542,
+    "name": "Medieval Buildings",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/4542?tab=files&file_id=83179",
+    "source": "nexus",
+    "version": "2.2",
+    "fileId": 83179,
+    "fileName": "Medieval Buildings-4542-2-2-1710932553.zip",
+    "bytes": 88936200,
+    "sha256": "a0493f0cfb4e9770922ff011fdc46f62104dcbb1d1cea04678ea5408a8941658",
+    "key": "archives/4542/83179/Medieval Buildings-4542-2-2-1710932553.zip",
+    "components": [
+      {
+        "uniqueId": "Gweniaczek.Medieval_buildings",
+        "version": "2.2"
+      }
+    ],
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "translationFileIds": [
+      120370
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 3753,
+    "name": "Grampleton Fields",
+    "group": "optional",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3753?tab=files&file_id=127365",
+    "target": 3753,
+    "source": "nexus",
+    "version": "1.15.9",
+    "fileId": 127365,
+    "fileName": "Grampleton Fields-3753-1-15-9-1741905961.zip",
+    "bytes": 139136,
+    "sha256": "35b3b1d3845b83b6dfb08de21dcf906b5609d6e47ca0b0010f67113a196fb8e0",
+    "key": "archives/3753/127365/Grampleton Fields-3753-1-15-9-1741905961.zip",
+    "components": [
+      {
+        "uniqueId": "flashshifter.GrampletonFields",
+        "version": "1.15.9"
+      }
+    ],
+    "targetFileId": 135998,
+    "targetVersion": "1.15.11",
+    "requiresModIds": [
+      1915,
+      2400,
+      3753
+    ],
+    "translationFileIds": [
+      136969
+    ],
+    "zhStatus": "separate"
+  },
+  {
+    "modId": 3753,
+    "name": "Frontier Farm",
+    "group": "optional",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3753?tab=files&file_id=135999",
+    "target": 3753,
+    "source": "nexus",
+    "version": "1.15.11",
+    "fileId": 135999,
+    "fileName": "Frontier Farm-3753-1-15-11-1751325482.zip",
+    "bytes": 2520526,
+    "sha256": "d6c679e438b4d14f7e68c7f0426e41db86e072fbcd8ab515655aee7c529f5e2c",
+    "key": "archives/3753/135999/Frontier Farm-3753-1-15-11-1751325482.zip",
+    "components": [
+      {
+        "uniqueId": "flashshifter.FrontierFarm",
+        "version": "1.15.11"
+      },
+      {
+        "uniqueId": "FlashShifter.FrontierFarmFTM",
+        "version": "1.15.11"
+      }
+    ],
+    "targetFileId": 135998,
+    "targetVersion": "1.15.11",
+    "requiresModIds": [
+      1915,
+      2400,
+      3231,
+      3753
+    ],
+    "translationFileIds": [
+      118566
+    ],
+    "zhStatus": "separate",
+    "note": "SVE 农场地图，按需选用"
+  },
+  {
+    "modId": 3753,
+    "name": "Grandpa's Farm",
+    "group": "optional",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3753?tab=files&file_id=136000",
+    "target": 3753,
+    "source": "nexus",
+    "version": "1.15.11",
+    "fileId": 136000,
+    "fileName": "Grandpa_s Farm-3753-1-15-11-1751325509.zip",
+    "bytes": 1269686,
+    "sha256": "1b244e370ed276d1abe81f9ea476bbec4bd2405fb63b6553677e78fb3f56e79e",
+    "key": "archives/3753/136000/Grandpa_s Farm-3753-1-15-11-1751325509.zip",
+    "components": [
+      {
+        "uniqueId": "flashshifter.GrandpasFarm",
+        "version": "1.15.11"
+      },
+      {
+        "uniqueId": "FlashShifter.GrandpasFarmFTM",
+        "version": "1.15.11"
+      }
+    ],
+    "targetFileId": 135998,
+    "targetVersion": "1.15.11",
+    "requiresModIds": [
+      1915,
+      2400,
+      3231,
+      3753
+    ],
+    "translationFileIds": [
+      121317
+    ],
+    "zhStatus": "separate",
+    "note": "SVE 农场地图，按需选用"
+  },
+  {
+    "modId": 3753,
+    "name": "Immersive Farm 2 Remastered",
+    "group": "optional",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3753?tab=files&file_id=136001",
+    "target": 3753,
+    "source": "nexus",
+    "version": "1.15.11",
+    "fileId": 136001,
+    "fileName": "Immersive Farm 2 Remastered-3753-1-15-11-1751325564.zip",
+    "bytes": 3960075,
+    "sha256": "18aaa39bab7d3bf0d6e89f76649296487586e011a8ffaf522574606efe1bc939",
+    "key": "archives/3753/136001/Immersive Farm 2 Remastered-3753-1-15-11-1751325564.zip",
+    "components": [
+      {
+        "uniqueId": "flashshifter.immersivefarm2remastered",
+        "version": "1.15.11"
+      },
+      {
+        "uniqueId": "FlashShifter.SVE-IF2R-FTM",
+        "version": "1.15.11"
+      }
+    ],
+    "targetFileId": 135998,
+    "targetVersion": "1.15.11",
+    "requiresModIds": [
+      1915,
+      2400,
+      3231,
+      3753
+    ],
+    "translationFileIds": [
+      121316
+    ],
+    "zhStatus": "separate",
+    "note": "SVE 农场地图，按需选用"
+  },
+  {
+    "modId": 5787,
+    "name": "Compatibility Fixes",
+    "group": "optional",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5787?tab=files&file_id=153588",
+    "target": 5787,
+    "source": "nexus",
+    "version": "3.0.6",
+    "fileId": 153588,
+    "fileName": "Compatibility Fixes-5787-3-0-6-1768468005.zip",
+    "bytes": 1276736,
+    "sha256": "4886174a93386e7b67a1f41040bd458eed2896cd7e39cb3bf3e6860856fa8b52",
+    "key": "archives/5787/153588/Compatibility Fixes-5787-3-0-6-1768468005.zip",
+    "components": [
+      {
+        "uniqueId": "LemurKat.EastScarpe.CP",
+        "version": "3.0.6"
+      }
+    ],
+    "targetFileId": 169442,
+    "targetVersion": "3.0.9",
+    "requiresModIds": [
+      1915,
+      2400,
+      5787
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected"
+  },
+  {
+    "modId": 30159,
+    "name": "Downtown Zuzu - Chinese 0.9.4",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/30159?tab=files&file_id=119586",
+    "target": 8587,
+    "source": "nexus",
+    "version": "0.9.4",
+    "fileId": 119586,
+    "fileName": "Downtown Zuzu - Chinese 0.9.4-30159-0-9-4-1734538121.zip",
+    "bytes": 188722,
+    "sha256": "b5a6cb47f14c0c9cfbe26beb409cc73ae9fbb4aa538667e18ab1f5b74dac4119",
+    "key": "archives/30159/119586/Downtown Zuzu - Chinese 0.9.4-30159-0-9-4-1734538121.zip",
+    "components": [
+      {
+        "uniqueId": "DTZ.DowntownZuzuCC",
+        "version": "0.9.4"
+      }
+    ],
+    "targetFileId": 115599,
+    "targetVersion": "0.9.4",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "note": "覆盖式汉化，含同 ID 的组件清单",
+    "requiresModIds": [
+      2400,
+      8587,
+      8626
+    ]
+  },
+  {
+    "modId": 13816,
+    "name": "Walk to the Desert - Redux-Chinese translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/13816?tab=files&file_id=93664",
+    "target": 8630,
+    "source": "nexus",
+    "version": "1.3.3",
+    "fileId": 93664,
+    "fileName": "Walk to the Desert - Redux-Chinese translation-13816-1-3-3-1713542568.zip",
+    "bytes": 4456,
+    "sha256": "f18b83b45bb6a3a44e430632b6eb5142dbaea2c3c7322735e80f6e7f45564e2a",
+    "key": "archives/13816/93664/Walk to the Desert - Redux-Chinese translation-13816-1-3-3-1713542568.zip",
+    "components": [],
+    "targetFileId": 93567,
+    "targetVersion": "1.3.3",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      8630
+    ]
+  },
+  {
+    "modId": 14479,
+    "name": "Sword and Sorcery-Chinese translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/14479?tab=files&file_id=149974",
+    "target": 12369,
+    "source": "nexus",
+    "version": "2.3.10",
+    "fileId": 149974,
+    "fileName": "Sword and Sorcery-Chinese translation-14479-2-3-10-1765005440.zip",
+    "bytes": 356189,
+    "sha256": "503597f20f8ad585524a70c2e81d7b927a2834fd2ef7c3fab68f0a9d72764213",
+    "key": "archives/14479/149974/Sword and Sorcery-Chinese translation-14479-2-3-10-1765005440.zip",
+    "components": [],
+    "targetFileId": 149916,
+    "targetVersion": "2.3.10",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      12369
+    ]
+  },
+  {
+    "modId": 30354,
+    "name": "Lurking in the Dark Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/30354?tab=files&file_id=147164",
+    "target": 10770,
+    "source": "nexus",
+    "version": "3.0.11",
+    "fileId": 147164,
+    "fileName": "Lurking in the Dark Chinese Translation-30354-3-0-10-ESR-1762230050.zip",
+    "bytes": 71970,
+    "sha256": "f978c8e613e663a50852ebd97696759211a6dd814a7b7dc46b47101ba9513854",
+    "key": "archives/30354/147164/Lurking in the Dark Chinese Translation-30354-3-0-10-ESR-1762230050.zip",
+    "components": [],
+    "targetFileId": 147258,
+    "targetVersion": "3.0.11",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      10770
+    ]
+  },
+  {
+    "modId": 34338,
+    "name": "Bear Family-Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/34338?tab=files&file_id=147523",
+    "target": 16197,
+    "source": "nexus",
+    "version": "1.1.1",
+    "fileId": 147523,
+    "fileName": "Bear Family-Chinese Translation-34338-1-1-1-1762618488.zip",
+    "bytes": 584970,
+    "sha256": "8367620b786b114592d8b5096893ad3311b91c86326b21b141aeddf59271a177",
+    "key": "archives/34338/147523/Bear Family-Chinese Translation-34338-1-1-1-1762618488.zip",
+    "components": [],
+    "targetFileId": 147520,
+    "targetVersion": "1.1.1",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      16197
+    ]
+  },
+  {
+    "modId": 29984,
+    "name": "Eli and Dylan-Chinese translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/29984?tab=files&file_id=194166",
+    "target": 13883,
+    "source": "nexus",
+    "version": "1.4.4",
+    "fileId": 194166,
+    "fileName": "Eli and Dylan-Chinese translation 29984 1.4.4 2026-12-06T20-44Z Sm0VokY1H.zip",
+    "bytes": 235929,
+    "sha256": "0c007b46efa34910ac024c0fae130b4283b6e5f5fcef9a1b53087fcc90d6968e",
+    "key": "archives/29984/194166/Eli and Dylan-Chinese translation 29984 1.4.4 2026-12-06T20-44Z Sm0VokY1H.zip",
+    "components": [],
+    "targetFileId": 147734,
+    "targetVersion": "1.4.4",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      13883
+    ]
+  },
+  {
+    "modId": 31076,
+    "name": "Nora the Herpetologist v.2.9.2 Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/31076?tab=files&file_id=155694",
+    "target": 18176,
+    "source": "nexus",
+    "version": "2.9.2",
+    "fileId": 155694,
+    "fileName": "Nora the Herpetologist v.2.9.2 Chinese-31076-2-9-2-1770031038.zip",
+    "bytes": 62940,
+    "sha256": "2732407a1614ad656bd36c40331847fc04dd18cc87a55cf196f1f3f3d03a0483",
+    "key": "archives/31076/155694/Nora the Herpetologist v.2.9.2 Chinese-31076-2-9-2-1770031038.zip",
+    "components": [],
+    "targetFileId": 155655,
+    "targetVersion": "2.9.2",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      18176
+    ]
+  },
+  {
+    "modId": 32000,
+    "name": "Metalcore Goes Cottagecore Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/32000?tab=files&file_id=152320",
+    "target": 29995,
+    "source": "nexus",
+    "version": "1.1.0",
+    "fileId": 152320,
+    "fileName": "Metalcore Goes Cottagecore Chinese Translation-32000-1-1-0-1767495720.zip",
+    "bytes": 44690,
+    "sha256": "3d4f23a10f6474e55afd13b5c0d133b834ce0ac593fb15f21418e94ad21a794a",
+    "key": "archives/32000/152320/Metalcore Goes Cottagecore Chinese Translation-32000-1-1-0-1767495720.zip",
+    "components": [],
+    "targetFileId": 153355,
+    "targetVersion": "1.1.2",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      29995
+    ]
+  },
+  {
+    "modId": 21683,
+    "name": "Distant Lands Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/21683?tab=files&file_id=167945",
+    "target": 18109,
+    "source": "nexus",
+    "version": "2.2.9",
+    "fileId": 167945,
+    "fileName": "Distant Lands Chinese-21683-2-2-9-1779082538.zip",
+    "bytes": 27840,
+    "sha256": "edac04e0b5b0df18408723862736573a3da7def05a2bb638b0022fa990fda31d",
+    "key": "archives/21683/167945/Distant Lands Chinese-21683-2-2-9-1779082538.zip",
+    "components": [],
+    "targetFileId": 183905,
+    "targetVersion": "2.3.0",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      18109
+    ]
+  },
+  {
+    "modId": 26341,
+    "name": "Seasonal Cute Characters - Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/26341?tab=files&file_id=167038",
+    "target": 5450,
+    "source": "nexus",
+    "version": "6.1.0",
+    "fileId": 167038,
+    "fileName": "Seasonal Cute Characters - Chinese-26341-6-1-0-1778391609.zip",
+    "bytes": 3694,
+    "sha256": "87cff222ca4c07ca4e4b84112824758dd462067662bf7ac8ef41939a86b5845b",
+    "key": "archives/26341/167038/Seasonal Cute Characters - Chinese-26341-6-1-0-1778391609.zip",
+    "components": [],
+    "targetFileId": 188508,
+    "targetVersion": "6.1.4",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      5450
+    ]
+  },
+  {
+    "modId": 26342,
+    "name": "Seasonal Cute SVE - Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/26342?tab=files&file_id=107719",
+    "target": 5969,
+    "source": "nexus",
+    "version": "3.0.0",
+    "fileId": 107719,
+    "fileName": "Seasonal Cute SVE - Chinese-26342-3-0-0-1721880979.zip",
+    "bytes": 1060,
+    "sha256": "226bc1a23d80e35744e3851f8301b5a0627b599093ff6998e8bb7d8eb5cbf51c",
+    "key": "archives/26342/107719/Seasonal Cute SVE - Chinese-26342-3-0-0-1721880979.zip",
+    "components": [],
+    "targetFileId": 99115,
+    "targetVersion": "3.0.0",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      5969
+    ]
+  },
+  {
+    "modId": 28252,
+    "name": "Frontier Farm - CHS",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/28252?tab=files&file_id=118566",
+    "target": 3753,
+    "targetFileId": 135999,
+    "source": "nexus",
+    "version": "1.0.3",
+    "fileId": 118566,
+    "fileName": "Frontier Farm - CHS-28252-1-0-3-1733581144.rar",
+    "bytes": 3342,
+    "sha256": "2d4ffd81ae2d4c3b94c68b782ea07fe79a66799db1f3eee71c6206a9aa2996ab",
+    "key": "archives/28252/118566/Frontier Farm - CHS-28252-1-0-3-1733581144.rar",
+    "components": [],
+    "targetVersion": "1.15.11",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      3753
+    ]
+  },
+  {
+    "modId": 10342,
+    "name": "Immersive Farm 2 Remastered chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/10342?tab=files&file_id=121316",
+    "target": 3753,
+    "targetFileId": 136001,
+    "source": "nexus",
+    "version": "1.15.1",
+    "fileId": 121316,
+    "fileName": "Immersive Farm 2 Remastered chinese-10342-1-15-1-1736093395.zip",
+    "bytes": 9221,
+    "sha256": "8f8a3b7b2c3d49162007a59303a987e248d6c551764ba25bb55c7ba322b0b9a2",
+    "key": "archives/10342/121316/Immersive Farm 2 Remastered chinese-10342-1-15-1-1736093395.zip",
+    "components": [],
+    "targetVersion": "1.15.11",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      3753
+    ]
+  },
+  {
+    "modId": 10342,
+    "name": "Grandpa's Farm chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/10342?tab=files&file_id=121317",
+    "target": 3753,
+    "targetFileId": 136000,
+    "source": "nexus",
+    "version": "1.15.1",
+    "fileId": 121317,
+    "fileName": "Grandpa_s Farm chinese-10342-1-15-1-1736093450.zip",
+    "bytes": 4796,
+    "sha256": "050354f46387301ab023770909e1731a2dfc78f7fe1cc635f987c82b3271b91e",
+    "key": "archives/10342/121317/Grandpa_s Farm chinese-10342-1-15-1-1736093450.zip",
+    "components": [],
+    "targetVersion": "1.15.11",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      3753
+    ]
+  },
+  {
+    "modId": 35661,
+    "name": "GrampletonFieldsChinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/35661?tab=files&file_id=136969",
+    "target": 3753,
+    "targetFileId": 127365,
+    "source": "nexus",
+    "version": "1.15.9",
+    "fileId": 136969,
+    "fileName": "GrampletonFieldsChinese-35661-1-15-9-1752388641.zip",
+    "bytes": 1670,
+    "sha256": "3773e132be269a3ffafca8348ea1f48f0e722ca726321907b7ffa2e07febc953",
+    "key": "archives/35661/136969/GrampletonFieldsChinese-35661-1-15-9-1752388641.zip",
+    "components": [],
+    "targetVersion": "1.15.9",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      3753
+    ]
+  },
+  {
+    "modId": 41592,
+    "name": "AlternativeTextures Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/41592?tab=files&file_id=154675",
+    "target": 9246,
+    "source": "nexus",
+    "version": "8.1.1",
+    "fileId": 154675,
+    "fileName": "AlternativeTextures Chinese Translation-41592-8-1-1-1769234393.zip",
+    "bytes": 1646,
+    "sha256": "3449655c55f58d1340a39b8659166433c9446aa927613a8822a2cea277a1dfbe",
+    "key": "archives/41592/154675/AlternativeTextures Chinese Translation-41592-8-1-1-1769234393.zip",
+    "components": [],
+    "targetFileId": 152290,
+    "targetVersion": "8.1.1",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      9246
+    ]
+  },
+  {
+    "modId": 28127,
+    "name": "Stardew Notifications_Chinese Translation_1.0",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/28127?tab=files&file_id=111870",
+    "target": 4713,
+    "source": "nexus",
+    "version": "1.0",
+    "fileId": 111870,
+    "fileName": "Stardew Notifications_Chinese Translation_1.0-28127-1-0-1727094674.rar",
+    "bytes": 2493,
+    "sha256": "7bab93dabc6bc28669ddc9c677615fde7026bfc3c331cfc0c4eed125589222c9",
+    "key": "archives/28127/111870/Stardew Notifications_Chinese Translation_1.0-28127-1-0-1727094674.rar",
+    "components": [],
+    "targetFileId": 86945,
+    "targetVersion": "1.8.19",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      4713
+    ]
+  },
+  {
+    "modId": 26296,
+    "name": "MovementSpeed - Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/26296?tab=files&file_id=107561",
+    "target": 2736,
+    "source": "nexus",
+    "version": "1.0",
+    "fileId": 107561,
+    "fileName": "MovementSpeed - Chinese Translation-26296-1-0-1721735715.rar",
+    "bytes": 544,
+    "sha256": "732d95321a10f5c00f9ed016ffd9d42cfe30a344d07c0c9263d8bd27f085d859",
+    "key": "archives/26296/107561/MovementSpeed - Chinese Translation-26296-1-0-1721735715.rar",
+    "components": [],
+    "targetFileId": 115436,
+    "targetVersion": "7.3",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      2736
+    ]
+  },
+  {
+    "modId": 46032,
+    "name": "SpaceCore-Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/46032?tab=files&file_id=167014",
+    "target": 1348,
+    "source": "nexus",
+    "version": "0.0.1",
+    "fileId": 167014,
+    "fileName": "SpaceCore-Chinese-46032-0-0-1-1778377020.zip",
+    "bytes": 835,
+    "sha256": "b25294bce224cfe494d4bc591718cb9bd16d0ea093d7c39cdd52813277209fe2",
+    "key": "archives/46032/167014/SpaceCore-Chinese-46032-0-0-1-1778377020.zip",
+    "components": [],
+    "targetFileId": 145986,
+    "targetVersion": "1.28.4",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      1348,
+      2400
+    ]
+  },
+  {
+    "modId": 35776,
+    "name": "Bigger Backpack - Chinese v7.3",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/35776?tab=files&file_id=137322",
+    "target": 1845,
+    "source": "nexus",
+    "version": "7.3",
+    "fileId": 137322,
+    "fileName": "Bigger Backpack - Chinese v7.3-35776-7-3-1752737906.zip",
+    "bytes": 774,
+    "sha256": "4b9461f83d3e276d90f369a44b59d8bfcc0c7d95ec82ff27743bd6959904520c",
+    "key": "archives/35776/137322/Bigger Backpack - Chinese v7.3-35776-7-3-1752737906.zip",
+    "components": [],
+    "targetFileId": 102115,
+    "targetVersion": "7.3",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      1845,
+      2400
+    ]
+  },
+  {
+    "modId": 34635,
+    "name": "DaisyNiko's Earthy Recolour - Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/34635?tab=files&file_id=134104",
+    "target": 5255,
+    "source": "nexus",
+    "version": "1.4.4",
+    "fileId": 134104,
+    "fileName": "DaisyNiko_s Earthy Recolour - Chinese-34635-1-4-4-1749284996.zip",
+    "bytes": 3018732,
+    "sha256": "bc056d5e77bd37f823865012d54d0d82fe2212c82c1cb19687ad9aed2f9027b6",
+    "key": "archives/34635/134104/DaisyNiko_s Earthy Recolour - Chinese-34635-1-4-4-1749284996.zip",
+    "components": [],
+    "targetFileId": 115793,
+    "targetVersion": "1.4.4",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      5255
+    ]
+  },
+  {
+    "modId": 30367,
+    "name": "Medieval buildings",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/30367?tab=files&file_id=120370",
+    "target": 4542,
+    "source": "nexus",
+    "version": "2.2",
+    "fileId": 120370,
+    "fileName": "Medieval buildings-30367-2-2-1735307677.rar",
+    "bytes": 3094,
+    "sha256": "7b935c1e94f4cfbd1238eab91a913748740f08aad0da84681e58ff656a91484f",
+    "key": "archives/30367/120370/Medieval buildings-30367-2-2-1735307677.rar",
+    "components": [],
+    "targetFileId": 83179,
+    "targetVersion": "2.2",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      4542
+    ]
+  },
+  {
+    "modId": 29832,
+    "name": "Visible Fish - Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/29832?tab=files&file_id=118138",
+    "target": 8897,
+    "source": "nexus",
+    "version": "0.4.2",
+    "fileId": 118138,
+    "fileName": "Visible Fish - Chinese Translation-29832-0-4-2-1733115923.zip",
+    "bytes": 19871,
+    "sha256": "abf441d96ec5a9c703d0c450f43e107c449950934b6097a30d9e8120dacb4197",
+    "key": "archives/29832/118138/Visible Fish - Chinese Translation-29832-0-4-2-1733115923.zip",
+    "components": [
+      {
+        "uniqueId": "shekurika.WaterFish",
+        "version": "0.4.2"
+      }
+    ],
+    "targetFileId": 100507,
+    "targetVersion": "0.4.2",
+    "versionLabelMatch": true,
+    "manualReview": true,
+    "note": "含替换 DLL，需自行审查",
+    "requiresModIds": [
+      2400,
+      8897
+    ]
+  },
+  {
+    "modId": 18263,
+    "name": "Fishing Made Easy Suite-Chinese translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/18263?tab=files&file_id=84326",
+    "target": 3623,
+    "source": "nexus",
+    "version": "6.0.1",
+    "fileId": 84326,
+    "fileName": "Fishing Made Easy Suite-Chinese translation-18263-6-0-1-1711170832.zip",
+    "bytes": 73597,
+    "sha256": "322f444e070a8f9c6e56e6d3b4cc25fe1aadbfbdbe7e48690a69a1a6a392a3a0",
+    "key": "archives/18263/84326/Fishing Made Easy Suite-Chinese translation-18263-6-0-1-1711170832.zip",
+    "components": [],
+    "targetFileId": 177496,
+    "targetVersion": "7.2.1",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "note": "旧版 content.json，会覆盖本体，勿直接套用",
+    "requiresModIds": [
+      2400,
+      3623
+    ]
+  },
+  {
+    "modId": 21735,
+    "name": "Ridgeside Village-image translation-CHS",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/21735?tab=files&file_id=94538",
+    "target": 7286,
+    "source": "nexus",
+    "version": "1.1.0",
+    "fileId": 94538,
+    "fileName": "Ridgeside Village-image translation-CHS-21735-1-1-0-1713793954.zip",
+    "bytes": 1511405,
+    "sha256": "46f2677848493f76844c0e5330ed7efcb71b2b693babbc182ab08ecab28badaa",
+    "key": "archives/21735/94538/Ridgeside Village-image translation-CHS-21735-1-1-0-1713793954.zip",
+    "components": [],
+    "targetFileId": 116329,
+    "targetVersion": "2.5.17",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "note": "图片汉化，需单独核对贴图",
+    "requiresModIds": [
+      2400,
+      7286
+    ]
+  },
+  {
+    "modId": 32632,
+    "name": "StardewAquarium Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/32632?tab=files&file_id=128534",
+    "target": 6372,
+    "source": "nexus",
+    "version": "1.1",
+    "fileId": 128534,
+    "fileName": "StardewAquarium Chinese-32632-1-1-1743157660.rar",
+    "bytes": 43527,
+    "sha256": "bd58f977d7ec3514876f853ed1b366f73f0032b4b9c1f33c6cf6de52a3ffb51e",
+    "key": "archives/32632/128534/StardewAquarium Chinese-32632-1-1-1743157660.rar",
+    "components": [],
+    "targetFileId": 126216,
+    "targetVersion": "2.3.0",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      6372
+    ]
+  },
+  {
+    "modId": 38359,
+    "name": "Love of Cooking Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/38359?tab=files&file_id=146319",
+    "target": 6830,
+    "source": "nexus",
+    "version": "2.0.8",
+    "fileId": 146319,
+    "fileName": "Love of Cooking Chinese Translation-38359-2-0-8-1761219330.zip",
+    "bytes": 9207,
+    "sha256": "001f6d96f6003d3e3883adfa772e9e9fb11a5e7400e10cfdc28899a1570db1ef",
+    "key": "archives/38359/146319/Love of Cooking Chinese Translation-38359-2-0-8-1761219330.zip",
+    "components": [],
+    "targetFileId": 187886,
+    "targetVersion": "2.0.9",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "note": "替换英文语言包 content.json，需核对版本",
+    "requiresModIds": [
+      2400,
+      6830
+    ]
+  },
+  {
+    "modId": 11330,
+    "name": "Community Center Reimagined Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/11330?tab=files&file_id=66018",
+    "target": 6966,
+    "source": "nexus",
+    "version": "1.3.1",
+    "fileId": 66018,
+    "fileName": "Community Center Reimagined Chinese Translation-11330-1-2-5-1675236135.zip",
+    "bytes": 22748,
+    "sha256": "2f1d1fd5b8c9b3ed209b078085ba4fa2df7cc267464b3722c165f22540ec9928",
+    "key": "archives/11330/66018/Community Center Reimagined Chinese Translation-11330-1-2-5-1675236135.zip",
+    "components": [],
+    "targetFileId": 152808,
+    "targetVersion": "1.3.2",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      6966
+    ]
+  },
+  {
+    "modId": 36453,
+    "name": "Passable Crops-Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/36453?tab=files&file_id=139531",
+    "target": 15223,
+    "source": "nexus",
+    "version": "1.2.2",
+    "fileId": 139531,
+    "fileName": "Passable Crops-Chinese Translation-36453-1-2-2-1754684599.zip",
+    "bytes": 1391,
+    "sha256": "14841075223ee44e08db01c38e36c36c60dbbeb591aabfd13d4e016af18d6a8c",
+    "key": "archives/36453/139531/Passable Crops-Chinese Translation-36453-1-2-2-1754684599.zip",
+    "components": [],
+    "targetFileId": 192485,
+    "targetVersion": "1.3.2",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      15223
+    ]
+  },
+  {
+    "modId": 56619,
+    "name": "Overgrown Flowery Interface Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/56619?tab=files&file_id=194299",
+    "target": 6166,
+    "source": "nexus",
+    "version": "1",
+    "fileId": 194299,
+    "fileName": "Overgrown Flowery Interface Chinese 56619 1 2026-12-08T05-54Z lPOqz8fyJ.zip",
+    "bytes": 2833,
+    "sha256": "950cdf8dd4647beb74ac7f1d2064bc31f74479d857c3fe52225c47301968618e",
+    "key": "archives/56619/194299/Overgrown Flowery Interface Chinese 56619 1 2026-12-08T05-54Z lPOqz8fyJ.zip",
+    "components": [],
+    "targetFileId": 96126,
+    "targetVersion": "1.6.4",
+    "versionLabelMatch": false,
+    "manualReview": true,
+    "requiresModIds": [
+      2400,
+      6166
+    ]
+  },
+  {
+    "modId": 29540,
+    "group": "zh-CN",
+    "name": "StardewHack 7.4 Chinese Translation",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/29540?tab=files&file_id=117004",
+    "target": 3213,
+    "source": "nexus",
+    "version": "7.4",
+    "fileId": 117004,
+    "fileName": "StardewHack7.4 Chinese Translation-29540-7-4-1732012657.7z",
+    "bytes": 635,
+    "sha256": "b50158cab8b933b4c36589b340768fc13449a0f4c9f2bce734eec2ad1fb4e9dd",
+    "key": "archives/29540/117004/StardewHack7.4 Chinese Translation-29540-7-4-1732012657.7z",
+    "targetFileId": 115429,
+    "targetVersion": "7.4",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      3213
+    ],
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "note": "Nexus 原包，已核对 8 条报错信息和版本占位符"
+  },
+  {
+    "modId": 55734,
+    "group": "utility",
+    "name": "Config Menu Chinese Bridge",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/55734?tab=files&file_id=191756",
+    "source": "nexus",
+    "version": "2",
+    "fileId": 191756,
+    "fileName": "ConfigMenuChineseBridge 0.9.4 55734 2 2026-11-18T22-58Z ARjN6r3MV.zip",
+    "bytes": 86364,
+    "sha256": "62e0c6673a5a5710b9244235600f3c46257dea905c0c237a7cd65551c79cd0b9",
+    "key": "archives/55734/191756/ConfigMenuChineseBridge 0.9.4 55734 2 2026-11-18T22-58Z ARjN6r3MV.zip",
+    "components": [
+      {
+        "uniqueId": "Ming.ConfigMenuChineseBridge",
+        "version": "0.9.4"
+      }
+    ],
+    "requiresModIds": [
+      2400,
+      5098
+    ],
+    "zhStatus": "embedded",
+    "translationFileIds": [],
+    "note": "电梯设置汉化依赖。清单版本 0.9.4，在线翻译无需启用。"
+  },
+  {
+    "modId": -21264,
+    "fileId": -152139,
+    "name": "BusLocations 简中补丁",
+    "group": "zh-CN",
+    "source": "local",
+    "version": "v2.1.1",
+    "revision": 1,
+    "fileName": "BusLocations-152139-zh-CN-r1.zip",
+    "bytes": 617,
+    "sha256": "14d95cc4a081b045d76ad57edbdf3c757a5cecfa0c7ba23562c662a185aa5826",
+    "key": "archives/local-zh/21264/152139/BusLocations-152139-zh-CN-r1.zip",
+    "targetSha256": "4a7533655111a6897f363477fb0b653b8e3dec564fbb64057da568c830c7b6dc",
+    "requiresFileIds": [],
+    "target": 21264,
+    "targetFileId": 152139,
+    "targetVersion": "v2.1.1",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      21264
+    ],
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "note": "5 条界面提示和沙漠站名。覆盖原包示例线路的 content.json，已自定义线路时需合并。"
+  },
+  {
+    "modId": -963,
+    "fileId": -115452,
+    "name": "SkullCavernElevator 简中补丁",
+    "group": "zh-CN",
+    "source": "local",
+    "version": "1.6.2",
+    "revision": 1,
+    "fileName": "SkullCavernElevator-115452-zh-CN-r1.zip",
+    "bytes": 968,
+    "sha256": "73dc6c7aa15b31d17219839af83da449837eba0bb9396f03f0319eb5903d9fa5",
+    "key": "archives/local-zh/963/115452/SkullCavernElevator-115452-zh-CN-r1.zip",
+    "targetSha256": "f9d80157bd1241cedb9a2011d4e8ac11eeeb0c1a354d1d9a7bb1353f9a4544e1",
+    "requiresFileIds": [
+      191756,
+      145906
+    ],
+    "target": 963,
+    "targetFileId": 115452,
+    "targetVersion": "1.6.2",
+    "components": [],
+    "requiresModIds": [
+      963,
+      2400,
+      5098,
+      55734
+    ],
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "note": "GMCM 设置离线词典，4 个选项和 4 条提示。需安装设置汉化桥和 GMCM，同名文本可能在其他菜单生效。"
+  },
+  {
+    "modId": -6372,
+    "fileId": -126216,
+    "name": "StardewAquarium 简中补丁",
+    "group": "zh-CN",
+    "source": "local",
+    "version": "2.3.0",
+    "revision": 1,
+    "fileName": "StardewAquarium-126216-zh-CN-r1.zip",
+    "bytes": 4090,
+    "sha256": "1efdab3d12db28af6aa2f37d6dc09f84712a8970a2fc4e0631f65ac3ecbefa2f",
+    "key": "archives/local-zh/6372/126216/StardewAquarium-126216-zh-CN-r1.zip",
+    "targetSha256": "a7cef3cea92c7f8c4ca195e9fc02f9111d35c13a7874c16d456439ec018f3af5",
+    "requiresFileIds": [
+      128534
+    ],
+    "target": 6372,
+    "targetFileId": 126216,
+    "targetVersion": "2.3.0",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      6372,
+      32632
+    ],
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "note": "补齐 13 条。先装原汉化 128534，再覆盖此补丁。"
+  },
+  {
+    "modId": -15223,
+    "fileId": -192485,
+    "name": "PassableCrops 简中补丁",
+    "group": "zh-CN",
+    "source": "local",
+    "version": "1.3.2",
+    "revision": 1,
+    "fileName": "PassableCrops-192485-zh-CN-r1.zip",
+    "bytes": 1134,
+    "sha256": "9857213cb08776259bb56845f8282d73e4275f4972d6bf4fb66d6bfdc3b1dae0",
+    "key": "archives/local-zh/15223/192485/PassableCrops-192485-zh-CN-r1.zip",
+    "targetSha256": "4d163f7c6dc97f4f7b99fb125a8f9e6d13bd06b9fa7c579b9bec76877bb89f98",
+    "requiresFileIds": [
+      139531
+    ],
+    "target": 15223,
+    "targetFileId": 192485,
+    "targetVersion": "1.3.2",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      15223,
+      36453
+    ],
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "note": "补齐 2 条。先装原汉化 139531，再覆盖此补丁。"
+  },
+  {
+    "modId": -5787,
+    "fileId": -169442,
+    "name": "EastScarp 简中补丁",
+    "group": "zh-CN",
+    "source": "local",
+    "version": "3.0.9",
+    "revision": 1,
+    "fileName": "EastScarp-169442-zh-CN-r1.zip",
+    "bytes": 37948,
+    "sha256": "01269c98fe9dfde514ebc8687bd96793b9bbe0ca716993798777349d4599ec27",
+    "key": "archives/local-zh/5787/169442/EastScarp-169442-zh-CN-r1.zip",
+    "targetSha256": "374491e0a7b70c01f02c19af0cb74d54758a0e8c26b84cdc955aa8ce44f4f7bb",
+    "requiresFileIds": [
+      169581
+    ],
+    "target": 5787,
+    "targetFileId": 169442,
+    "targetVersion": "3.0.9",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      5787,
+      12414
+    ],
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "note": "补齐 15 条。先装原汉化 169581，再覆盖此补丁。"
+  },
+  {
+    "modId": -12369,
+    "fileId": -149916,
+    "name": "SwordAndSorcery 简中补丁",
+    "group": "zh-CN",
+    "source": "local",
+    "version": "2.3.10",
+    "revision": 1,
+    "fileName": "SwordAndSorcery-149916-zh-CN-r1.zip",
+    "bytes": 10380,
+    "sha256": "122a1a57c01938a28e06973dca7ee45999f73491c3ca02181175800fe21ce0b5",
+    "key": "archives/local-zh/12369/149916/SwordAndSorcery-149916-zh-CN-r1.zip",
+    "targetSha256": "a140b36871317b54dc37eff7324861067fded264b60c6893d2c4b590ed62e28e",
+    "requiresFileIds": [
+      149974
+    ],
+    "target": 12369,
+    "targetFileId": 149916,
+    "targetVersion": "2.3.10",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      12369,
+      14479
+    ],
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "note": "补齐 8 条。先装原汉化 149974，再覆盖此补丁。"
+  },
+  {
+    "modId": 2697,
+    "name": "SkipFishingMinigameDotnet5 0.7.4.zip",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/2697?tab=files&file_id=115145",
+    "source": "nexus",
+    "version": "0.7.4",
+    "fileId": 115145,
+    "fileName": "SkipFishingMinigameDotnet5 0.7.4.zip-2697-0-7-4-1730760643.zip",
+    "bytes": 18120,
+    "sha256": "3cc82871784efaba78fea785e909f615f6489e575afbf735c3c742c4f9fdf017",
+    "key": "archives/2697/115145/SkipFishingMinigameDotnet5 0.7.4.zip-2697-0-7-4-1730760643.zip",
+    "note": "和钓鱼助手的跳过小游戏功能按需选择。",
+    "components": [
+      {
+        "uniqueId": "DewMods.StardewValleyMods.SkipFishingMinigame",
+        "version": "0.7.4"
+      }
+    ],
+    "translationFileIds": [
+      -115145
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 3214,
+    "name": "Wear More Rings",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3214?tab=files&file_id=133326",
+    "source": "nexus",
+    "version": "7.9",
+    "fileId": 133326,
+    "fileName": "Wear More Rings-3214-7-9-1748460448.zip",
+    "bytes": 30973,
+    "sha256": "73fcdf0bcb72b89c2a9983875deb1e09d58f84f990c9937b0a8ab5e4f73a6b06",
+    "key": "archives/3214/133326/Wear More Rings-3214-7-9-1748460448.zip",
+    "components": [
+      {
+        "uniqueId": "bcmpinc.WearMoreRings",
+        "version": "7.9"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400,
+      3213
+    ],
+    "checkedDefaultKeys": 6
+  },
+  {
+    "modId": 999,
+    "name": "Portraiture",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/999?tab=files&file_id=82078",
+    "source": "nexus",
+    "version": "1.12.1-alpha.20240304",
+    "fileId": 82078,
+    "fileName": "Portraiture-999-1-12-1-alpha-20240304-1709536980.zip",
+    "bytes": 146506,
+    "sha256": "9c41f2809c04f92ace27ebe4ddb2dcba798070d10cd300017d04cbe846973c77",
+    "key": "archives/999/82078/Portraiture-999-1-12-1-alpha-20240304-1709536980.zip",
+    "note": "作者当前提供的 alpha 版。",
+    "components": [
+      {
+        "uniqueId": "Platonymous.Portraiture",
+        "version": "1.12.1-alpha.20240304"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 5,
+    "name": "CJB Show Item Sell Price 1.11.0",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5?tab=files&file_id=164954",
+    "source": "nexus",
+    "version": "1.11.0",
+    "fileId": 164954,
+    "fileName": "CJB Show Item Sell Price 1.11.0-5-1-11-0-1776647662.zip",
+    "bytes": 43816,
+    "sha256": "30c9b1c7e2b09f83fd414d2746f70f28e583779048ebc875eeea09ef43c3ce72",
+    "key": "archives/5/164954/CJB Show Item Sell Price 1.11.0-5-1-11-0-1776647662.zip",
+    "components": [
+      {
+        "uniqueId": "CJBok.ShowItemSellPrice",
+        "version": "1.11.0"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 7
+  },
+  {
+    "modId": 3109,
+    "name": "AutomaticGates 2.5.5",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3109?tab=files&file_id=162374",
+    "source": "nexus",
+    "version": "2.5.5",
+    "fileId": 162374,
+    "fileName": "AutomaticGates 2.5.5-3109-2-5-5-1774607733.zip",
+    "bytes": 21929,
+    "sha256": "f8487ca7cf0d7d32070aa134024fcc4d2d178f00cb883e8775fc93cd56a69b37",
+    "key": "archives/3109/162374/AutomaticGates 2.5.5-3109-2-5-5-1774607733.zip",
+    "components": [
+      {
+        "uniqueId": "Rakiin.AutomaticGates",
+        "version": "2.5.5"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 3094,
+    "name": "Ladder Locator",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3094?tab=files&file_id=104967",
+    "source": "nexus",
+    "version": "1.5.2",
+    "fileId": 104967,
+    "fileName": "Ladder Locator-3094-1-5-2-1719353330.zip",
+    "bytes": 29748,
+    "sha256": "7ff3b73582fb2d31579326cabcdedfac5ad00955d0f14e7c7015bc108fbbab36",
+    "key": "archives/3094/104967/Ladder Locator-3094-1-5-2-1719353330.zip",
+    "components": [
+      {
+        "uniqueId": "ChaosEnergy.LadderLocator",
+        "version": "1.5.2"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 32
+  },
+  {
+    "modId": 10384,
+    "name": "ConvenientInventory-1.6.1",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/10384?tab=files&file_id=168904",
+    "source": "nexus",
+    "version": "1.6.1",
+    "fileId": 168904,
+    "fileName": "ConvenientInventory-1.6.1-10384-1-1779724707.zip",
+    "bytes": 118781,
+    "sha256": "d23182cac315d233b275df9b395525d2aece89b5690573cd02a2092f5ef90bb6",
+    "key": "archives/10384/168904/ConvenientInventory-1.6.1-10384-1-1779724707.zip",
+    "components": [
+      {
+        "uniqueId": "gaussfire.ConvenientInventory",
+        "version": "1.6.1"
+      }
+    ],
+    "translationFileIds": [
+      191607
+    ],
+    "zhStatus": "embedded+separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 123
+  },
+  {
+    "modId": 2731,
+    "name": "Harvest With Scythe",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/2731?tab=files&file_id=126439",
+    "source": "nexus",
+    "version": "7.5",
+    "fileId": 126439,
+    "fileName": "Harvest With Scythe-2731-7-5-1740900951.zip",
+    "bytes": 25324,
+    "sha256": "e430f886ca644034fe4220555fb3569ef7b68b1fdddc01e698c2155dcf5f942e",
+    "key": "archives/2731/126439/Harvest With Scythe-2731-7-5-1740900951.zip",
+    "components": [
+      {
+        "uniqueId": "bcmpinc.HarvestWithScythe",
+        "version": "7.5"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400,
+      3213
+    ],
+    "checkedDefaultKeys": 24
+  },
+  {
+    "modId": 1089,
+    "name": "Fast Animations 1.16.2",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1089?tab=files&file_id=160468",
+    "source": "nexus",
+    "version": "1.16.2",
+    "fileId": 160468,
+    "fileName": "Fast Animations 1.16.2-1089-1-16-2-1773543134.zip",
+    "bytes": 158824,
+    "sha256": "546179f96030d37f89e4c5be721e8e9dae0c4f211b409153e569b1f87e4fe7d2",
+    "key": "archives/1089/160468/Fast Animations 1.16.2-1089-1-16-2-1773543134.zip",
+    "components": [
+      {
+        "uniqueId": "Pathoschild.FastAnimations",
+        "version": "1.16.2"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 79
+  },
+  {
+    "modId": 11115,
+    "name": "Better Crafting",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/11115?tab=files&file_id=128398",
+    "source": "nexus",
+    "version": "2.18.0",
+    "fileId": 128398,
+    "fileName": "Better Crafting-11115-2-18-0-1743028688.zip",
+    "bytes": 531389,
+    "sha256": "cd817d373f259992ab36b27523bafbb55f7d91b02e6a9e6b0a1c53d4f567f767",
+    "key": "archives/11115/128398/Better Crafting-11115-2-18-0-1743028688.zip",
+    "components": [
+      {
+        "uniqueId": "leclair.bettercrafting",
+        "version": "2.18.0"
+      }
+    ],
+    "translationFileIds": [
+      128550
+    ],
+    "zhStatus": "embedded+separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 321
+  },
+  {
+    "modId": 509,
+    "name": "Experience Bars 1.4.6",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/509?tab=files&file_id=145904",
+    "source": "nexus",
+    "version": "1.4.6",
+    "fileId": 145904,
+    "fileName": "Experience Bars 1.4.6-509-1-4-6-1760816811.zip",
+    "bytes": 66906,
+    "sha256": "2429f8ab9f6f59171a2ba7bdda8e380686027cc5dd393a287dd2065da2c60ab9",
+    "key": "archives/509/145904/Experience Bars 1.4.6-509-1-4-6-1760816811.zip",
+    "components": [
+      {
+        "uniqueId": "spacechase0.ExperienceBars",
+        "version": "1.4.6"
+      }
+    ],
+    "translationFileIds": [
+      141048
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 6
+  },
+  {
+    "modId": 8505,
+    "name": "Event Lookup 0.2.9",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/8505?tab=files&file_id=91865",
+    "source": "nexus",
+    "version": "0.2.9",
+    "fileId": 91865,
+    "fileName": "Event Lookup 0.2.9-8505-0-2-9-1713021755.zip",
+    "bytes": 71356,
+    "sha256": "55c9ef1ea43bb7c1a43eb542d92e59b020ffa90d265e8a8894687656fb2a4b09",
+    "key": "archives/8505/91865/Event Lookup 0.2.9-8505-0-2-9-1713021755.zip",
+    "components": [
+      {
+        "uniqueId": "shekurika.EventLookup",
+        "version": "0.2.9"
+      }
+    ],
+    "translationFileIds": [
+      184508
+    ],
+    "zhStatus": "embedded+separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 337
+  },
+  {
+    "modId": 923,
+    "name": "Part of the Community",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/923?tab=files&file_id=184061",
+    "source": "nexus",
+    "version": "2.0.1",
+    "fileId": 184061,
+    "fileName": "Part of the Community 923 2.0.1 2026-09-24T22-13Z LKuxQ4HsG.zip",
+    "bytes": 51231,
+    "sha256": "703937d53b25c9921e70fd30db068257c94287c3df64ffc6626041069f825b3d",
+    "key": "archives/923/184061/Part of the Community 923 2.0.1 2026-09-24T22-13Z LKuxQ4HsG.zip",
+    "components": [
+      {
+        "uniqueId": "SpaceBaby.PartOfTheCommunity",
+        "version": "2.0.1"
+      }
+    ],
+    "translationFileIds": [
+      -184061
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 4664,
+    "name": "CustomKissingMod-v1.3.3",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/4664?tab=files&file_id=132227",
+    "source": "nexus",
+    "version": "1.3.3",
+    "fileId": 132227,
+    "fileName": "CustomKissingMod-v1.3.3-4664-1-3-3-1747164185.zip",
+    "bytes": 35456,
+    "sha256": "e3c5d82b4194ff9eaeecfcfb042601bf0c9451bdba4da5ac59b6fe5bed7e28a3",
+    "key": "archives/4664/132227/CustomKissingMod-v1.3.3-4664-1-3-3-1747164185.zip",
+    "components": [
+      {
+        "uniqueId": "Digus.CustomKissingMod",
+        "version": "1.3.3"
+      }
+    ],
+    "translationFileIds": [
+      -132227
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 53,
+    "preferredTranslationFileId": -132227
+  },
+  {
+    "modId": 5815,
+    "name": "Fishing Assistant 3",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5815?tab=files&file_id=181910",
+    "source": "nexus",
+    "version": "3.4.1",
+    "fileId": 181910,
+    "fileName": "Fishing Assistant 3 5815 3.4.1 2026-09-08T16-31Z OtbsrfoL6.zip",
+    "bytes": 277987,
+    "sha256": "d62f9790b1d74e61a775998b512e487d8ef37d63f9741b77f7b8cc68889d8585",
+    "key": "archives/5815/181910/Fishing Assistant 3 5815 3.4.1 2026-09-08T16-31Z OtbsrfoL6.zip",
+    "components": [
+      {
+        "uniqueId": "ChibiKyu.FishingAssistant2",
+        "version": "3.4.1"
+      }
+    ],
+    "translationFileIds": [
+      180540,
+      -181910
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 379,
+    "preferredTranslationFileId": -181910
+  },
+  {
+    "modId": 7409,
+    "name": "ToDew 2.6.3",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/7409?tab=files&file_id=179869",
+    "source": "nexus",
+    "version": "2.6.3",
+    "fileId": 179869,
+    "fileName": "ToDew 2.6.3 7409 2.6.3 2026-08-23T18-07Z xidMPAYmw.zip",
+    "bytes": 88312,
+    "sha256": "a3848a3433fd042d5966e3a994cca9d2dcc9ab287a206fedf676ad708a5a4da0",
+    "key": "archives/7409/179869/ToDew 2.6.3 7409 2.6.3 2026-08-23T18-07Z xidMPAYmw.zip",
+    "components": [
+      {
+        "uniqueId": "jltaylor-us.ToDew",
+        "version": "2.6.3"
+      }
+    ],
+    "translationFileIds": [
+      188651
+    ],
+    "zhStatus": "embedded+separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 83
+  },
+  {
+    "modId": 21001,
+    "name": "Gift Taste Helper Continued x2",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/21001?tab=files&file_id=125189",
+    "source": "nexus",
+    "version": "1.2.5",
+    "fileId": 125189,
+    "fileName": "GiftTasteHelper Continued x2-21001-1-2-5-1739612108.zip",
+    "bytes": 53899,
+    "sha256": "881bd8dcc189e3d5902d3475003c98c9c6231a98b47b4cedf5a2425ccb099a0b",
+    "key": "archives/21001/125189/GiftTasteHelper Continued x2-21001-1-2-5-1739612108.zip",
+    "components": [
+      {
+        "uniqueId": "JoXW.GiftTasteHelper",
+        "version": "1.2.5"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 22
+  },
+  {
+    "modId": 19675,
+    "name": "Happy Home Designer",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/19675?tab=files&file_id=193355",
+    "source": "nexus",
+    "version": "2.7.1",
+    "fileId": 193355,
+    "fileName": "Happy Home Designer 19675 2.7.1 2026-12-01T21-00Z tCneIGz8h.zip",
+    "bytes": 271565,
+    "sha256": "81e832fa55fbd9d1f7f4bc07fd87e45b231a1fdf5dd9b619ec68e2661e5d1b09",
+    "key": "archives/19675/193355/Happy Home Designer 19675 2.7.1 2026-12-01T21-00Z tCneIGz8h.zip",
+    "components": [
+      {
+        "uniqueId": "tlitookilakin.HappyHomeDesigner",
+        "version": "2.7.1"
+      }
+    ],
+    "translationFileIds": [
+      -193355
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 125,
+    "preferredTranslationFileId": -193355
+  },
+  {
+    "modId": 20702,
+    "name": "Friends Forever (1.6)",
+    "group": "utility",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/20702?tab=files&file_id=191682",
+    "source": "nexus",
+    "version": "1.2.11",
+    "fileId": 191682,
+    "fileName": "Friends Forever 20702 1.2.11 2026-11-18T04-08Z NuyTYgUwx.7z",
+    "bytes": 8249,
+    "sha256": "fc9cffee52602f1ee0cf92148410aefd8e03599fb9b41955be9934824c08566c",
+    "key": "archives/20702/191682/Friends Forever 20702 1.2.11 2026-11-18T04-08Z NuyTYgUwx.7z",
+    "note": "适用于 1.6 的 Friends Forever 替代版。",
+    "components": [
+      {
+        "uniqueId": "Kriana.FriendsForever",
+        "version": "1.2.11"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 20599,
+    "name": "PolyamorySweet",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/20599?tab=files&file_id=173541",
+    "source": "nexus",
+    "version": "1.6.1",
+    "fileId": 173541,
+    "fileName": "PolyamorySweet 20599 1.6.1 2026-07-03T14-13Z ARjN6rbTv.zip",
+    "bytes": 619696,
+    "sha256": "dc2a61edb6859ca1df17954f145a91ccd0525f4b0e4c2a40f54dae4fbc292ae9",
+    "key": "archives/20599/173541/PolyamorySweet 20599 1.6.1 2026-07-03T14-13Z ARjN6rbTv.zip",
+    "note": "与 Free Love 属于同类方案，分开使用。",
+    "components": [
+      {
+        "uniqueId": "ApryllForever.CPPolyamorySweet",
+        "version": "1.6.1"
+      },
+      {
+        "uniqueId": "ApryllForever.PolyamorySweetBed",
+        "version": "1.6.1"
+      },
+      {
+        "uniqueId": "ApryllForever.PolyamorySweetKiss",
+        "version": "1.6.1"
+      },
+      {
+        "uniqueId": "ApryllForever.PolyamorySweetLove",
+        "version": "1.6.1"
+      },
+      {
+        "uniqueId": "ApryllForever.PolyamorySweetRooms",
+        "version": "1.6.1"
+      },
+      {
+        "uniqueId": "ApryllForever.PolyamorySweetWedding",
+        "version": "1.6.1"
+      }
+    ],
+    "translationFileIds": [
+      177591
+    ],
+    "zhStatus": "embedded+separate",
+    "requiresModIds": [
+      1348,
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 2544,
+    "name": "Canon Friendly Dialogue Expansion",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/2544?tab=files&file_id=187229",
+    "source": "nexus",
+    "version": "3.1.2",
+    "fileId": 187229,
+    "fileName": "Canon Friendly Dialogue Expansion 2544 3.1.2 2026-10-17T16-04Z 6VGYbmT8Q.zip",
+    "bytes": 419530,
+    "sha256": "e731c2fb57f64b61d33d59dac10150be77b825487aaf4b73693ca6219125784c",
+    "key": "archives/2544/187229/Canon Friendly Dialogue Expansion 2544 3.1.2 2026-10-17T16-04Z 6VGYbmT8Q.zip",
+    "components": [
+      {
+        "uniqueId": "gizzymo.canonfriendlyexpansion",
+        "version": "3.1.2"
+      }
+    ],
+    "translationFileIds": [
+      194133
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "checkedDefaultKeys": 5414
+  },
+  {
+    "modId": 520,
+    "name": "Happy Birthday",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/520?tab=files&file_id=179612",
+    "source": "nexus",
+    "version": "3.21.4",
+    "fileId": 179612,
+    "fileName": "Happy Birthday 520 3.21.4 2026-08-22T01-29Z gXUEZx0sX.zip",
+    "bytes": 94111,
+    "sha256": "832ec22523945fd799286bc5fcb2aadb6654e3edffe98e199efea66e9d0918d2",
+    "key": "archives/520/179612/Happy Birthday 520 3.21.4 2026-08-22T01-29Z gXUEZx0sX.zip",
+    "components": [
+      {
+        "uniqueId": "Omegasis.HappyBirthday",
+        "version": "3.21.4"
+      }
+    ],
+    "translationFileIds": [
+      171933
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      1915,
+      2341,
+      2400
+    ]
+  },
+  {
+    "modId": 17265,
+    "name": "Unlockable Bundles",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/17265?tab=files&file_id=167635",
+    "source": "nexus",
+    "version": "4.3.1",
+    "fileId": 167635,
+    "fileName": "Unlockable Bundles-17265-4-3-1-1778852761.zip",
+    "bytes": 1179154,
+    "sha256": "ede4b552efee9f1a1e49df20c8f378c2985af4457365a459403cd3425e80e54f",
+    "key": "archives/17265/167635/Unlockable Bundles-17265-4-3-1-1778852761.zip",
+    "components": [
+      {
+        "uniqueId": "DLX.Bundles",
+        "version": "4.3.1"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 11
+  },
+  {
+    "modId": 8265,
+    "name": "Romanceable Rasmodia - Female Wizard",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/8265?tab=files&file_id=149179",
+    "source": "nexus",
+    "version": "3.5.0",
+    "fileId": 149179,
+    "fileName": "Romanceable Rasmodia - Female Wizard-8265-3-5-0-1764241166.zip",
+    "bytes": 1325033,
+    "sha256": "08931883acc6adc2001adcdbb71b9abef50e865fdd116275c43958de55dd16d6",
+    "key": "archives/8265/149179/Romanceable Rasmodia - Female Wizard-8265-3-5-0-1764241166.zip",
+    "note": "女巫师路线，建议与 Rasmodius 分开使用。",
+    "components": [
+      {
+        "uniqueId": "Nom0ri.RomRas",
+        "version": "3.5.0"
+      }
+    ],
+    "translationFileIds": [
+      149289
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      1915,
+      2400,
+      28284
+    ],
+    "checkedDefaultKeys": 2814
+  },
+  {
+    "modId": 7000,
+    "name": "Romanceable Rasmodius - SVE Compatible",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/7000?tab=files&file_id=103390",
+    "source": "nexus",
+    "version": "1.6.3",
+    "fileId": 103390,
+    "fileName": "Romanceable Rasmodius - SVE Compatible-7000-1-6-3-1718091137.zip",
+    "bytes": 257491,
+    "sha256": "63779fce58e96ac01f395bcaefbac66b348cf260d03f7c45f1ea7ce297c39cf8",
+    "key": "archives/7000/103390/Romanceable Rasmodius - SVE Compatible-7000-1-6-3-1718091137.zip",
+    "note": "SVE 巫师剧情路线，建议与 Rasmodia 分开使用。",
+    "components": [
+      {
+        "uniqueId": "Parrot.RomRas",
+        "version": "1.6.3"
+      }
+    ],
+    "translationFileIds": [
+      103694
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      1915,
+      2400,
+      3753
+    ],
+    "checkedDefaultKeys": 1569
+  },
+  {
+    "modId": 10021,
+    "name": "Free Love",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/10021?tab=files&file_id=192872",
+    "source": "nexus",
+    "version": "1.6.0",
+    "fileId": 192872,
+    "fileName": "Free Love 10021 1.6.0 2026-11-28T03-33Z ARjN6r3St.zip",
+    "bytes": 69458,
+    "sha256": "43118dcfd07e4f122a17eb659078071f050eba86203695a3f0bb96a891a612db",
+    "key": "archives/10021/192872/Free Love 10021 1.6.0 2026-11-28T03-33Z ARjN6r3St.zip",
+    "note": "与 PolyamorySweet 属于同类方案，分开使用。",
+    "components": [
+      {
+        "uniqueId": "aedenthorn.FreeLove",
+        "version": "1.6.0"
+      }
+    ],
+    "translationFileIds": [
+      -192872
+    ],
+    "zhStatus": "embedded+separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 26,
+    "preferredTranslationFileId": -192872
+  },
+  {
+    "modId": 3312,
+    "name": "MissCoriel's Unique Courtship Response 5",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3312?tab=files&file_id=116663",
+    "source": "nexus",
+    "version": "5.0.2",
+    "fileId": 116663,
+    "fileName": "MissCoriel_s Unique Courtship Response 5-3312-5-0-2-1731713402.zip",
+    "bytes": 26108,
+    "sha256": "1954a31d573b1107f4d36d82428bf6464a18fe3451ae5a40bdc4703fd3db1bec",
+    "key": "archives/3312/116663/MissCoriel_s Unique Courtship Response 5-3312-5-0-2-1731713402.zip",
+    "components": [
+      {
+        "uniqueId": "misscoriel.courtship",
+        "version": "5.0.2"
+      }
+    ],
+    "translationFileIds": [
+      117864
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "checkedDefaultKeys": 112
+  },
+  {
+    "modId": 11148,
+    "name": "Happy Birthday English Content Pack",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/11148?tab=files&file_id=179610",
+    "source": "nexus",
+    "version": "2.0.4",
+    "fileId": 179610,
+    "fileName": "Happy Birthday English Content Pack 11148 2.0.4 2026-08-22T01-17Z bnKw3Ddeb.zip",
+    "bytes": 47405,
+    "sha256": "79d9e117f2ed045cbcf048c158fe002e2d0a0d5a36ba2dcc4cb4e1bbd99ed255",
+    "key": "archives/11148/179610/Happy Birthday English Content Pack 11148 2.0.4 2026-08-22T01-17Z bnKw3Ddeb.zip",
+    "note": "英语生日内容包，中文玩家优先使用 47938。",
+    "components": [
+      {
+        "uniqueId": "Omegasis.HappyBirthday.ContentPatcher.ContentPack.en-US",
+        "version": "2.0.4"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      520,
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 19654,
+    "name": "New Custom NPC Richie",
+    "group": "expansion",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/19654?tab=files&file_id=135481",
+    "source": "nexus",
+    "version": "1.2.9",
+    "fileId": 135481,
+    "fileName": "New Custom NPC Richie-19654-1-2-9-1750809872.zip",
+    "bytes": 123353141,
+    "sha256": "d32d4681911286abebd91557b2f56018ddd372361902bd0e0f6b1fd61af4654a",
+    "key": "archives/19654/135481/New Custom NPC Richie-19654-1-2-9-1750809872.zip",
+    "components": [
+      {
+        "uniqueId": "MrMrRogers.Richie",
+        "version": "1.2.9"
+      }
+    ],
+    "translationFileIds": [
+      135902,
+      -135481
+    ],
+    "zhStatus": "separate",
+    "requiresModIds": [
+      1915,
+      2400
+    ],
+    "checkedDefaultKeys": 1297,
+    "preferredTranslationFileId": -135481
+  },
+  {
+    "modId": 1839,
+    "name": "CP Portrait Anime Mods OhoDavi",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1839?tab=files&file_id=182304",
+    "source": "nexus",
+    "version": "1.6.7",
+    "fileId": 182304,
+    "fileName": "CP Portrait Anime Mods OhoDavi 1839 1.6.7 2026-09-11T07-09Z ml7ZDQYZ2.zip",
+    "bytes": 1294578,
+    "sha256": "d4938d92edf46fe42dba5bd59299605a7bcb4b501cb266a5a7fb62af79863fb9",
+    "key": "archives/1839/182304/CP Portrait Anime Mods OhoDavi 1839 1.6.7 2026-09-11T07-09Z ml7ZDQYZ2.zip",
+    "note": "Content Patcher 版，按需选择肖像包。",
+    "components": [
+      {
+        "uniqueId": "OhoDavi.SDVAnimeP",
+        "version": "1.6.8"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 1993,
+    "name": "Seasonal Buildings",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1993?tab=files&file_id=86201",
+    "source": "nexus",
+    "version": "1.3.5",
+    "fileId": 86201,
+    "fileName": "Seasonal Buildings-1993-1-3-5-1711570869.zip",
+    "bytes": 49488045,
+    "sha256": "197539a6cc387765c883a1ceaf066b05cb7964b40aaf9f81963e4d5573374208",
+    "key": "archives/1993/86201/Seasonal Buildings-1993-1-3-5-1711570869.zip",
+    "components": [
+      {
+        "uniqueId": "Elle.SeasonalBuildings",
+        "version": "1.3.5"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 3167,
+    "name": "Barn Replacements",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3167?tab=files&file_id=34408",
+    "source": "nexus",
+    "version": "1.1.3",
+    "fileId": 34408,
+    "fileName": "Barn Replacements-3167-1-1-3-1609545104.zip",
+    "bytes": 1425932,
+    "sha256": "b662c19b8f769172e1e54effc02f90cb0f4ba55cb47933b953702810f14f528f",
+    "key": "archives/3167/34408/Barn Replacements-3167-1-1-3-1609545104.zip",
+    "components": [
+      {
+        "uniqueId": "Elle.NewBarnAnimals",
+        "version": "1.1.3"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 12831,
+    "name": "Dynamic Reflections 4.0.1",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/12831?tab=files&file_id=153083",
+    "source": "nexus",
+    "version": "4.0.1",
+    "fileId": 153083,
+    "fileName": "Dynamic Reflections 4.0.1-12831-4-0-1-1768098608.zip",
+    "bytes": 119796,
+    "sha256": "6457b8d0f9756201963aafe7573275beeb1bb5d89317a5610cbf589867171b8e",
+    "key": "archives/12831/153083/Dynamic Reflections 4.0.1-12831-4-0-1-1768098608.zip",
+    "components": [
+      {
+        "uniqueId": "PeacefulEnd.DynamicReflections",
+        "version": "4.0.1"
+      }
+    ],
+    "translationFileIds": [
+      -153083
+    ],
+    "zhStatus": "embedded+separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 98,
+    "preferredTranslationFileId": -153083
+  },
+  {
+    "modId": 5398,
+    "name": "More Grass",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5398?tab=files&file_id=83631",
+    "source": "nexus",
+    "version": "1.2.2",
+    "fileId": 83631,
+    "fileName": "More Grass-5398-1-2-2-1711007701.zip",
+    "bytes": 25541,
+    "sha256": "5acd6c6e1ae7452ad49b4a370860ec47e9d2e99c9864bc58c643b093828b2dd5",
+    "key": "archives/5398/83631/More Grass-5398-1-2-2-1711007701.zip",
+    "components": [
+      {
+        "uniqueId": "EpicBellyFlop45.MoreGrass",
+        "version": "1.2.2"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 20236,
+    "name": "BaZhua's  Marriable Men Portraits-1.6.13 version",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/20236?tab=files&file_id=115950",
+    "source": "nexus",
+    "version": "1.6.13",
+    "fileId": 115950,
+    "fileName": "BaZhua_s  Marriable Men Portraits-1.6.13 version-20236-1-6-13-1731220936.rar",
+    "bytes": 5059992,
+    "sha256": "de524de380538f52a829898212bf4eb0eb337e54b8ae5857aa5153f1b2763a95",
+    "key": "archives/20236/115950/BaZhua_s  Marriable Men Portraits-1.6.13 version-20236-1-6-13-1731220936.rar",
+    "note": "纯 PNG 肖像素材，需按包内说明手动配置。",
+    "components": [],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      999,
+      2400
+    ]
+  },
+  {
+    "modId": 552,
+    "name": "Babies Take After Spouse v2",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/552?tab=files&file_id=92240",
+    "source": "nexus",
+    "version": "1.6",
+    "fileId": 92240,
+    "fileName": "Babies Take After Spouse v2-552-1-6-1713119488.zip",
+    "bytes": 1480161,
+    "sha256": "e037122670e268828d695774b78fa8312d2e7ee0ae3ad627c08174abd299d0c8",
+    "key": "archives/552/92240/Babies Take After Spouse v2-552-1-6-1713119488.zip",
+    "note": "选取 v2 外观方案。",
+    "components": [
+      {
+        "uniqueId": "lakoria.BabiesTakeAfterSpousev2",
+        "version": "1.6"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 3168,
+    "name": "Coop Animal Replacements",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3168?tab=files&file_id=37746",
+    "source": "nexus",
+    "version": "1.1.5",
+    "fileId": 37746,
+    "fileName": "Coop Animal Replacements-3168-1-1-5-1612878436.zip",
+    "bytes": 907351,
+    "sha256": "29ea11aae764408b08f06a7e8d721bf917dfd5ff15c4996020c89967b27c98a8",
+    "key": "archives/3168/37746/Coop Animal Replacements-3168-1-1-5-1612878436.zip",
+    "components": [
+      {
+        "uniqueId": "Elle.NewCoopAnimals",
+        "version": "1.1.5"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 9372,
+    "name": "Even Better Artisan Good Icons for SVE",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/9372?tab=files&file_id=112470",
+    "source": "nexus",
+    "version": "1.5",
+    "fileId": 112470,
+    "fileName": "Even Better Artisan Good Icons for SVE-9372-1-5-1727904949.zip",
+    "bytes": 7851,
+    "sha256": "b345f3bcece4ca52704223cbd36d7608844560665420b3a69f1e7988ff4e3319",
+    "key": "archives/9372/112470/Even Better Artisan Good Icons for SVE-9372-1-5-1727904949.zip",
+    "note": "需要 SVE 和 Even Better Artisan Good Icons。",
+    "components": [
+      {
+        "uniqueId": "MidnightChord.ebagiSVE",
+        "version": "1.5"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      -42080,
+      2400,
+      3753
+    ]
+  },
+  {
+    "modId": 15737,
+    "name": "Even Better Artisan Goods - Vanilla Expansion 1.6",
+    "group": "visual",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/15737?tab=files&file_id=145363",
+    "source": "nexus",
+    "version": "2.1.0",
+    "fileId": 145363,
+    "fileName": "Even Better Artisan Goods - Vanilla Expansion 1.6-15737-2-1-0-1760317572.zip",
+    "bytes": 55583,
+    "sha256": "4d14d71e7686ed81199add8807cf1c8e277310a5d9d43aa603e6f85b99526633",
+    "key": "archives/15737/145363/Even Better Artisan Goods - Vanilla Expansion 1.6-15737-2-1-0-1760317572.zip",
+    "note": "图标包，按需使用。",
+    "components": [
+      {
+        "uniqueId": "Shreedle.bagivanexp1415",
+        "version": "2.1.0"
+      },
+      {
+        "uniqueId": "Shreedle.bagivanexp16",
+        "version": "2.1.0"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      -42080,
+      2400
+    ]
+  },
+  {
+    "modId": 1726,
+    "name": "PyTK Lite",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/1726?tab=files&file_id=68240",
+    "source": "nexus",
+    "version": "1.24.0",
+    "fileId": 68240,
+    "fileName": "PyTK Lite-1726-1-24-0-1679359654.zip",
+    "bytes": 31577,
+    "sha256": "9b2d9d86d00a1e4432770efd105058e722db82f9527e76053983970adf86b9b5",
+    "key": "archives/1726/68240/PyTK Lite-1726-1-24-0-1679359654.zip",
+    "components": [
+      {
+        "uniqueId": "Platonymous.Toolkit",
+        "version": "1.24.0"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 5005,
+    "name": "Shop Tile Framework 1.0.13",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5005?tab=files&file_id=160657",
+    "source": "nexus",
+    "version": "1.0.13",
+    "fileId": 160657,
+    "fileName": "Shop Tile Framework 1.0.13-5005-1-0-13-1773612698.zip",
+    "bytes": 48245,
+    "sha256": "0275098b4870d65e9776107297e66ab4dc79a7f1d40c120c0bdb2143ef44d9d5",
+    "key": "archives/5005/160657/Shop Tile Framework 1.0.13-5005-1-0-13-1773612698.zip",
+    "components": [
+      {
+        "uniqueId": "Cherry.ShopTileFramework",
+        "version": "1.0.13"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400,
+      6529
+    ]
+  },
+  {
+    "modId": 7089,
+    "name": "Custom NPC Exclusions v1.6.0",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/7089?tab=files&file_id=82645",
+    "source": "nexus",
+    "version": "1.6.0",
+    "fileId": 82645,
+    "fileName": "Custom NPC Exclusions v1.6.0-7089-1-6-0-1710860898.zip",
+    "bytes": 20421,
+    "sha256": "098dc04be2bf313b2f8b874402bc0de24ee9550970cb1941a6bfc7dc2a307abf",
+    "key": "archives/7089/82645/Custom NPC Exclusions v1.6.0-7089-1-6-0-1710860898.zip",
+    "components": [
+      {
+        "uniqueId": "Esca.CustomNPCExclusions",
+        "version": "1.6.0"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 3642,
+    "name": "Event Repeater",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3642?tab=files&file_id=144633",
+    "source": "nexus",
+    "version": "6.6.0",
+    "fileId": 144633,
+    "fileName": "Event Repeater-3642-6-6-0-1759598447.zip",
+    "bytes": 30154,
+    "sha256": "9e265fda23bee79840215189450d0d2370c64f152a4581eef935c9373f2473d3",
+    "key": "archives/3642/144633/Event Repeater-3642-6-6-0-1759598447.zip",
+    "components": [
+      {
+        "uniqueId": "misscoriel.eventrepeater",
+        "version": "6.6"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 6
+  },
+  {
+    "modId": 3853,
+    "name": "Content Patcher Animations 1.2.4",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/3853?tab=files&file_id=62104",
+    "source": "nexus",
+    "version": "1.2.4",
+    "fileId": 62104,
+    "fileName": "Content Patcher Animations 1.2.4-3853-1-2-4-1667084621.zip",
+    "bytes": 114307,
+    "sha256": "fabb87595f2892515533d8ec5365ce02211291fc205291f6a38fe285e03d3243",
+    "key": "archives/3853/62104/Content Patcher Animations 1.2.4-3853-1-2-4-1667084621.zip",
+    "components": [
+      {
+        "uniqueId": "spacechase0.ContentPatcherAnimations",
+        "version": "1.2.4"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 4970,
+    "name": "ProducerFrameworkMod-v1.9.8",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/4970?tab=files&file_id=129293",
+    "source": "nexus",
+    "version": "1.9.8",
+    "fileId": 129293,
+    "fileName": "ProducerFrameworkMod-v1.9.8-4970-1-9-8-1744059937.zip",
+    "bytes": 69223,
+    "sha256": "e4060226c4d56f3d801fab01bf3e6fd4acc7f44d1fda3dfa6a94c5b696dab74e",
+    "key": "archives/4970/129293/ProducerFrameworkMod-v1.9.8-4970-1-9-8-1744059937.zip",
+    "components": [
+      {
+        "uniqueId": "Digus.ProducerFrameworkMod",
+        "version": "1.9.8"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 13
+  },
+  {
+    "modId": 8284,
+    "name": "MissCoriel's Unique Courtship Response CORE",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/8284?tab=files&file_id=172745",
+    "source": "nexus",
+    "version": "2.1.7",
+    "fileId": 172745,
+    "fileName": "MissCoriel_s Unique Courtship Response CORE 8284 2.1.7 2026-06-27T10-25Z GpzvK78Kd.zip",
+    "bytes": 31134,
+    "sha256": "bfe625fed09e85873aead836fbbc913358b4aea8b7751c737134651b174f5062",
+    "key": "archives/8284/172745/MissCoriel_s Unique Courtship Response CORE 8284 2.1.7 2026-06-27T10-25Z GpzvK78Kd.zip",
+    "components": [
+      {
+        "uniqueId": "misscoriel.UCRFix",
+        "version": "2.1.7"
+      }
+    ],
+    "translationFileIds": [
+      -172745
+    ],
+    "zhStatus": "embedded+separate",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 82,
+    "preferredTranslationFileId": -172745
+  },
+  {
+    "modId": 5371,
+    "name": "AntiSocialNPCs",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/5371?tab=files&file_id=56774",
+    "source": "nexus",
+    "version": "1.0.6",
+    "fileId": 56774,
+    "fileName": "AntiSocialNPCs-5371-1-0-6-1656691163.zip",
+    "bytes": 10238,
+    "sha256": "0cfa69baad2fa8e9f9351eded69cb8d3e2961603ffa3ad81940f178c874f365b",
+    "key": "archives/5371/56774/AntiSocialNPCs-5371-1-0-6-1656691163.zip",
+    "components": [
+      {
+        "uniqueId": "SuperAardvark.AntiSocial",
+        "version": "1.0.6"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 20357,
+    "name": "Item Extensions",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/20357?tab=files&file_id=136272",
+    "source": "nexus",
+    "version": "1.16.0",
+    "fileId": 136272,
+    "fileName": "Item Extensions-20357-1-16-0-1751655045.zip",
+    "bytes": 156286,
+    "sha256": "00ab9515384e315d7c250a37e3f98e5b4a25472e92bb016190dd780c9aa61af2",
+    "key": "archives/20357/136272/Item Extensions-20357-1-16-0-1751655045.zip",
+    "components": [
+      {
+        "uniqueId": "mistyspring.ItemExtensions",
+        "version": "1.16.0"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 25
+  },
+  {
+    "modId": 2341,
+    "name": "Stardust Core",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/2341?tab=files&file_id=117541",
+    "source": "nexus",
+    "version": "3.1.1",
+    "fileId": 117541,
+    "fileName": "Stardust Core-2341-3-1-1-1732480991.zip",
+    "bytes": 136438,
+    "sha256": "87317e812a6bfada5e4f7744d2ea5002d75a84cca8e824fffe2415725a29b34a",
+    "key": "archives/2341/117541/Stardust Core-2341-3-1-1-1732480991.zip",
+    "components": [
+      {
+        "uniqueId": "Omegasis.StardustCore",
+        "version": "3.1.1"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 22256,
+    "name": "Extra Machine Config",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/22256?tab=files&file_id=193626",
+    "source": "nexus",
+    "version": "1.18.3",
+    "fileId": 193626,
+    "fileName": "Extra Machine Config 22256 1.18.3 2026-12-03T22-55Z VZpBnlOwL.zip",
+    "bytes": 66925,
+    "sha256": "7621911891351bbc638d6c4508c200526ae7715d4429b040d8741311f9f510f9",
+    "key": "archives/22256/193626/Extra Machine Config 22256 1.18.3 2026-12-03T22-55Z VZpBnlOwL.zip",
+    "components": [
+      {
+        "uniqueId": "selph.ExtraMachineConfig",
+        "version": "1.18.3"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "embedded",
+    "requiresModIds": [
+      2400
+    ],
+    "checkedDefaultKeys": 9
+  },
+  {
+    "modId": 20628,
+    "name": "Calcifer",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/20628?tab=files&file_id=82777",
+    "source": "nexus",
+    "version": "0.1.0",
+    "fileId": 82777,
+    "fileName": "Calcifer-20628-0-1-0-1710878675.zip",
+    "bytes": 17506,
+    "sha256": "858ecbd0cf8e16ec2eb307ff7a4a331a8eaf0513538b79e0be87f069f6bf418f",
+    "key": "archives/20628/82777/Calcifer-20628-0-1-0-1710878675.zip",
+    "components": [
+      {
+        "uniqueId": "sophie.Calcifer",
+        "version": "0.1.0"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": 28284,
+    "name": "Cross-Mod Compatibility Tokens",
+    "group": "dependency",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/28284?tab=files&file_id=112642",
+    "source": "nexus",
+    "version": "1.1.2",
+    "fileId": 112642,
+    "fileName": "Cross-Mod Compatibility Tokens-28284-1-1-2-1728077389.zip",
+    "bytes": 22187,
+    "sha256": "353003eb88211aab87ff975c23da292fbf3b5a95e9a1b7d263bc3707c56071bd",
+    "key": "archives/28284/112642/Cross-Mod Compatibility Tokens-28284-1-1-2-1728077389.zip",
+    "components": [
+      {
+        "uniqueId": "Spiderbuttons.CMCT",
+        "version": "1.1.2"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 13273,
+    "name": "Canon-Friendly Dialogue Expansion Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/13273?tab=files&file_id=194133",
+    "target": 2544,
+    "source": "nexus",
+    "version": "1.1.2",
+    "fileId": 194133,
+    "fileName": "Chinese Translation 13273 1.1.2 2026-12-06T14-35Z eHF2Xv1Ub.zip",
+    "bytes": 277054,
+    "sha256": "aa86fccd763bbfc63e828c3ef33297a1df8ab7ea397c1be15b0a36a787532afb",
+    "key": "archives/13273/194133/Chinese Translation 13273 1.1.2 2026-12-06T14-35Z eHF2Xv1Ub.zip",
+    "note": "将 zh.json 放入 Canon Friendly Dialogue Expansion 的 i18n 目录。",
+    "components": [],
+    "targetVersion": "3.1.2",
+    "targetFileId": 187229,
+    "manualReview": true,
+    "versionLabelMatch": false,
+    "requiresModIds": [
+      2400,
+      2544
+    ]
+  },
+  {
+    "modId": 29247,
+    "name": "PolyamorySweet-Chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/29247?tab=files&file_id=177591",
+    "target": 20599,
+    "source": "nexus",
+    "version": "1.6.1",
+    "fileId": 177591,
+    "fileName": "PolyamorySweet-Chinese 29247 1.6.1 2026-08-06T15-55Z DzaWuejQv.zip",
+    "bytes": 239126,
+    "sha256": "d4b8a7f8c6c18c381c1318a18c0d5fecf5f27dfcb2f21a59c7c745ae2ee2cbe0",
+    "key": "archives/29247/177591/PolyamorySweet-Chinese 29247 1.6.1 2026-08-06T15-55Z DzaWuejQv.zip",
+    "note": "原汉化包包含多个替换 DLL 和内容文件，需手动审查。",
+    "components": [],
+    "targetVersion": "1.6.1",
+    "targetFileId": 173541,
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "requiresModIds": [
+      2400,
+      20599
+    ]
+  },
+  {
+    "modId": 47938,
+    "name": "HappyBirthdayContentPack Zn CN by Cindy 2.0.2",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/47938?tab=files&file_id=171933",
+    "target": 520,
+    "source": "nexus",
+    "version": "2.0.2",
+    "fileId": 171933,
+    "fileName": "HappyBirthdayContentPack Zn CN by Cindy 2.0.2 47938 2.0.2 2026-06-20T18-10Z xidMPAua2.zip",
+    "bytes": 54607,
+    "sha256": "91c6f1deaf1940eb7c29425485052ab879244b9174d10ab6c5887ed5a6db7b11",
+    "key": "archives/47938/171933/HappyBirthdayContentPack Zn CN by Cindy 2.0.2 47938 2.0.2 2026-06-20T18-10Z xidMPAua2.zip",
+    "note": "中文生日内容包，配合 Happy Birthday 使用。英文包单独存档。",
+    "components": [
+      {
+        "uniqueId": "Omegasis.HappyBirthday.ContentPatcher.ContentPack.zh-CN",
+        "version": "2.0.1"
+      }
+    ],
+    "targetVersion": "3.21.4",
+    "targetFileId": 179612,
+    "manualReview": true,
+    "versionLabelMatch": false,
+    "requiresModIds": [
+      520,
+      1915,
+      2400
+    ]
+  },
+  {
+    "modId": 54626,
+    "name": "To-Dew 2.6.3 Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/54626?tab=files&file_id=188651",
+    "target": 7409,
+    "source": "nexus",
+    "version": "1",
+    "fileId": 188651,
+    "fileName": "I18n 54626 1 2026-10-26T10-15Z hwxa9nQHQ.rar",
+    "bytes": 2464,
+    "sha256": "d86bc9086606a81c2b0cc28762733f61d402cf1e8fffe479853116dc29f5378f",
+    "key": "archives/54626/188651/I18n 54626 1 2026-10-26T10-15Z hwxa9nQHQ.rar",
+    "note": "将 i18n 目录合入 ToDew 模组目录。",
+    "components": [],
+    "targetVersion": "2.6.3",
+    "targetFileId": 179869,
+    "manualReview": true,
+    "versionLabelMatch": false,
+    "requiresModIds": [
+      2400,
+      7409
+    ]
+  },
+  {
+    "modId": 29761,
+    "name": "Convenient Inventory Chinese Translation 1.6.1",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/29761?tab=files&file_id=191607",
+    "target": 10384,
+    "source": "nexus",
+    "version": "1.6.1",
+    "fileId": 191607,
+    "fileName": "Convenient Inventory Chinese Translation 1.6.1 29761 1.6.1 2026-11-17T13-44Z p52oAObei.zip",
+    "bytes": 3722,
+    "sha256": "6d9ca2b1b3d3fbea248d3b6541101f7379b29e07a171d98260aea1d2f551904d",
+    "key": "archives/29761/191607/Convenient Inventory Chinese Translation 1.6.1 29761 1.6.1 2026-11-17T13-44Z p52oAObei.zip",
+    "components": [],
+    "targetVersion": "1.6.1",
+    "targetFileId": 168904,
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "requiresModIds": [
+      2400,
+      10384
+    ]
+  },
+  {
+    "modId": 32707,
+    "name": "Better Crafting Chinese v2.18",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/32707?tab=files&file_id=128550",
+    "target": 11115,
+    "source": "nexus",
+    "version": "2.18",
+    "fileId": 128550,
+    "fileName": "Better Crafting Chinese v2.18-32707-2-18-1743176839.rar",
+    "bytes": 7238,
+    "sha256": "d9c7a3890ac3b449f92f1f049b5d7842368781676ca91ad218927bc3414b509e",
+    "key": "archives/32707/128550/Better Crafting Chinese v2.18-32707-2-18-1743176839.rar",
+    "components": [],
+    "targetVersion": "2.18.0",
+    "targetFileId": 128398,
+    "manualReview": true,
+    "versionLabelMatch": false,
+    "requiresModIds": [
+      2400,
+      11115
+    ]
+  },
+  {
+    "modId": 53016,
+    "name": "EventLookup SimplifiedChinese 1.0",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/53016?tab=files&file_id=184508",
+    "target": 8505,
+    "source": "nexus",
+    "version": "4",
+    "fileId": 184508,
+    "fileName": "EventLookup SimplifiedChinese 1.0 53016 4 2026-09-28T06-15Z bnKw3DOaC.zip",
+    "bytes": 10905,
+    "sha256": "cf8625e81e219fc39e3fb789565fdbf65b0ed5b6cbbca9b6115413105ea51c40",
+    "key": "archives/53016/184508/EventLookup SimplifiedChinese 1.0 53016 4 2026-09-28T06-15Z bnKw3DOaC.zip",
+    "note": "优先使用 i18n/zh.json。另含可选地点名和默认文本替换。",
+    "components": [
+      {
+        "uniqueId": "Florian.ChineseLocationNames",
+        "version": "1.0.0"
+      }
+    ],
+    "targetVersion": "0.2.9",
+    "targetFileId": 91865,
+    "manualReview": true,
+    "versionLabelMatch": false,
+    "requiresModIds": [
+      1915,
+      2400,
+      8505
+    ]
+  },
+  {
+    "modId": 21821,
+    "name": "Richie - New Custom NPC-Chinese translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/21821?tab=files&file_id=135902",
+    "target": 19654,
+    "source": "nexus",
+    "version": "1.2.9",
+    "fileId": 135902,
+    "fileName": "Richie - New Custom NPC-Chinese translation-21821-1-2-9-1751220000.zip",
+    "bytes": 26815,
+    "sha256": "f66ea0ab0acb532db92e52d0f8df9a1aa8f6a1f6dc56651e25294597561fa615",
+    "key": "archives/21821/135902/Richie - New Custom NPC-Chinese translation-21821-1-2-9-1751220000.zip",
+    "components": [],
+    "targetVersion": "1.2.9",
+    "targetFileId": 135481,
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "requiresModIds": [
+      2400,
+      19654
+    ]
+  },
+  {
+    "modId": 19488,
+    "name": "Romanceable Rasmodia - chinese",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/19488?tab=files&file_id=149289",
+    "target": 8265,
+    "source": "nexus",
+    "version": "3.5.0",
+    "fileId": 149289,
+    "fileName": "Romanceable Rasmodia - chinese-19488-3-5-0-1764330270.rar",
+    "bytes": 110006,
+    "sha256": "a375ca96e023361fa3abff9373d46d7dc890fd77d959c9cd83335f2c0ad37847",
+    "key": "archives/19488/149289/Romanceable Rasmodia - chinese-19488-3-5-0-1764330270.rar",
+    "components": [],
+    "targetVersion": "3.5.0",
+    "targetFileId": 149179,
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "requiresModIds": [
+      2400,
+      8265
+    ]
+  },
+  {
+    "modId": 15660,
+    "name": "Romanceable Rasmodius - SVE- Chinese translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/15660?tab=files&file_id=103694",
+    "target": 7000,
+    "source": "nexus",
+    "version": "1.6.3",
+    "fileId": 103694,
+    "fileName": "Romanceable Rasmodius - SVE- Chinese translation-15660-1-6-3-1718295270.zip",
+    "bytes": 90051,
+    "sha256": "8b3648a4dc6c9cb51489f9231bba46c53e5696ebebe86545e408f309602ae3fa",
+    "key": "archives/15660/103694/Romanceable Rasmodius - SVE- Chinese translation-15660-1-6-3-1718295270.zip",
+    "components": [],
+    "targetVersion": "1.6.3",
+    "targetFileId": 103390,
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "requiresModIds": [
+      2400,
+      7000
+    ]
+  },
+  {
+    "modId": 9911,
+    "name": "MissCoriel's UCR 5 Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/9911?tab=files&file_id=117864",
+    "target": 3312,
+    "source": "nexus",
+    "version": "5.0.2",
+    "fileId": 117864,
+    "fileName": "MissCoriel_s UCR 5 Chinese Translation-9911-5-0-2-1732845057.zip",
+    "bytes": 31841,
+    "sha256": "0968fe9f0fe9a1cd68eba53c07440d95499ce7e9d58624f56170752c8bded0e5",
+    "key": "archives/9911/117864/MissCoriel_s UCR 5 Chinese Translation-9911-5-0-2-1732845057.zip",
+    "note": "包含本体配置、内容文件和清单，勿直接覆盖已有配置。",
+    "components": [
+      {
+        "uniqueId": "misscoriel.courtship",
+        "version": "5.0.2"
+      }
+    ],
+    "targetVersion": "5.0.2",
+    "targetFileId": 116663,
+    "manualReview": true,
+    "versionLabelMatch": true,
+    "requiresModIds": [
+      1915,
+      2400,
+      3312
+    ]
+  },
+  {
+    "modId": 33357,
+    "name": "Fishing Assistant 3 Chinese - Spanish",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/33357?tab=files&file_id=180540",
+    "target": 5815,
+    "source": "nexus",
+    "version": "3.3.0",
+    "fileId": 180540,
+    "fileName": "Fishing Assistant 3 Chinese - Spanish 33357 3.3.0 2026-08-28T15-06Z bnKw3D4dt.zip",
+    "bytes": 14694,
+    "sha256": "37ca866bbb61be5396f8dc93200259ac6076b93da33a902e1257ef21f7be7801",
+    "key": "archives/33357/180540/Fishing Assistant 3 Chinese - Spanish 33357 3.3.0 2026-08-28T15-06Z bnKw3D4dt.zip",
+    "components": [],
+    "targetVersion": "3.4.1",
+    "targetFileId": 181910,
+    "manualReview": true,
+    "versionLabelMatch": false,
+    "requiresModIds": [
+      2400,
+      5815
+    ]
+  },
+  {
+    "modId": 36987,
+    "name": "Experience Bars Simplified Chinese Translation",
+    "group": "zh-CN",
+    "url": "https://www.nexusmods.com/stardewvalley/mods/36987?tab=files&file_id=141048",
+    "target": 509,
+    "source": "nexus",
+    "version": "1.4.5",
+    "fileId": 141048,
+    "fileName": "Experience Bars Simplified Chinese Translation-36987-1-4-5-1756129395.zip",
+    "bytes": 790,
+    "sha256": "87a5db4be22f96ab1ce60033c2f68d8e566f36c26dc63a677d61985a47a1db05",
+    "key": "archives/36987/141048/Experience Bars Simplified Chinese Translation-36987-1-4-5-1756129395.zip",
+    "components": [],
+    "targetVersion": "1.4.6",
+    "targetFileId": 145904,
+    "manualReview": true,
+    "versionLabelMatch": false,
+    "requiresModIds": [
+      509,
+      2400
+    ]
+  },
+  {
+    "modId": -42080,
+    "group": "utility",
+    "fileId": -42080,
+    "version": "1.6.7",
+    "source": "github",
+    "name": "Even Better Artisan Good Icons",
+    "key": "archives/github/chsiao58/EvenBetterArtisanGoodIcons/1.6.7/EvenBetterArtisanGoodIcons.1.6.7.zip",
+    "sha256": "cb13edc245aec22539564a1b91aafceaf59fde7e780bd01cfc3ca7679a45ff81",
+    "fileName": "EvenBetterArtisanGoodIcons.1.6.7.zip",
+    "bytes": 44535,
+    "url": "https://github.com/chsiao58/EvenBetterArtisanGoodIcons/releases/download/v1.6.7/EvenBetterArtisanGoodIcons.1.6.7.zip",
+    "note": "作者 GitHub 发行包，替代旧版 Better Artisan Good Icons，编号为本地编号。",
+    "components": [
+      {
+        "uniqueId": "haze1nuts.evenbetterartisangoodicons",
+        "version": "1.6.7"
+      }
+    ],
+    "translationFileIds": [],
+    "zhStatus": "no-zh-detected",
+    "requiresModIds": [
+      2400
+    ]
+  },
+  {
+    "modId": -4664,
+    "fileId": -132227,
+    "name": "CustomKissingMod 简体中文",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 4664,
+    "version": "1.3.3",
+    "revision": 1,
+    "fileName": "CustomKissingMod-132227-zh-CN-r1.zip",
+    "bytes": 1819,
+    "sha256": "1a5ade863cded5e09d2facc5ac063ed8c039ab3f1d4037bb8b7dff24517a7b3b",
+    "key": "archives/local-zh/4664/132227/CustomKissingMod-132227-zh-CN-r1.zip",
+    "targetSha256": "e3c5d82b4194ff9eaeecfcfb042601bf0c9451bdba4da5ac59b6fe5bed7e28a3",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      4664
+    ],
+    "note": "本地简中语言文件，已核对 53 个文本键。",
+    "translatedKeyCount": 53,
+    "baseTranslation": "none",
+    "targetVersion": "1.3.3",
+    "targetFileId": 132227,
+    "manualReview": true,
+    "versionLabelMatch": true
+  },
+  {
+    "modId": -10021,
+    "fileId": -192872,
+    "name": "FreeLove 简体中文",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 10021,
+    "version": "1.6.0",
+    "revision": 1,
+    "fileName": "FreeLove-192872-zh-CN-r1.zip",
+    "bytes": 741,
+    "sha256": "fb04482679db86f3d21b48206268c57489288b32dc25bd723717f4ae74ef0432",
+    "key": "archives/local-zh/10021/192872/FreeLove-192872-zh-CN-r1.zip",
+    "targetSha256": "43118dcfd07e4f122a17eb659078071f050eba86203695a3f0bb96a891a612db",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      10021
+    ],
+    "note": "本地简中语言文件，已核对 26 个文本键。补译 1 条，已合并原译文，优先使用此包。",
+    "translatedKeyCount": 1,
+    "baseTranslation": "embedded",
+    "targetVersion": "1.6.0",
+    "targetFileId": 192872,
+    "manualReview": true,
+    "versionLabelMatch": true
+  },
+  {
+    "modId": -19654,
+    "fileId": -135481,
+    "name": "Richie 简体中文",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 19654,
+    "version": "1.2.9",
+    "revision": 1,
+    "fileName": "Richie-135481-zh-CN-r1.zip",
+    "bytes": 27305,
+    "sha256": "5fdede9b13d38bf355594edae7fa5e313c50729f84b2071a2a082d09a2acaf7d",
+    "key": "archives/local-zh/19654/135481/Richie-135481-zh-CN-r1.zip",
+    "targetSha256": "d32d4681911286abebd91557b2f56018ddd372361902bd0e0f6b1fd61af4654a",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      19654
+    ],
+    "note": "本地简中语言文件，已核对 1297 个文本键。补译 2 条，已合并原译文，优先使用此包。",
+    "translatedKeyCount": 2,
+    "baseTranslation": 21821,
+    "targetVersion": "1.2.9",
+    "targetFileId": 135481,
+    "manualReview": true,
+    "versionLabelMatch": true
+  },
+  {
+    "modId": -19675,
+    "fileId": -193355,
+    "name": "HappyHomeDesigner 简体中文",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 19675,
+    "version": "2.7.1",
+    "revision": 1,
+    "fileName": "HappyHomeDesigner-193355-zh-CN-r1.zip",
+    "bytes": 3654,
+    "sha256": "49b8972b3b03dce997197aae712a2ccec9484aa961bdd486bb4e9590969ec19c",
+    "key": "archives/local-zh/19675/193355/HappyHomeDesigner-193355-zh-CN-r1.zip",
+    "targetSha256": "81e832fa55fbd9d1f7f4bc07fd87e45b231a1fdf5dd9b619ec68e2661e5d1b09",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      19675
+    ],
+    "note": "本地简中语言文件，已核对 125 个文本键。",
+    "translatedKeyCount": 125,
+    "baseTranslation": "none",
+    "targetVersion": "2.7.1",
+    "targetFileId": 193355,
+    "manualReview": true,
+    "versionLabelMatch": true
+  },
+  {
+    "modId": -8284,
+    "fileId": -172745,
+    "name": "ResponseCore 简体中文",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 8284,
+    "version": "2.1.7",
+    "revision": 1,
+    "fileName": "ResponseCore-172745-zh-CN-r1.zip",
+    "bytes": 2771,
+    "sha256": "f494979e1068de7b373910bf27dbd058c91c30b462fec1c2bb6193ddf76d281f",
+    "key": "archives/local-zh/8284/172745/ResponseCore-172745-zh-CN-r1.zip",
+    "targetSha256": "bfe625fed09e85873aead836fbbc913358b4aea8b7751c737134651b174f5062",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      8284
+    ],
+    "note": "本地简中语言文件，已核对 82 个文本键。补译 23 条，已合并原译文，优先使用此包。",
+    "translatedKeyCount": 23,
+    "baseTranslation": "embedded",
+    "targetVersion": "2.1.7",
+    "targetFileId": 172745,
+    "manualReview": true,
+    "versionLabelMatch": true
+  },
+  {
+    "modId": -5815,
+    "fileId": -181910,
+    "name": "FishingAssistant 简体中文",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 5815,
+    "version": "3.4.1",
+    "revision": 1,
+    "fileName": "FishingAssistant-181910-zh-CN-r1.zip",
+    "bytes": 8270,
+    "sha256": "293e29bbf5464a9b99fb542c6e9532fdf2879dc6d1d0eb3cd3aaf135db40ce59",
+    "key": "archives/local-zh/5815/181910/FishingAssistant-181910-zh-CN-r1.zip",
+    "targetSha256": "d62f9790b1d74e61a775998b512e487d8ef37d63f9741b77f7b8cc68889d8585",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      5815
+    ],
+    "note": "本地简中语言文件，已核对 379 个文本键。补译 69 条，已合并原译文，优先使用此包。",
+    "translatedKeyCount": 69,
+    "baseTranslation": 33357,
+    "targetVersion": "3.4.1",
+    "targetFileId": 181910,
+    "manualReview": true,
+    "versionLabelMatch": true
+  },
+  {
+    "modId": -12831,
+    "fileId": -153083,
+    "name": "DynamicReflections 简体中文",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 12831,
+    "version": "4.0.1",
+    "revision": 1,
+    "fileName": "DynamicReflections-153083-zh-CN-r1.zip",
+    "bytes": 2029,
+    "sha256": "a6d878b1d24184db9f55b19e46075ff6d838e4866bd8b78c9d90edd3926ddac2",
+    "key": "archives/local-zh/12831/153083/DynamicReflections-153083-zh-CN-r1.zip",
+    "targetSha256": "6457b8d0f9756201963aafe7573275beeb1bb5d89317a5610cbf589867171b8e",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      12831
+    ],
+    "note": "本地简中语言文件，已核对 98 个文本键。补译 21 条，已合并原译文，优先使用此包。",
+    "translatedKeyCount": 21,
+    "baseTranslation": "embedded",
+    "targetVersion": "4.0.1",
+    "targetFileId": 153083,
+    "manualReview": true,
+    "versionLabelMatch": true
+  },
+  {
+    "modId": -2697,
+    "fileId": -115145,
+    "name": "SkipFishingMinigameDotnet5 0.7.4.zip 设置菜单汉化",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 2697,
+    "version": "0.7.4",
+    "revision": 1,
+    "fileName": "DewMods.StardewValleyMods.SkipFishingMinigame-115145-GMCM-zh-CN-r1.zip",
+    "bytes": 1054,
+    "sha256": "6e006b80444baf227fb3e45f29d7b5c0cfcf837a277e2cbf8c187530a52e80a0",
+    "key": "archives/local-zh/2697/115145/DewMods.StardewValleyMods.SkipFishingMinigame-115145-GMCM-zh-CN-r1.zip",
+    "targetSha256": "3cc82871784efaba78fea785e909f615f6489e575afbf735c3c742c4f9fdf017",
+    "components": [],
+    "requiresModIds": [
+      2400,
+      2697,
+      5098,
+      55734
+    ],
+    "requiresFileIds": [
+      191756,
+      145906
+    ],
+    "note": "设置菜单离线词典，依赖 GMCM 和设置汉化桥。相同文本也可能在其他菜单生效。",
+    "translatedKeyCount": 16,
+    "targetVersion": "0.7.4",
+    "targetFileId": 115145,
+    "manualReview": true,
+    "versionLabelMatch": true
+  },
+  {
+    "modId": -923,
+    "fileId": -184061,
+    "name": "Part of the Community 设置菜单汉化",
+    "group": "zh-CN",
+    "source": "local",
+    "target": 923,
+    "version": "2.0.1",
+    "revision": 1,
+    "fileName": "SpaceBaby.PartOfTheCommunity-184061-GMCM-zh-CN-r1.zip",
+    "bytes": 1472,
+    "sha256": "062d50a1c413c336b1a6ac4297bfec0e554daae6c2f00881d7ad8b9667e99476",
+    "key": "archives/local-zh/923/184061/SpaceBaby.PartOfTheCommunity-184061-GMCM-zh-CN-r1.zip",
+    "targetSha256": "703937d53b25c9921e70fd30db068257c94287c3df64ffc6626041069f825b3d",
+    "components": [],
+    "requiresModIds": [
+      923,
+      2400,
+      5098,
+      55734
+    ],
+    "requiresFileIds": [
+      191756,
+      145906
+    ],
+    "note": "设置菜单离线词典，依赖 GMCM 和设置汉化桥。相同文本也可能在其他菜单生效。",
+    "translatedKeyCount": 21,
+    "targetVersion": "2.0.1",
+    "targetFileId": 184061,
+    "manualReview": true,
+    "versionLabelMatch": true
+  }
+]

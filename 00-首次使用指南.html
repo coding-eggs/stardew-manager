@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FarmMods 首次使用指南 · 星露谷物语 Windows 版</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#144e3b;--fern:#287153;--muted:#51665e;--line:#dce6df;--paper:#fff;--wash:#eff7ee;--amber:#87501c;--gold:#f5ba4f;--ink:#1d312c}
+html{scroll-padding-top:86px}
+body{margin:0;color:var(--ink);background:#f1f4ee;font:16px/1.78 "Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:#146447;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#8c4c12}a:focus-visible{outline:3px solid #ce822d;outline-offset:4px}
+b,strong{color:var(--pine)}p,h1,h2,h3,ul,ol,dl,dd{margin:0}
+nav{background:var(--pine);position:sticky;top:0;z-index:2}
+nav div{max-width:900px;margin:auto;display:flex;justify-content:space-between;gap:8px;padding:13px 24px}
+nav a{color:#f4fff5;text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover{color:#ffdea2}nav a:focus-visible{outline-color:white}
+main{padding:26px 14px 38px}
+.sheet{max-width:890px;margin:0 auto 28px;padding:34px 55px 24px;background:var(--paper);border:1px solid #dfe7df;border-radius:16px}
+header,.foot,.brand{display:flex;align-items:center}
+header,.foot{justify-content:space-between;color:var(--muted)}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:26px;font-size:14px}
+.brand{gap:9px;font-weight:700;font-size:21px;line-height:1.1;letter-spacing:-.5px;color:var(--pine)}
+.brand svg{width:33px;height:33px}
+.foot{font-size:13px;border-top:1px solid var(--line);padding-top:15px;margin-top:30px;gap:12px}
+.foot a{text-decoration:none}.foot span{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fern);font-weight:700}
+h1,h2{font-size:clamp(27px,4.4vw,36px);line-height:1.32;letter-spacing:-.7px;color:var(--pine)}
+.lead{font-size:17px;line-height:1.7;color:var(--muted);margin:9px 0 21px}
+h3{font-size:20px;line-height:1.5;color:var(--pine);margin:25px 0 9px}
+.step{font-weight:700;font-size:16px;text-align:center;line-height:29px;min-width:29px;display:inline-block;background:var(--pine);color:white;border-radius:8px;vertical-align:2px;margin-right:10px}
+ol,ul{padding-left:1.52em}li+li{margin-top:6px}li::marker{font-weight:bold;color:var(--fern)}
+code{font: .95em/1.55 Consolas,"Microsoft YaHei",monospace;color:#184b37;word-break:break-word}
+.box{background:var(--wash);padding:13px 18px;border-left:4px solid #4a8967;border-radius:0 8px 8px 0;margin:14px 0}
+.warn{background:#fff6e6;border-left-color:var(--gold)}.warn b{color:var(--amber)}
+.path{display:block;margin:6px 0 10px;padding:7px 12px;background:#f2f5f3;border-radius:6px;font-weight:600}
+.sub{color:var(--muted);font-size:.93em}
+.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:10px 0 16px}
+.choice a{padding:12px 13px 11px;border-radius:9px;border:1px solid #c6dbca;text-decoration:none;background:#fbfdfb;line-height:1.55;font-weight:700}
+.choice a:hover{background:var(--wash)}.choice small{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:3px}
+.route:target h3 .step{background:var(--amber)}
+.sep{border-top:1px solid var(--line);margin-top:22px;padding-top:1px}
+.sep h3{margin-top:18px}
+dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;padding:10px 0;gap:12px;border-top:1px solid var(--line)}
+.rows dt{color:var(--pine);font-weight:700}.rows div:last-of-type{border-bottom:1px solid var(--line)}
+.faq div{padding:13px 0;border-top:1px solid var(--line)}
+.faq dt{font-size:17px;font-weight:700;color:var(--pine);margin-bottom:3px}
+.faq dd{color:#334c42}
+@media screen and (max-width:720px){
+  body{font-size:16px}.sheet{padding:20px 19px 18px;border-radius:12px;margin-bottom:15px}main{padding:12px 8px}
+  nav div{padding:12px 10px}nav a{font-size:14px}
+  .choice{grid-template-columns:1fr;gap:8px}.choice a{padding:10px 13px}
+  .rows div{display:block}.rows dt{margin-bottom:4px}
+  header{font-size:12px;gap:6px;margin-bottom:19px}.brand{font-size:18px;gap:6px}.brand svg{width:27px;height:27px}
+  .lead{font-size:16px}h3{font-size:18px;margin-top:21px}.step{font-size:14px;line-height:26px;min-width:26px;margin-right:7px}
+  .box{padding:11px 13px}.foot{font-size:12px}html{scroll-padding-top:68px}
+}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:white;font-size:10.9pt;line-height:1.62}nav{display:none}main{padding:0}
+  .sheet{padding:0;border:none;margin:0;max-width:none;break-after:page;display:flex;flex-direction:column;min-height:267mm}
+  .sheet:last-child{break-after:auto}.foot{margin-top:auto;padding-top:10px;font-size:9pt}
+  header{padding-bottom:11px;margin-bottom:20px;font-size:10pt}.brand{font-size:15pt}
+  h1,h2{font-size:24pt}.lead{font-size:11.5pt;margin:7px 0 14px}
+  h3{font-size:14pt;margin:17px 0 7px}.step{font-size:11pt;line-height:26px;min-width:26px}
+  .box{padding:10px 14px;margin:11px 0}.choice{gap:9px}.choice a{padding:10px;font-size:10pt}.choice small{font-size:9.5pt}
+  .rows div{grid-template-columns:128px 1fr;padding:8px 0}.sep{margin-top:16px}.sep h3{margin-top:14px}
+  .faq dt{font-size:12pt}.faq div{padding:10px 0}li+li{margin-top:5px}
+  .content{padding-bottom:12px}.path{padding:6px 10px}a{text-decoration:none}.ext{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<nav aria-label="文档导航"><div><a href="#start">01 准备</a><a href="#source">02 获取模组</a><a href="#play">03 开始玩</a><a href="#help">04 排查</a></div></nav>
+<main>
+<article class="sheet" id="start">
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#174e3d"/><path d="M19 26C18 17 13 13 6 14C7 22 11 25 19 26Z" fill="#a3d287"/><path d="M20 22C20 14 24 8 34 8C33 17 27 22 20 22Z" fill="#ffcd64"/><path d="M20 31V19M10 32Q20 28 30 32" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>FarmMods</div><span>Windows 版　/　首次使用指南</span></header>
+<div class="content">
+<h1>第一次用 FarmMods</h1>
+<p class="lead">先让管理器找到游戏，再选模组来源。拿到完整的 <code>.fmpack</code> 资源包，就能在本地安装包内的模组，无需配置 S3 或开通 Nexus 会员。</p>
+
+<h3><span class="step">1</span>解压便携包</h3>
+<p>把 <code>FarmMods-Portable.zip</code> <b>全部解压</b>到你有写入权限的独立文件夹，例如 <code>D:\Games\FarmMods</code>。找到 <code>FarmMods.exe</code>，先别急着启动。无需安装 Python。</p>
+<div class="box"><b>便携包里有什么？</b> 管理器、模组清单和使用说明。游戏、SMAPI、模组原包和密钥都不随包提供。<code>.fmpack</code> 是另一个文件，可由已有模组的玩家在仓库面板点「导出…」生成。请只导入可信且获准分享的资源包，无需解压。</div>
+
+<h3><span class="step">2</span>安装游戏和 SMAPI</h3>
+<ol>
+<li>先正常运行一次 Windows 版《星露谷物语》，进入主菜单后退出。</li>
+<li>从 <a class="ext" href="https://smapi.io/">SMAPI 官网</a>下载匹配游戏版本的安装包，解压后双击 <code>install on Windows.bat</code>，按提示选择游戏目录并安装。也可查看 <a class="ext" href="https://stardewvalleywiki.com/Modding:Installing_SMAPI_on_Windows">Windows 安装说明</a>。</li>
+<li>确认游戏文件夹里有 <code>StardewModdingAPI.exe</code>。如需安装 <code>.7z</code> 或 <code>.rar</code> 格式的模组，再安装 <a class="ext" href="https://www.7-zip.org/">7-Zip</a>。</li>
+</ol>
+
+<h3><span class="step">3</span>核对游戏路径，再打开管理器</h3>
+<p>先看下面的默认路径和你的游戏安装目录是否相同。</p>
+<code class="path">D:\SteamLibrary\steamapps\common\Stardew Valley</code>
+<p><b>路径相同</b>，直接双击 <code>FarmMods.exe</code>。<b>路径不同</b>，先在 Windows 开始菜单搜索「编辑帐户的环境变量」。在用户变量里新建 <code>SDV_GAME</code>，值填上一步找到的游戏文件夹完整路径，已有该变量就编辑。保存后重新打开管理器。</p>
+<p class="sub">例如游戏装在 E 盘的 Games 文件夹内，就填 <code>E:\Games\Stardew Valley</code>。路径不含引号、程序名或 <code>\Mods</code>。「设置」里的 Profile 位置只管配置的存放位置。</p>
+
+<h3>接下来，选一条适合你的路线</h3>
+<div class="choice">
+<a href="#pack">A　有 .fmpack<small>导入整库包或配方包</small></a>
+<a href="#s3">B　有 S3 访问权限<small>连接已准备好的模组库</small></a>
+<a href="#nexus">C　只有单个模组<small>从 Nexus 手动获取原包</small></a>
+</div>
+</div>
+<footer class="foot"><a href="#source">下一页　获取模组 →</a><span>01　/　04</span></footer>
+</article>
+<article class="sheet" id="source">
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#174e3d"/><path d="M19 26C18 17 13 13 6 14C7 22 11 25 19 26Z" fill="#a3d287"/><path d="M20 22C20 14 24 8 34 8C33 17 27 22 20 22Z" fill="#ffcd64"/><path d="M20 31V19M10 32Q20 28 30 32" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>FarmMods</div><span>Windows 版　/　获取模组</span></header>
+<div class="content">
+<h2>把模组放进仓库</h2>
+<p class="lead">仓库保存可用的安装包。Profile 是你这次想一起玩的模组组合。首次打开时，当前 Profile 叫「默认」，里面还没选模组。</p>
+<div class="box warn"><b>列表里有名字，为什么还要导入？</b> 顶部「本地仓库」旁的数字表示清单收录量。刚解压时就能浏览清单，安装还需要对应的原包、前置和汉化文件。</div>
+
+<section class="route" id="pack">
+<h3><span class="step">A</span>收到 .fmpack 资源包</h3>
+<p>点顶部<b>「本地仓库」→「导入资源包…」</b>，选择 <code>.fmpack</code>。默认仓库在程序旁的 <code>local\repository</code>。如果「需复用」大于 0，新电脑请先导入配套基包。</p>
+<ul>
+<li><b>看到「新建 Profile（可选）」</b>，填一个没用过的名字，如「我的农场」，点「确认导入」。完成后在主界面的「当前 Profile」手动选中它，直接看<a href="#save">第 3 页的存档步骤</a>。</li>
+<li><b>没有名称输入框</b>，说明这是整库包。点「确认导入」，完成后按<a href="#preset">第 3 页</a>创建预设。预设包和 Profile 包的名称留空也只入库，可在已有配置里自行选模组。</li>
+</ul>
+</section>
+
+<section class="route sep" id="s3">
+<h3><span class="step">B</span>使用已有的 S3 模组仓库</h3>
+<ol>
+<li>点顶部仓库按钮，把「存储方式」改成「S3 兼容仓库」。填写提供方给你的<b>服务地址、桶名称、Access Key 和 Secret Key</b>。地址示例为 <code>https://storage.example.com:9000</code>，桶名单独填写。</li>
+<li>依次点<b>「测试连接」→「保存设置」→「刷新清单」</b>。关闭面板，按<a href="#preset">第 3 页</a>创建预设。连接测试只检查读取能力。导入、入库和确认更新还需要写权限。</li>
+</ol>
+<p class="sub">请使用已有模组文件的桶。切换仓库不会自动搬运原包。请勿向他人发送密钥或含密钥的截图。</p>
+</section>
+
+<section class="route sep" id="nexus">
+<h3><span class="step">C</span>从 Nexus 手动添加单个模组</h3>
+<ol>
+<li>选好目标 Profile，点搜索栏旁的<b>「＋ 新增模组」</b>，填星露谷模组的网址或 ID。点「原站下载」，用浏览器下载作者的原始压缩包。</li>
+<li>点「选择已下载的文件…」，选原包并保留原文件名。这条路径无需 API 密钥，可跳过「解析模组」。如无法核对编号，改填带 <code>file_id</code> 的文件链接。</li>
+<li>勾选「加入当前 Profile 的待应用列表」，点<b>「确认入库」</b>。若提示缺前置，先补齐，再选回该模组。回主界面点<b>「应用更改」</b>，然后看<a href="#save">存档步骤</a>。</li>
+</ol>
+<p class="sub">已配置 Nexus API 密钥的玩家也可点「解析模组」选择文件。能否直接下载取决于账号权限。已收录的模组如需升级，请使用「模组更新」。</p>
+</section>
+</div>
+<footer class="foot"><a href="#play">下一页　配置与存档 →</a><span>02　/　04</span></footer>
+</article>
+<article class="sheet" id="play">
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#174e3d"/><path d="M19 26C18 17 13 13 6 14C7 22 11 25 19 26Z" fill="#a3d287"/><path d="M20 22C20 14 24 8 34 8C33 17 27 22 20 22Z" fill="#ffcd64"/><path d="M20 31V19M10 32Q20 28 30 32" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>FarmMods</div><span>Windows 版　/　配置与存档</span></header>
+<div class="content">
+<h2>选好配置，开始游戏</h2>
+<p class="lead">整库包和 S3 用户从第 1 步开始。导入时已新建并选中 Profile，或已手动应用模组的玩家，直接从第 2 步开始。</p>
+
+<section id="preset" class="route">
+<h3><span class="step">1</span>创建一套预设</h3>
+<p>点「预设库」，选一套玩法并查看所需模组。输入新配置名，按需勾选「自动安装安全汉化」，点<b>「创建并切换」</b>。完成时顶部会显示新名字，所需模组已安装。</p>
+<dl class="rows">
+<div><dt>轻松日常</dt><dd>第一次使用可先试这套。地图找人、F1 查询、作物进度和移动加速，保留原版农场布局。</dd></div>
+<div><dt>三村大合集</dt><dd>想一起玩 SVE、东斯卡普和里奇赛德村就选这套。建议开新档，保留原版农场布局。里村的图片汉化需要手动处理。</dd></div>
+<div><dt>双城开拓</dt><dd>SVE 与东斯卡普搭配边境农场。建议开新档，创建角色时选「边境农场」。</dd></div>
+</dl>
+<p class="sub">想再加模组？在「全部模组」里单击最右侧的「＋」，再点「应用更改」。常用前置会自动加入。只有手动改了选择，才需要额外点「应用更改」。</p>
+</section>
+
+<section id="save" class="route">
+<h3><span class="step">2</span>决定用新农场还是旧存档</h3>
+<p><b>开新农场</b>　直接去第 3 步。若弹出「此配置暂无存档」，选「是」继续启动，选「否」会打开存档管理。进入游戏后创建角色。主机新档首次成功保存后，SaveLink 会把它关联到当前 Profile。</p>
+<div class="box warn"><b>旧档想尝试新地图？</b> 先关闭游戏，进入「存档管理」，选中完整存档，点「立即备份」。更换农场地图可能让建筑和作物错位，建议优先用新档或副本。</div>
+<p><b>继续玩旧农场</b>　在「存档管理」核对账号、农场名和「目标 Profile」，再选一种操作。</p>
+<ul>
+<li><b>分配到此配置</b>　将原档关联到目标配置。一个存档同时只归一个 Profile。</li>
+<li><b>复制到此配置</b>　保留原档及归属，生成独立副本。副本使用新的游戏 ID，随机事件可能变化。</li>
+</ul>
+</section>
+
+<h3><span class="step">3</span>从管理器启动</h3>
+<p>核对「当前 Profile」，点<b>「启动此配置 ▶」</b>。直接点 Steam 的「开始游戏」不会自动套用这里选的配置。第一次加载大型扩展可能较慢。</p>
+<div class="box"><b>怎么知道成功了？</b> 如果选了「轻松日常」，进入农场后把鼠标移到物品上按 F1，查看是否打开查询面板。下次打开 FarmMods，选中同一配置即可再次启动。</div>
+</div>
+<footer class="foot"><a href="#help">下一页　常见问题 →</a><span>03　/　04</span></footer>
+</article>
+<article class="sheet" id="help">
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#174e3d"/><path d="M19 26C18 17 13 13 6 14C7 22 11 25 19 26Z" fill="#a3d287"/><path d="M20 22C20 14 24 8 34 8C33 17 27 22 20 22Z" fill="#ffcd64"/><path d="M20 31V19M10 32Q20 28 30 32" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>FarmMods</div><span>Windows 版　/　常见问题</span></header>
+<div class="content">
+<h2>常见问题</h2>
+<p class="lead">先退出游戏，确认顶部显示的是目标 Profile 和你准备好的仓库，再按现象处理。</p>
+
+<dl class="faq">
+<div><dt>提示「未找到 SMAPI」，或无法识别游戏版本</dt>
+<dd>在游戏目录找 <code>StardewModdingAPI.exe</code>、<code>StardewModdingAPI.dll</code> 和 <code>Stardew Valley.dll</code>。按<a href="#start">第 1 页</a>核对 <code>SDV_GAME</code>，保存后完全退出并重开管理器。若入口文件缺失，重新运行 SMAPI 安装程序。</dd></div>
+<div><dt>预设装不上，提示缺包、缺前置或校验失败</dt>
+<dd>确认收到的是完整资源包，且所用仓库包含这套预设需要的原包和汉化。增量包要先导入基包。S3 用户先核对地址、桶名和读取权限，再点「刷新清单」。必要时点「检查完整性」，这会读取大量仓库文件。</dd></div>
+<div><dt>「应用更改」是灰色的，或者新模组没生效</dt>
+<dd>没有待应用的选择时按钮会变灰。预设创建成功即可启动。如果只做了「确认入库」，切到目标配置，在「全部模组」搜索名称或编号，点最右侧「＋」再应用。若提示缺少入口文件，按启动提示修复后重试。</dd></div>
+<div><dt>读档菜单里找不到以前的农场</dt>
+<dd>旧档首次使用时通常尚未分配。退出游戏，点「存档管理」，确认选中游戏目录里的完整存档。若只看到 Steam 缓存，先切换到原账号并等同步完成，再点「刷新」。原档通常位于 <code>%APPDATA%\StardewValley\Saves</code>。</dd></div>
+<div><dt>汉化不完整，或者提示版本不兼容</dt>
+<dd>查看模组详情里的「汉化来源」。自动汉化只合并可识别的资源，手动汉化需另按作者说明处理。遇到锁版提示，可在「历史版本」选兼容初版，或保留现有语言方案。纯贴图和独立汉化请勿作为新模组导入。</dd></div>
+<div><dt>模组更新和回滚会影响什么？</dt>
+<dd>「模组更新」可自动检查并准备更新，等你确认后才应用到当前配置并同步仓库。回滚需要仓库中仍有对应旧包，模组设置会恢复默认值，农场进度保持不变。可在「存档管理」→「备份目录」找备份。</dd></div>
+</dl>
+<div class="box"><b>以后升级便携版</b>　退出管理器，先备份程序旁的 <code>local</code> 文件夹和游戏存档，再更新程序文件。若改过 Profile 或仓库位置，也要单独保留对应目录。分享时请使用干净的便携包。</div>
+<p class="sub">完整功能说明请查看解压目录里的 README.md。模组清单可在主界面点击「查看 HTML 清单」。</p>
+</div>
+<footer class="foot"><a href="#start">回到首页 →</a><span>04　/　04</span></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "Name": "FarmMods Save Link",
+  "Author": "FarmMods",
+  "Version": "1.1.0",
+  "Description": "Show saves assigned to this FarmMods profile and link new farms on save.",
+  "UniqueID": "FarmMods.SaveLink",
+  "EntryDll": "FarmMods.SaveLink.dll",
+  "MinimumApiVersion": "4.5.0"
+}
