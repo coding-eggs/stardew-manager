@@ -3,11 +3,16 @@ import argparse
 import os
 import sys
 from collections import Counter
-from manager import Manager, Problem, locked, token, LABEL, SEED, PIN, digest, tempfile, Path
+from app_version import VERSION
+from manager import Manager, Problem, locked, token, LABEL, SEED, PIN, digest, tempfile, Path, HOME, INSTALLED
 
 def parser():
-    p=argparse.ArgumentParser(description='星露谷模组管理器 · 不指定 -p 时使用当前 Profile')
+    p=argparse.ArgumentParser(prog='sdv',description='星露谷模组管理器 · 不指定 -p 时使用当前 Profile')
+    p.add_argument('-V','--version',action='version',version=f'FarmMods {VERSION}')
     sub=p.add_subparsers(dest='cmd',required=True)
+    sub.add_parser('check-update',help='检查 FarmMods 管理器的正式版更新')
+    migrate=sub.add_parser('migrate-portable',help='将便携版数据复制到空的用户数据目录')
+    migrate.add_argument('source',type=Path,help='包含 local 的便携版程序目录')
     add=sub.add_parser('add',help='从 Nexus 新增模组到当前仓库，不改 Profile')
     add.add_argument('url',help='模组 ID 或官网链接')
     add.add_argument('--file-id',type=int,help='明确选择文件编号')
@@ -69,7 +74,7 @@ def show_presets(m,name,chinese):
     if name is None:
         for preset in PRESETS:
             print(preset.key,preset.name,preset.summary,sep='  ')
-        print('使用 sdv.cmd presets 预设名 查看详细清单。')
+        print('使用 sdv presets 预设名 查看详细清单。')
         return
     preset=get_preset(name)
     plan=m.install_plan(lib.preset_plan(preset.key,chinese),refresh=True)
@@ -87,6 +92,17 @@ def show_presets(m,name,chinese):
 def run(argv=None):
     args=parser().parse_args(argv)
     cmd=args.cmd
+    if cmd=='migrate-portable':
+        from portable_import import import_portable
+        import_portable(args.source,HOME)
+        print('已导入便携版数据',HOME)
+        return
+    if cmd=='check-update':
+        from app_updates import newer_tag, RELEASES
+        try:tag=newer_tag()
+        except Exception as exc:raise Problem('无法检查 FarmMods 更新，请稍后重试。') from exc
+        print(f'FarmMods {VERSION}',f'发现新版 {tag}  {RELEASES}/tag/{tag}' if tag else '已是最新正式版')
+        return
     m=Manager()
     lib=m.lib
     if cmd=='repository':
@@ -139,6 +155,9 @@ def run(argv=None):
         return
     if cmd=='doctor':
         import shutil
+        print(f'FarmMods {VERSION}', '安装版' if INSTALLED else '便携版 / 源码版')
+        print('数据目录',m.home)
+        print('Profile 目录',m.folder)
         print('游戏目录',m.game,'SMAPI', (m.game/'StardewModdingAPI.exe').is_file())
         print('7-Zip',shutil.which('7z') or '未发现，RAR 和 7z 需要安装 7-Zip')
         print('索引',len(lib.rows),'个包，当前来源',m.cache.storage.label)
@@ -251,6 +270,9 @@ def run(argv=None):
             print(m.release(name)/'Mods')
 
 if __name__=='__main__':
+    for stream in (sys.stdout,sys.stderr):
+        if stream and hasattr(stream,'reconfigure'):
+            stream.reconfigure(encoding='utf-8')
     try:run()
     except Exception as exc:
         print('操作失败',str(exc),file=sys.stderr)

@@ -59,6 +59,52 @@ class SettingsTests(unittest.TestCase):
         self.assertFalse(self.target.exists())
         self.write.assert_not_called()
 
+    def wait_release(self,dialog):
+        deadline=time.monotonic()+3
+        while dialog.release_ticket is not None and time.monotonic()<deadline:
+            self.root.update()
+            time.sleep(.01)
+        self.assertIsNone(dialog.release_ticket)
+
+    def test_release_check_is_explicit_and_does_not_block_edits(self):
+        request=self.mock('app_updates.request',return_value=dict(
+            tag_name='v10.0.0',prerelease=False,draft=False,html_url='https://example.invalid'))
+        browser=self.mock('webbrowser.open',return_value=True)
+        dialog=self.ui.settings_dialog()
+        request.assert_not_called()
+        dialog.release_btn.invoke()
+        dialog.release_btn.invoke()
+        self.assertFalse(self.ui.busy)
+        dialog.switch.invoke()
+        self.wait_release(dialog)
+        request.assert_called_once()
+        browser.assert_not_called()
+        self.assertIn('v10.0.0',dialog.release_note.cget('text'))
+        self.assertTrue(dialog.submit_btn.instate(['!disabled']))
+        dialog.release_btn.invoke()
+        browser.assert_called_once_with('https://github.com/coding-eggs/stardew-manager/releases/tag/v10.0.0')
+        dialog.cancel_btn.invoke()
+        self.write.assert_not_called()
+
+    def test_release_check_can_retry_and_ignores_closed_dialogs(self):
+        self.mock('app_updates.newer_tag',side_effect=[OSError('offline'),None])
+        with patch('app_updates.start_check') as start:
+            old=self.ui.settings_dialog()
+            old.release_btn.invoke()
+            ticket=old.release_ticket
+            start.assert_called_once()
+            old.cancel_btn.invoke()
+        dialog=self.ui.settings_dialog()
+        self.ui.events.put(('app-release',(ticket,'v10.0.0','')))
+        dialog.release_btn.invoke()
+        self.wait_release(dialog)
+        self.assertIn('失败',dialog.release_note.cget('text'))
+        dialog.release_btn.invoke()
+        self.wait_release(dialog)
+        self.assertIn('已是最新',dialog.release_note.cget('text'))
+        self.assertTrue(dialog.submit_btn.instate(['disabled']))
+        dialog.cancel_btn.invoke()
+
     def test_change_login_without_profile_operations(self):
         with patch.object(self.m,'set_profile_folder') as move:
             for initial in (False,True):

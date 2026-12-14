@@ -6,6 +6,8 @@ dist/
 output/
 .venv/
 FarmMods.exe
+sdv.exe
+FarmMods-Setup.exe
 FarmMods-Portable.zip
 index.html
 **/SaveLink/obj/

@@ -11,6 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from app_version import VERSION
 from compatibility import version
 from versions import latest,load_history
 from manager import Problem, digest, read, relative
@@ -81,10 +82,10 @@ def request(url,domains,*,key=False,out=None,limit=MAX_INDEX):
     # Preserve the CDN's signed query and already escaped path segments.
     u=urllib.parse.urlsplit(url)
     url=u._replace(path=urllib.parse.quote(u.path,safe="/%:@!$&'()*+,;=-._~")).geturl()
-    headers={'User-Agent':'FarmMods/1.2.0','Accept':'application/json' if out is None else 'application/octet-stream'}
+    headers={'User-Agent':f'FarmMods/{VERSION}','Accept':'application/json' if out is None else 'application/octet-stream'}
     if key:
         if not url.startswith(NEXUS):raise Problem('Nexus 地址无效')
-        headers.update({'apikey':api_key(),'application-name':'FarmMods','application-version':'1.2.0'})
+        headers.update({'apikey':api_key(),'application-name':'FarmMods','application-version':VERSION})
     req=urllib.request.Request(url,headers=headers)
     try:
         if out is None:return _metadata(url,headers,limit)

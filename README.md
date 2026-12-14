@@ -1,21 +1,42 @@
 # 农场模组管理器 · FarmMods
 
-**[下载 Windows x64 便携版](https://github.com/coding-eggs/stardew-manager/releases/latest/download/FarmMods-Portable.zip)** · [版本说明与校验值](https://github.com/coding-eggs/stardew-manager/releases/latest)
+**[下载 Windows x64 安装版](https://github.com/coding-eggs/stardew-manager/releases/latest/download/FarmMods-Setup.exe)** · [下载便携版](https://github.com/coding-eggs/stardew-manager/releases/latest/download/FarmMods-Portable.zip) · [版本说明与校验值](https://github.com/coding-eggs/stardew-manager/releases/latest)
 
-> **第一次下载？** 完整解压 `FarmMods-Portable.zip`，双击 [00-首次使用指南.html](./00-首次使用指南.html)。先核对游戏路径，再按手里的 `.fmpack`、S3 仓库或 Nexus 原包选择对应步骤。首次使用旧存档，请先看指南第 3 页。
+> **第一次下载？** 运行 `FarmMods-Setup.exe` 或完整解压 `FarmMods-Portable.zip`。两种版本均可直接运行，无需另装 Python。打开程序目录里的 [00-首次使用指南.html](./00-首次使用指南.html)，先核对游戏路径，再选择模组来源。首次使用旧存档，请先看指南第 3 页。
 
 面向 Windows 版星露谷物语的独立 Profile 管理工具。桌面和命令行共用仓库。新安装使用本地目录，可选私有 S3。不会接管其他管理器的 NXM 关联。
 
 ## 第一次运行
 
-在可写目录里双击 **FarmMods.exe**。便携包不含个人资料、模组文件和密钥。解压到新目录后首次使用会创建「默认」配置，保留本机可用的 SMAPI 控制台和存档备份组件。已有配置时会打开上次选中的 Profile。
+| | 安装版 | 便携版 |
+| --- | --- | --- |
+| 启动 | 开始菜单或桌面快捷方式 | 解压后双击 `FarmMods.exe` |
+| 程序位置 | 默认在 `%LocalAppData%\Programs\FarmMods` | 自行选择可写目录 |
+| 数据位置 | `%LocalAppData%\FarmMods` | 程序旁的 `local` |
+| 命令行 | 在新终端执行 `sdv profiles` | 在解压目录执行 `.\sdv.exe profiles` |
+
+安装向导只为当前 Windows 账户安装。默认创建快捷方式、将安装目录的 `bin` 加入用户 PATH 并注册 `.fmpack` 打开方式，保留原有默认应用。开机启动和导入便携版数据均需主动勾选。安装后请重新打开终端，输入 `sdv --version` 和 `sdv doctor`，核对当前版本、数据位置和 Profile 目录。如果终端仍然找不到命令或运行的是其他程序，用 `where.exe sdv` 查找命令，或直接运行安装目录里的 `bin\sdv.exe`。
+
+下文的 `local/` 指表中的数据目录。首次打开桌面端会创建「默认」配置，保留本机可用的 SMAPI 控制台和存档备份组件。已有配置时会打开上次选中的 Profile。指定 `SDV_HOME` 后，两种版本的桌面和命令行都使用该目录。
+
+### 从便携版迁移
+
+1. 退出游戏和旧版 FarmMods，备份存档，确认新磁盘能容纳要复制的文件。
+2. 安装时勾选「从便携版导入数据」，选择含 `local` 的旧程序目录。也可以在**第一次打开新程序前**执行 `sdv migrate-portable "D:\Games\FarmMods"`。目标数据目录必须为空，已有配置不会被覆盖或合并。
+3. 用 `sdv profiles` 和 `sdv doctor` 核对配置。原目录保留。旧程序目录中的 Profile、仓库、存档关联、备份和设置会复制并校验，放在旧程序目录之外的自定义 Profile 和仓库仍指向原位置。请避免两版同时写入这些共享目录。游戏存档不搬迁，换 Windows 账户后需要重新填写加密密钥。
+
+### 管理器升级与卸载
+
+在「设置」中点「检查管理器更新」，或执行 `sdv check-update`，按需查询 GitHub 最新正式版。发现新版后可打开发布页下载，退出程序后运行新安装包，使用原安装目录升级。管理器不会自动执行下载文件。模组更新由「模组更新」单独管理。
+
+在 Windows「已安装的应用」中卸载 FarmMods 会移除程序及其注册的集成，保留用户数据和游戏存档。更新便携版前请备份 `local` 和自定义的 `relationships.json`，勿将安装版安装在旧便携目录中。
 
 ## 模组仓库与离线安装
 
 1. 先在游戏目录安装 SMAPI。RAR 和 7z 归档需要 7-Zip，支持标准安装目录、PATH 或工具旁的 7z.exe。便携程序不附带游戏、模组或服务密钥。
 2. 主界面上方的「本地仓库」或「S3 私有库」按钮可打开仓库面板。「设置 → 模组仓库与资源包」也能进入。数字为已收录的安装包数量，实际到位情况可点「检查完整性」。S3 全量校验需要逐个读取远端对象。
 3. 本地默认目录为 `local/repository`。可选择其他独立文件夹并保存。要使用 S3，请选择「S3 兼容仓库」，填写完整服务地址、已有桶名称、Access Key 和 Secret Key。点「测试连接」后再点「保存设置」。不会自动创建桶。切换仓库不会搬迁、删除原文件或改变已应用的 Profile。不同仓库分别记录可用模组，S3 按服务地址和桶隔离清单。已安装但当前缺少来源的自定义模组会标注缺包。若同一编号对应不同原包，程序会拦截替换。建议先导出资源包再切换并导入。旧窗口检测到仓库变化时需重新打开。
-4. 点击「导入资源包」选择可信的 `.fmpack`。也可以将文件拖到 FarmMods.exe 图标上或用 Windows 的「打开方式」打开。程序不修改系统文件关联。包内可能包含 DLL，哈希校验只能核对文件内容，无法证明发布者可信。
+4. 点击「导入资源包」选择可信的 `.fmpack`。也可以将文件拖到 FarmMods.exe 图标上或用 Windows 的「打开方式」打开。安装时若已选择关联，也可双击资源包打开。包内可能包含 DLL，哈希校验只能核对文件内容，无法证明发布者可信。
 5. 预设包和 Profile 包可填写未使用的名称，导入后新建独立配置。不填写只入库。全库包导入后请在「预设库」选择玩法。增量包依赖原有文件，请先导入基包。导入不主动切换配置，也不会恢复存档。
 
 「整个仓库」包括初始归档、已确认的版本历史和对应文件。只有新版的条目可随新版导出，缺少默认版或已登记的历史归档时会提示补齐。导入 Profile 包时，所用的新版也会登记到历史版本。目标仓库已有可用默认版时保持原选择，空仓库只有新版时可直接安装新版。
@@ -44,23 +65,23 @@
 命令行可使用以下操作。替换示例中的路径、配置名和文件编号。
 
 ```powershell
-.\sdv.cmd repository
-.\sdv.cmd repository refresh
-.\sdv.cmd repository verify
-.\sdv.cmd add 2736
-.\sdv.cmd add 2736 --file-id 115436 --archive .\MovementSpeed.zip
-.\sdv.cmd pack .\All.fmpack
-.\sdv.cmd pack .\Triple.fmpack --preset triple
-.\sdv.cmd pack .\MyFarm.fmpack -p 我的农场
-.\sdv.cmd pack .\Delta.fmpack --base .\All.fmpack
-.\sdv.cmd import-pack .\Triple.fmpack --create 三村新档
+sdv repository
+sdv repository refresh
+sdv repository verify
+sdv add 2736
+sdv add 2736 --file-id 115436 --archive .\MovementSpeed.zip
+sdv pack .\All.fmpack
+sdv pack .\Triple.fmpack --preset triple
+sdv pack .\MyFarm.fmpack -p 我的农场
+sdv pack .\Delta.fmpack --base .\All.fmpack
+sdv import-pack .\Triple.fmpack --create 三村新档
 ```
 
 ## 管理器设置
 
 点主窗口右上角的「设置」。这里的选项对所有 Profile 生效。关闭窗口或点「取消」会放弃本次设置更改。
 
-- **Profile 存放位置** 默认为工具目录下的 `local\profiles`。退出游戏，点「更改…」选择一个空文件夹，再点「复制并保存」。所选文件夹本身就是新位置。管理器会复制并校验所有 Profile 的模组、配置和历史版本，成功后桌面端和命令行都使用新位置。旧目录会保留，不再同步。若要恢复默认位置，点「恢复默认位置」后保存。已有内容完全相同的目录可直接复用，内容不同时需先将旧目录改名保留。
+- **Profile 存放位置** 默认为数据目录下的 `profiles`。退出游戏，点「更改…」选择一个空文件夹，再点「复制并保存」。所选文件夹本身就是新位置。管理器会复制并校验所有 Profile 的模组、配置和历史版本，成功后桌面端和命令行都使用新位置。旧目录会保留，不再同步。若要恢复默认位置，点「恢复默认位置」后保存。已有内容完全相同的目录可直接复用，内容不同时需先将旧目录改名保留。
 - **开机自启动** 默认关闭。开启并保存后，当前 Windows 用户登录时会打开管理器，不会启动游戏。此开关管理当前程序的 Windows 启动项。移动管理器本身之前请先关闭自启动，在新位置重新开启。若已在任务管理器中禁用该项，还需检查系统的启动应用设置。
 
 更改 Profile 位置不会移动游戏存档、存档关联、备份或模组仓库。若自定义目录所在磁盘离线，请重新连接后再打开管理器。管理器不会自动切回旧版配置。
@@ -81,10 +102,10 @@
 命令行默认只查版本。`--prepare` 下载并验证，`--s3-only` 限定检查来源。`--apply` 表示已经确认，会重新检查并把本次通过检查的更新同步到所选仓库并应用到目标 Profile。
 
 ```powershell
-.\sdv.cmd updates -p 测试农场
-.\sdv.cmd updates -p 测试农场 --s3-only --prepare
-.\sdv.cmd updates -p 测试农场 --prepare
-.\sdv.cmd updates -p 测试农场 --apply
+sdv updates -p 测试农场
+sdv updates -p 测试农场 --s3-only --prepare
+sdv updates -p 测试农场 --prepare
+sdv updates -p 测试农场 --apply
 ```
 
 ## 预设库
@@ -109,9 +130,9 @@
 命令行可以按中文名或编号预览和创建。已有默认配置时，命令行创建不会切换默认值。加 --no-zh 可跳过独立汉化，加 --offline 可限制创建时只用本地仓库和本机归档。
 
 ~~~powershell
-.\sdv.cmd presets
-.\sdv.cmd presets 爷爷的农场
-.\sdv.cmd create 春日农场 --preset grandpa --offline
+sdv presets
+sdv presets 爷爷的农场
+sdv create 春日农场 --preset grandpa --offline
 ~~~
 
 ## 操作顺序
@@ -167,13 +188,13 @@
 命令行示例中请将「农场名_123」替换为 saves 列出的完整目录名。缺少已记录的扩展或农场地图发生变化时，launch 会停止，确认风险后才可加 --allow-missing。
 
 ~~~powershell
-.\sdv.cmd saves
-.\sdv.cmd saves --all-steam
-.\sdv.cmd bind "农场名_123" -p 默认
-.\sdv.cmd backup "农场名_123"
-.\sdv.cmd clone-save "农场名_123" -p 扩展农场
-.\sdv.cmd saves -p 扩展农场
-.\sdv.cmd unbind "农场名_123"
+sdv saves
+sdv saves --all-steam
+sdv bind "农场名_123" -p 默认
+sdv backup "农场名_123"
+sdv clone-save "农场名_123" -p 扩展农场
+sdv saves -p 扩展农场
+sdv unbind "农场名_123"
 ~~~
 
 ## 安装范围
@@ -188,38 +209,38 @@
 
 ## 命令行
 
-在当前目录的 PowerShell 运行下列示例。命令行使用 Python 3.10 或更高版本。桌面 EXE 不需要另装 Python。命令行使用项目编号或别名，search 可查找桌面隐藏的前置，list 会区分直接选择的项目和依赖。可用 `.\sdv.cmd plan sve f136000 -p 测试农场` 预览 SVE 和爷爷的农场所需的模组与汉化。
+下文命令按安装版编写。便携版请在解压目录里将 `sdv` 替换为 `.\sdv.exe`，源码版可使用 `.\sdv.cmd`。命令行使用项目编号或别名，search 可查找桌面隐藏的前置，list 会区分直接选择的项目和依赖。可用 `sdv plan sve f136000 -p 测试农场` 预览 SVE 和爷爷的农场所需的模组与汉化。
 
 ```powershell
-.\sdv.cmd doctor --s3
-.\sdv.cmd profiles
-.\sdv.cmd search speed
-.\sdv.cmd create 测试农场
-.\sdv.cmd plan sve es speed -p 测试农场
-.\sdv.cmd install sve es speed -p 测试农场
-.\sdv.cmd list -p 测试农场
-.\sdv.cmd path -p 测试农场
-.\sdv.cmd launch -p 测试农场 --dry-run
-.\sdv.cmd launch -p 测试农场
+sdv doctor --s3
+sdv profiles
+sdv search speed
+sdv create 测试农场
+sdv plan sve es speed -p 测试农场
+sdv install sve es speed -p 测试农场
+sdv list -p 测试农场
+sdv path -p 测试农场
+sdv launch -p 测试农场 --dry-run
+sdv launch -p 测试农场
 ```
 
 不指定 -p 时使用当前默认配置。单次 -p 不会切换默认值。install 会在现有选择上追加，检测到互斥项时会停止。更换农场地图建议在桌面版单选组中操作，可以一次应用替换。--no-zh 和 --zh 调整整个 Profile 的自动汉化。重复安装相同选择不会生成多余版本。
 
 ```powershell
-.\sdv.cmd use 测试农场
-.\sdv.cmd create 副本 --clone 测试农场
-.\sdv.cmd install 1401 1063 --offline -p 副本
-.\sdv.cmd remove speed -p 副本
-.\sdv.cmd rollback -p 副本
-.\sdv.cmd fetch rsv
-.\sdv.cmd export 3753 2736
+sdv use 测试农场
+sdv create 副本 --clone 测试农场
+sdv install 1401 1063 --offline -p 副本
+sdv remove speed -p 副本
+sdv rollback -p 副本
+sdv fetch rsv
+sdv export 3753 2736
 ```
 
 `fetch` 逐包读取和校验模组、前置及自动汉化，不保留下载副本。`export` 将指定项目及关联汉化原包保存到导出目录。`--offline` 只使用本地仓库和本机归档。命令行 `updates --prepare` 结束后释放临时包，`--apply` 会重新检查。
 
 ## 自定义模组归属
 
-可编辑 FarmMods.exe 同目录的 `relationships.json`，保存为 UTF-8 后重新打开程序。单文件 EXE 缺少外置文件时会读取打包时内置的规则。覆盖升级前请备份自定义文件。规则使用当前归档中的字符串编号，例子可参照 SVE 的 `"3753"`。
+安装版请先把程序目录下的 `resources\relationships.json` 复制到数据目录，再编辑数据目录下的 `relationships.json`。便携版直接编辑程序旁的 `relationships.json`，保存为 UTF-8 后重新打开程序。单文件 EXE 缺少外置文件时会读取打包时内置的规则。覆盖升级前请备份自定义文件。规则使用当前归档中的字符串编号，例子可参照 SVE 的 `"3753"`。
 
 | 字段 | 用途 |
 | --- | --- |
@@ -265,7 +286,7 @@ python -m pip install --target .\local\build-deps pyinstaller==6.22.3
 .\build.ps1
 ```
 
-构建脚本先编译 SaveLink，再用 PyInstaller 生成根目录下的 `FarmMods.exe`。原程序备份在 `local\release`。也可运行 `python -X utf8 src\desktop.py` 启动源码版，或使用 `.\sdv.cmd presets` 验证命令行。两个入口默认共用项目根目录下的 `local\`。从旧源码版升级且启用了开机启动时，请先在旧版关闭自启动，再在新版启用。EXE 路径未变的用户无需调整。
+构建脚本先编译 SaveLink，再用 PyInstaller 生成根目录下的 `FarmMods.exe` 和 `local\release\sdv.exe`。原程序备份在 `local\release`。也可运行 `python -X utf8 src\desktop.py` 启动源码版，或使用 `.\sdv.cmd presets` 验证命令行。两个入口默认共用项目根目录下的 `local\`。从旧源码版升级且启用了开机启动时，请先在旧版关闭自启动，再在新版启用。EXE 路径未变的用户无需调整。
 
 完整测试需要本地模组归档，可用 `SDV_ARCHIVE` 指定含 `archives` 的目录。常规测试使用本地归档和模拟 S3。仅在设置 `LIVE_S3=1` 时，仓库直读测试才会读取真实 S3。
 
@@ -275,3 +296,9 @@ python -X utf8 scripts\check_archive.py
 ```
 
 更新内置清单后，在归档完整的开发机上运行 `python -X utf8 scripts\index_catalog.py`，为旧版配置生成文件校验索引。制作便携包时，将单独生成的离线清单 `index.html` 放在项目根目录，运行 `python -X utf8 scripts\package_release.py`。脚本验证程序的 DPI 设置、内置资源和 SaveLink，再按固定文件列表生成 `FarmMods-Portable.zip`。校验通过后才替换旧包。便携包不含 `local\`、模组原包、测试或构建脚本。
+
+制作安装版需使用 Inno Setup 6.7.4 和同版本的简体中文语言文件。下面的示例会同时生成便携包和 `local\release\FarmMods-Setup.exe`，两个发行包的 SHA-256 校验文件均位于 `local\release`。
+
+```powershell
+python -X utf8 scripts\package_release.py --iscc "C:\Tools\Inno Setup 6\ISCC.exe" --language "C:\Tools\Inno Setup 6\Languages\ChineseSimplified.isl"
+```

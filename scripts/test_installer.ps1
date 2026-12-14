@@ -1,0 +1,163 @@
+﻿[CmdletBinding()]
+param([Parameter(Mandatory)][string]$TestRoot)
+
+# Run only /DTestRoot builds, never the production installer. All changes to
+# startup, file associations and PATH use the redirected registry branch.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+
+function Assert-InstallerTest([bool]$Condition, [string]$Message) {
+    if (-not $Condition) { throw "Installer test failed. $Message" }
+}
+
+function Assert-PlainTestItem([string]$Path) {
+    $item = Get-Item -LiteralPath $Path -Force
+    Assert-InstallerTest (-not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) "Unexpected link. $Path"
+}
+
+$local = Join-Path (Split-Path -Parent $PSScriptRoot) 'local'
+$id = Split-Path -Leaf $TestRoot
+Assert-InstallerTest ($id -cmatch '^test-install-[a-zA-Z0-9-]{8,64}$') 'Expected a random test-install-<id> name.'
+Assert-InstallerTest ($TestRoot -ieq (Join-Path $local $id)) 'Use an absolute path directly below the project local directory.'
+$setup = Join-Path $TestRoot 'FarmMods-Setup-Test.exe'
+foreach ($path in $local, $TestRoot, $setup) { Assert-PlainTestItem $path }
+Assert-InstallerTest (@(Get-ChildItem -LiteralPath $TestRoot -Force).Count -eq 1) 'Use a freshly built test directory.'
+$info = [Diagnostics.FileVersionInfo]::GetVersionInfo($setup)
+Assert-InstallerTest ($info.FileDescription.TrimEnd() -ceq "FarmMods ISOLATED TEST $id") 'Expected an isolated build for this exact test directory.'
+$version = "$($info.FileMajorPart).$($info.FileMinorPart).$($info.FileBuildPart)"
+
+$app = Join-Path $TestRoot 'Program Files\FarmMods'
+$bin = Join-Path $app 'bin'
+$uninstall = Join-Path $app 'unins000.exe'
+$exe = Join-Path $app 'FarmMods.exe'
+$linkPaths = @((Join-Path $TestRoot 'Desktop\FarmMods.lnk'), (Join-Path $TestRoot 'Programs\FarmMods.lnk'))
+$portable = Join-Path $TestRoot 'Portable App'
+$dataDir = Join-Path $TestRoot 'Data'
+$testKey = "Software\FarmModsTest\$id"
+$runKey = 'Software\Microsoft\Windows\CurrentVersion\Run'
+$extKey = 'Software\Classes\.fmpack'
+$commandKey = 'Software\Classes\FarmMods.ResourcePack\shell\open\command'
+$hive = [Microsoft.Win32.RegistryKey]::OpenBaseKey('CurrentUser','Registry64')
+Assert-InstallerTest ($null -eq $hive.OpenSubKey($testKey)) 'The test registry key already exists.'
+$owner = [guid]::NewGuid().ToString('N')
+$key = $hive.CreateSubKey($testKey)
+$key.SetValue('TestOwner', $owner)
+$before = @{}
+foreach ($name in 'Path','SDV_HOME','SDV_ARCHIVE','SDV_GAME','SDV_CREDENTIALS','PYTHONIOENCODING') {
+    $before[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
+}
+
+function Get-TestValue([string]$SubKey, [string]$Name = '') {
+    $sub = $key.OpenSubKey($SubKey)
+    if ($null -eq $sub) { return $null }
+    try { return $sub.GetValue($Name, $null, 'DoNotExpandEnvironmentNames') }
+    finally { $sub.Dispose() }
+}
+
+function Set-TestValue([string]$SubKey, [string]$Name, [string]$Value, [string]$Kind = 'String') {
+    $sub = $key.CreateSubKey($SubKey)
+    try { $sub.SetValue($Name, $Value, $Kind) }
+    finally { $sub.Dispose() }
+}
+
+function Assert-TestPath([string]$Expected, [string]$Kind) {
+    $sub = $key.OpenSubKey('Environment')
+    try {
+        Assert-InstallerTest ($sub.GetValueKind('Path') -eq $Kind) 'Path registry type changed.'
+        Assert-InstallerTest ($sub.GetValue('Path', $null, 'DoNotExpandEnvironmentNames') -ceq $Expected) 'Unexpected PATH content.'
+    } finally { $sub.Dispose() }
+}
+
+function Invoke-TestSetup([string]$Step, [string]$Options = '', [switch]$Remove) {
+    $program = $setup
+    $log = Join-Path $TestRoot "$Step.log"
+    if ($Remove) {
+        Assert-PlainTestItem $app
+        Assert-PlainTestItem $uninstall
+        $program = $uninstall
+    } else {
+        $Options = ('/DIR="{0}" {1}' -f $app, $Options)
+    }
+    $parameters = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG="{0}" {1}' -f $log, $Options
+    $proc = Start-Process -FilePath $program -ArgumentList $parameters -WorkingDirectory $TestRoot -WindowStyle Hidden -Wait -PassThru
+    Assert-InstallerTest ($proc.ExitCode -eq 0) "$Step returned $($proc.ExitCode). Check $log"
+    Write-Output "$Step passed"
+}
+
+try {
+    $env:SDV_HOME = $dataDir
+    $env:SDV_GAME = Join-Path $TestRoot 'NoGame'
+    $env:SDV_ARCHIVE = Join-Path $TestRoot 'NoArchive'
+    $env:SDV_CREDENTIALS = Join-Path $TestRoot 'NoCredentials'
+    $env:PYTHONIOENCODING = 'utf-8'
+    $oldFile = Join-Path $portable 'local\backups\example.txt'
+    $migrated = Join-Path $dataDir 'backups\example.txt'
+    [void][IO.Directory]::CreateDirectory((Split-Path -Parent $oldFile))
+    [IO.File]::WriteAllText($oldFile, $owner)
+
+    $original = '%SystemRoot%\System32;' + $bin + '-other'
+    Set-TestValue 'Environment' 'Path' $original 'ExpandString'
+    Invoke-TestSetup 'install' ('/TASKS="desktopicon,startmenu,addpath,fileassoc,autostart,importportable" /PORTABLE="{0}"' -f $portable)
+    Assert-TestPath "$original;$bin" 'ExpandString'
+    foreach ($path in $linkPaths) { Assert-InstallerTest (Test-Path -LiteralPath $path -PathType Leaf) "Missing $path" }
+    Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq ('"{0}"' -f $exe)) 'Unexpected startup command.'
+    Assert-InstallerTest ((Get-TestValue $extKey) -ceq 'FarmMods.ResourcePack') 'Missing file association.'
+    Assert-InstallerTest ((Get-TestValue $commandKey) -ceq ('"{0}" "%1"' -f $exe)) 'Wrong pack command.'
+    Assert-InstallerTest ([IO.File]::ReadAllText($migrated) -ceq $owner) 'Portable import did not copy backup.'
+    Assert-InstallerTest ([IO.File]::ReadAllText($oldFile) -ceq $owner) 'Portable data changed.'
+
+    # Simulate a newly opened terminal using the redirected registry in this process.
+    Push-Location -LiteralPath $TestRoot
+    try {
+        $env:Path = [Environment]::ExpandEnvironmentVariables((Get-TestValue 'Environment' 'Path'))
+        $cli = Get-Command sdv
+        Assert-InstallerTest (($cli.CommandType -eq 'Application') -and ($cli.Source -ieq (Join-Path $bin 'sdv.exe'))) 'sdv is not resolvable via the installed PATH.'
+        $result = & sdv --version
+        Assert-InstallerTest (($LASTEXITCODE -eq 0) -and ($result -eq "FarmMods $version")) 'Unexpected sdv version.'
+        $result = & sdv doctor
+        Assert-InstallerTest (($LASTEXITCODE -eq 0) -and (($result -join ' ').Contains($dataDir))) 'sdv doctor failed or used another home.'
+    } finally {
+        $env:Path = $before['Path']
+        Pop-Location
+    }
+    Invoke-TestSetup 'upgrade'
+    Assert-TestPath "$original;$bin" 'ExpandString'
+    Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq ('"{0}"' -f $exe)) 'Upgrade lost startup preference.'
+    Assert-InstallerTest ([IO.File]::ReadAllText($migrated) -ceq $owner) 'Upgrade changed imported data.'
+    Set-TestValue 'Environment' 'Path' "$original;$bin;AfterInstall" 'ExpandString'
+    Invoke-TestSetup 'uninstall' -Remove
+    Assert-TestPath "$original;AfterInstall" 'ExpandString'
+    foreach ($path in ($linkPaths + @($exe,(Join-Path $bin 'sdv.exe')))) {
+        Assert-InstallerTest (-not (Test-Path -LiteralPath $path)) "Unexpected leftover $path"
+    }
+    Assert-InstallerTest ($null -eq (Get-TestValue $runKey 'FarmMods')) 'Startup command remained.'
+    Assert-InstallerTest ($null -eq (Get-TestValue $extKey)) 'Default association remained.'
+    Assert-InstallerTest ($null -eq (Get-TestValue $commandKey)) 'Pack command remained.'
+    Assert-InstallerTest ([IO.File]::ReadAllText($migrated) -ceq $owner) 'Uninstall deleted user data.'
+
+    # Existing entries and their registry types must survive install and uninstall.
+    $existing = $bin.ToUpperInvariant() + '\;Other'
+    Set-TestValue 'Environment' 'Path' $existing
+    Set-TestValue $extKey '' 'Other.Pack'
+    Set-TestValue $runKey 'FarmMods' 'Other.exe'
+    Invoke-TestSetup 'existing' '/NOICONS /TASKS="desktopicon,startmenu,addpath,fileassoc,autostart"'
+    Assert-TestPath $existing 'String'
+    foreach ($path in $linkPaths) { Assert-InstallerTest (-not (Test-Path -LiteralPath $path)) 'Ignored /NOICONS.' }
+    Assert-InstallerTest ((Get-TestValue $extKey) -ceq 'Other.Pack') 'Replaced a different default.'
+    Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq 'Other.exe') 'Replaced a different startup command.'
+    Invoke-TestSetup 'existing-uninstall' -Remove
+    Assert-TestPath $existing 'String'
+    Assert-InstallerTest ((Get-TestValue $extKey) -ceq 'Other.Pack') 'Removed a different default.'
+    Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq 'Other.exe') 'Removed a different startup command.'
+    Write-Output 'Verified portable import, upgrade, CLI, shortcuts, PATH, file associations, startup and uninstall.'
+} finally {
+    foreach ($name in $before.Keys) { [Environment]::SetEnvironmentVariable($name, $before[$name], 'Process') }
+    $key.Dispose()
+    $check = $hive.OpenSubKey($testKey)
+    if ($null -ne $check) {
+        $ownKey = $check.GetValue('TestOwner') -ceq $owner
+        $check.Dispose()
+        if ($ownKey) { $hive.DeleteSubKeyTree($testKey) }
+    }
+    $hive.Dispose()
+}

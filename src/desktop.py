@@ -576,6 +576,10 @@ class Window:
                 event,value=self.events.get_nowait()
                 if event=='log':self.status.set(value[:55])
                 elif event=='shared-catalog':self.pending_catalog=value
+                elif event=='app-release':
+                    ticket,tag,error=value
+                    if getattr(self.profile_dialog,'release_ticket',None) is ticket:
+                        self.profile_dialog.release_result(tag,error)
                 elif event.startswith('update-'):self.updates.receive(event,value)
                 elif event=='done':
                     self.setbusy(False)

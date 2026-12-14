@@ -15,14 +15,25 @@ import zipfile
 from dataclasses import dataclass, field
 
 SRC = Path(__file__).resolve().parent
-# Keep user data next to the executable or at the checkout root, never inside src/.
-if getattr(sys, 'frozen', False):
-    BASE = Path(sys.executable).parent
-    APP = SRC  # PyInstaller extracts the bundled resources beside the modules.
-else:
-    BASE = SRC.parent
-    APP = BASE / 'resources'
-HOME = Path(os.environ.get('SDV_HOME', BASE / 'local')).resolve()
+
+def runtime_paths(executable, env):
+    """Resolve both executables against the same installation, independent of cwd."""
+    base = executable.parent if executable else SRC.parent
+    if (executable and base.name.lower() == 'bin' and
+            (base.parent / 'farmmods.install').is_file()):
+        base = base.parent
+    installed = bool(executable and (base / 'farmmods.install').is_file())
+    if env.get('SDV_HOME'):
+        home = Path(env['SDV_HOME'])
+    elif installed:
+        home = Path(env.get('LOCALAPPDATA') or Path.home() / 'AppData/Local') / 'FarmMods'
+    else:
+        home = base / 'local'
+    return base, home.resolve(), installed
+
+FROZEN = getattr(sys, 'frozen', False)
+BASE, HOME, INSTALLED = runtime_paths(Path(sys.executable) if FROZEN else None, os.environ)
+APP = SRC if FROZEN else BASE / 'resources'
 SEED = Path(os.environ.get('SDV_ARCHIVE', BASE.parent / 'temp' / 'sdv-personal-sync-20261214'))
 GAME = Path(os.environ.get('SDV_GAME', r'D:\SteamLibrary\steamapps\common\Stardew Valley'))
 PREFIX = 'stardewvalley/'
@@ -137,7 +148,7 @@ class Library:
             e=self.items[k]
             self.words[k]=' '.join([k,str(e.get('fileId','')),e['name'],*self.info[k][:3],
                 *(c['uniqueId'] for c in e['components']),*(s for s,v in ALIASES.items() if v==k)]).casefold()
-        path=BASE/'relationships.json'
+        path=(HOME if INSTALLED else BASE)/'relationships.json'
         self.relations=Relationships(self,path if path.exists() else APP/'relationships.json')
 
     def search(self,s):

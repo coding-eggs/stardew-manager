@@ -3,7 +3,10 @@ import os
 from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, ttk
+import webbrowser
 
+import app_updates
+from app_version import VERSION
 import startup
 from profile_dialog import Modal, dialog_styles, WHITE, INK, GREEN, MUTED, RED
 
@@ -90,6 +93,16 @@ class SettingsWindow(Modal):
         if self.initial is None:self.switch.configure(state='disabled',cursor='arrow')
         self.warehouse_btn=link(self.panel,'模组仓库与资源包  ›',self.warehouse)
         self.warehouse_btn.pack(anchor='w',pady=(px(13),0))
+        tk.Frame(self.panel,bg='#e0e8e1',height=max(1,px(1))).pack(fill='x',pady=px(15))
+        release=tk.Frame(self.panel,bg=WHITE)
+        release.pack(fill='x')
+        self.release_ticket=self.release_tag=None
+        label(release,'FarmMods v'+VERSION,True).pack(side='left')
+        self.release_btn=link(release,'检查管理器更新',self.check_release)
+        self.release_btn.pack(side='right')
+        self.release_note=label(release,'')
+        self.release_note.configure(wraplength=px(220))
+        self.release_note.pack(side='left',padx=px(12))
         self.feedback=label(self.panel,'')
         self.feedback.configure(fg=RED)
         self.actions=tk.Frame(self.panel,bg=WHITE)
@@ -101,6 +114,27 @@ class SettingsWindow(Modal):
         self.reset_btn=link(self.actions,'恢复默认位置',lambda:self.choose(self.default))
         self.changed()
         self.present(self.browse_btn)
+
+    def check_release(self):
+        if self.saving or self.release_ticket is not None:return
+        if self.release_tag:
+            # Never follow a URL from the release payload.
+            try:opened=webbrowser.open(f'{app_updates.RELEASES}/tag/{self.release_tag}')
+            except (OSError,webbrowser.Error):opened=False
+            if not opened:self.release_note.configure(text='无法打开浏览器',fg=RED)
+            return
+        self.release_ticket=object()
+        self.release_btn.configure(state='disabled',text='检查中…')
+        self.release_note.configure(text='正在查询 GitHub',fg=MUTED)
+        app_updates.start_check(self.ui.events,self.release_ticket)
+
+    def release_result(self,tag,error):
+        self.release_ticket=None
+        self.release_tag=tag
+        text=error or ('发现新版 '+tag if tag else '已是最新版本')
+        self.release_note.configure(text=text,fg=RED if error else GREEN)
+        self.release_btn.configure(text='查看新版 ↗' if tag else '检查管理器更新',
+                                   state='disabled' if self.saving else 'normal')
 
     def warehouse(self):
         if not self.submit_btn.instate(['disabled']):
@@ -145,13 +179,15 @@ class SettingsWindow(Modal):
         self.message(self.startup_error)
 
     def enter(self,event):
-        if event.widget in (self.switch,self.browse_btn,self.cancel_btn,self.reset_btn,self.open_btn,self.dismiss,self.warehouse_btn):
+        if event.widget in (self.switch,self.browse_btn,self.cancel_btn,self.reset_btn,self.open_btn,
+                            self.dismiss,self.warehouse_btn,self.release_btn):
             event.widget.invoke()
         else:self.submit_btn.invoke()
         return 'break'
 
     def working(self,busy):
         self.saving=busy
+        self.release_btn.configure(state='disabled' if busy or self.release_ticket is not None else 'normal')
         for control in (self.dismiss,self.open_btn,self.browse_btn,self.reset_btn,self.cancel_btn,self.switch):
             control.configure(state='disabled' if busy or (control==self.switch and self.initial is None) else 'normal')
         if busy:self.submit_btn.configure(state='disabled',text='保存中…')

@@ -80,9 +80,10 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <h1>第一次用 FarmMods</h1>
 <p class="lead">先让管理器找到游戏，再选模组来源。拿到完整的 <code>.fmpack</code> 资源包，就能在本地安装包内的模组，无需配置 S3 或开通 Nexus 会员。</p>
 
-<h3><span class="step">1</span>解压便携包</h3>
-<p>把 <code>FarmMods-Portable.zip</code> <b>全部解压</b>到你有写入权限的独立文件夹，例如 <code>D:\Games\FarmMods</code>。找到 <code>FarmMods.exe</code>，先别急着启动。无需安装 Python。</p>
-<div class="box"><b>便携包里有什么？</b> 管理器、模组清单和使用说明。游戏、SMAPI、模组原包和密钥都不随包提供。<code>.fmpack</code> 是另一个文件，可由已有模组的玩家在仓库面板点「导出…」生成。请只导入可信且获准分享的资源包，无需解压。</div>
+<h3><span class="step">1</span>选择安装版或便携版</h3>
+<p><b>安装版</b>　运行 <code>FarmMods-Setup.exe</code>。勾选加入 PATH 后，新开终端运行 <code>sdv --version</code> 即可验证。旧版用户可在安装时选择包含 <code>local</code> 的便携版目录，导入到空的数据目录。</p>
+<p><b>便携版</b>　把 <code>FarmMods-Portable.zip</code> 全部解压到可写目录。两个版本都无需另装 Python。</p>
+<div class="box"><b>下载内容</b>　管理器、命令行、模组清单及说明。游戏、SMAPI、模组原包和密钥需自行准备。<code>.fmpack</code> 可由仓库面板导出，请只导入可信且获准分享的资源包。</div>
 
 <h3><span class="step">2</span>安装游戏和 SMAPI</h3>
 <ol>
@@ -111,11 +112,11 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <div class="content">
 <h2>把模组放进仓库</h2>
 <p class="lead">仓库保存可用的安装包。Profile 是你这次想一起玩的模组组合。首次打开时，当前 Profile 叫「默认」，里面还没选模组。</p>
-<div class="box warn"><b>列表里有名字，为什么还要导入？</b> 顶部「本地仓库」旁的数字表示清单收录量。刚解压时就能浏览清单，安装还需要对应的原包、前置和汉化文件。</div>
+<div class="box warn"><b>列表里有名字，为什么还要导入？</b> 顶部「本地仓库」旁的数字表示清单收录量。首次打开时就能浏览清单，安装还需要对应的原包、前置和汉化文件。</div>
 
 <section class="route" id="pack">
 <h3><span class="step">A</span>收到 .fmpack 资源包</h3>
-<p>点顶部<b>「本地仓库」→「导入资源包…」</b>，选择 <code>.fmpack</code>。默认仓库在程序旁的 <code>local\repository</code>。如果「需复用」大于 0，新电脑请先导入配套基包。</p>
+<p>点顶部<b>「本地仓库」→「导入资源包…」</b>，选择 <code>.fmpack</code>。仓库默认位于数据目录下的 <code>repository</code>。如果「需复用」大于 0，新电脑请先导入配套基包。</p>
 <ul>
 <li><b>看到「新建 Profile（可选）」</b>，填一个没用过的名字，如「我的农场」，点「确认导入」。完成后在主界面的「当前 Profile」手动选中它，直接看<a href="#save">第 3 页的存档步骤</a>。</li>
 <li><b>没有名称输入框</b>，说明这是整库包。点「确认导入」，完成后按<a href="#preset">第 3 页</a>创建预设。预设包和 Profile 包的名称留空也只入库，可在已有配置里自行选模组。</li>
@@ -197,8 +198,8 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <div><dt>模组更新和回滚会影响什么？</dt>
 <dd>「模组更新」可自动检查并准备更新，等你确认后才应用到当前配置并同步仓库。回滚需要仓库中仍有对应旧包，模组设置会恢复默认值，农场进度保持不变。可在「存档管理」→「备份目录」找备份。</dd></div>
 </dl>
-<div class="box"><b>以后升级便携版</b>　退出管理器，先备份程序旁的 <code>local</code> 文件夹和游戏存档，再更新程序文件。若改过 Profile 或仓库位置，也要单独保留对应目录。分享时请使用干净的便携包。</div>
-<p class="sub">完整功能说明请查看解压目录里的 README.md。模组清单可在主界面点击「查看 HTML 清单」。</p>
+<div class="box"><b>升级与备份</b>　在「设置」点「检查管理器更新」。升级前退出游戏和管理器，备份存档与数据目录。安装版数据默认在 <code>%LocalAppData%\FarmMods</code>，便携版在程序旁的 <code>local</code>。自定义的 Profile 和仓库目录也要保留。</div>
+<p class="sub">完整功能说明请查看程序目录里的 README.md。模组清单可在主界面点击「查看 HTML 清单」。</p>
 </div>
 <footer class="foot"><a href="#start">回到首页 →</a><span>04　/　04</span></footer>
 </article>
