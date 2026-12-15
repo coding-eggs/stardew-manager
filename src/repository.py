@@ -58,11 +58,11 @@ def safe_path(root,key):
         raise Problem('仓库路径包含链接或指向目录外部。')
     return path
 
-def available_packages(cache,rows):
+def available_packages(cache,rows,*,history=None):
     """Inventory by key and length only. Installation still verifies SHA-256."""
     from versions import load_history,latest
     storage=cache.storage
-    history=load_history(cache)
+    if history is None:history=load_history(cache)
     candidates={}
     for e in rows:
         if e.get('unavailable'):continue

@@ -66,11 +66,11 @@ def _mirror(cache,data):
     except (OSError,Problem):pass  # The authoritative S3 write has already succeeded.
 
 
-def load_history(cache,refresh=False):
+def load_history(cache,refresh=False,*,mirror=True):
     empty={'format':1,'packages':{}}
     if refresh and cache.storage.s3:
         data=_validate(read_remote_json(cache,INDEX,empty)[0])
-        _mirror(cache,data)
+        if mirror:_mirror(cache,data)
         return data
     path=_path(cache)
     try:

@@ -4,7 +4,7 @@
 
 [Code signing policy](docs/code-signing.md) · [自动构建与发布](docs/release.md) · [MIT 许可证](LICENSE)
 
-当前 v1.3.5 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
+当前 v1.3.7 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
 
 > **第一次下载？** 运行 `FarmMods-Setup.exe` 或完整解压 `FarmMods-Portable.zip`。两种版本均可直接运行，无需另装 Python。打开程序目录里的 [00-首次使用指南.html](./00-首次使用指南.html)，先核对游戏路径，再选择模组来源。首次使用旧存档，请先看指南第 3 页。
 
@@ -68,7 +68,7 @@
 
 新增模组写入 `custom-index.json`，确认更新后把版本历史写入 `versions.json`。新归档按 SHA-256 保存到 `archives/objects/`，已校验的原有归档可直接复用。S3 的相对路径相同，前缀为 `stardewvalley/`。入库时先校验归档，再合并清单，保留原 `index.json`。S3 需要读写权限和条件写入支持。启动时读取 S3 新增模组及版本，也可在「模组仓库」点「刷新清单」。离线时沿用本机新增记录和当前服务地址、桶对应的版本缓存。
 
-命令行可使用以下操作。替换示例中的路径、配置名和文件编号。
+命令行用 `sdv add` 只入库，想同时安装到 Profile 可用 [`sdv install`](#从-nexus-安装模组)。请替换示例中的路径、配置名和文件编号。
 
 ```powershell
 sdv repository
@@ -215,7 +215,52 @@ sdv unbind "农场名_123"
 
 ## 命令行
 
-下文命令按安装版编写。便携版请在解压目录里将 `sdv` 替换为 `.\sdv.exe`，源码版可使用 `.\sdv.cmd`。命令行使用项目编号或别名，search 可查找桌面隐藏的前置，list 会区分直接选择的项目和依赖。可用 `sdv plan sve f136000 -p 测试农场` 预览 SVE 和爷爷的农场所需的模组与汉化。
+下文命令按安装版编写。便携版请在解压目录里将 `sdv` 替换为 `.\sdv.exe`，源码版可使用 `.\sdv.cmd`。
+
+### 查看仓库和已安装模组
+
+`sdv list` 默认列出当前本地仓库或 S3 中的可用模组。每行显示编号、中文名、模组原名、仓库版本、汉化状态和当前 Profile 的安装状态。从 v1.3.5 或更早版本升级时，原来用 `sdv list` 查看已安装模组的脚本，请改用 `sdv list --installed`。
+
+| 命令 | 查看内容 |
+| --- | --- |
+| `sdv list` 或 `sdv list --all` | 仓库中的主模组和子模组，前置和汉化包不单独列出 |
+| `sdv list --installed` | 当前 Profile 已应用的模组，区分直接选择的项目和依赖 |
+| `sdv list -p "测试农场"` | 指定 Profile 的安装明细，不切换当前配置 |
+| `sdv list --all -p "测试农场"` | 对照指定 Profile 标记仓库模组的安装状态，不切换当前配置 |
+| `sdv list --missing` | 清单中当前仓库缺少的资源，含前置和汉化包 |
+| `sdv profiles` | 所有 Profile 和各自的模组数，`*` 标记当前配置 |
+| `sdv search speed` | 在模组目录中搜索，包括未入库的条目和隐藏的前置 |
+
+例如，S3 中已有 SVE，新建的「默认」配置还没安装它。此时 `sdv list` 会将 SVE 标为「未安装」，`sdv list --installed` 则不会列出它。连接仓库不会自动安装模组。
+
+### 从 Nexus 安装模组
+
+从 v1.3.7 起，`sdv install` 可直接填写星露谷的 Nexus 模组 ID 或官网网址，也能混用多个 ID 和已有别名。先退出游戏。下面两条命令都把「万物查询」装进当前默认 Profile，任选一条即可。
+
+```powershell
+sdv install 541
+sdv install "https://www.nexusmods.com/stardewvalley/mods/541"
+```
+
+1. 命令先查当前本地仓库或 S3。已有匹配的包就直接复用。缺包时，有下载权限且已配置密钥的账号可通过官方接口获取。
+2. **免费账号或没有 API 密钥**时，按终端提示在 Nexus 网页手动确认普通下载。保持终端开启，把压缩包保存到提示的下载目录，保留原文件名。缺少的前置或配套汉化可能需要分别确认。
+3. 命令只等待本次操作中新下载或替换的匹配文件。下载完成后自动核对、入库并安装，浏览器下载的原文件会保留。用 `sdv list --installed` 查看结果。其他 Profile 使用同一仓库和版本时，无需再次到官网下载。
+
+| 需要做什么 | 示例 |
+| --- | --- |
+| 一次安装多个模组，指定已有 Profile，保留默认选择 | `sdv install 541 speed -p "测试农场"` |
+| 浏览器另存到其他文件夹，或下载较慢 | `sdv install 541 --downloads "D:\下载" --timeout 1800`，默认每次等待 600 秒 |
+| 已经下载完，或检测到多个匹配的文件 | `sdv install 541 --archive "D:\下载\Lookup Anything 1.55.0-541-1-55-0-1773543281.zip"` |
+| 官网有多个候选文件，无法确定主文件 | 按提示核对文件编号，用 `sdv install 541 --file-id 160470` 或带 `file_id` 的官网链接。含 `&` 的链接请加引号 |
+| 禁止联网和打开下载页 | `sdv install 541 --offline`，仅使用可用的本地文件 |
+
+`--archive` 和 `--file-id` 仅适用于单个目标。要更换已收录模组的版本，请用「模组更新」或「历史版本」。遇到无法识别的必需前置时，安装会停止，原配置保持不变。请按作者说明补齐前置，再重试原命令。已入库的包可以复用。
+
+模组可能包含 DLL。请核对作者、文件和版本，只安装可信来源的包。首次收录时记录的 SHA-256 用于后续校验，无法证明发布者身份。
+
+### 预览、安装和启动
+
+命令行支持项目编号和别名。可用 `sdv plan sve f136000 -p 测试农场` 预览 SVE 和爷爷的农场所需的模组与汉化。
 
 ```powershell
 sdv doctor --s3

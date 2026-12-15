@@ -38,10 +38,10 @@ foreach ($file in 'guide.txt','catalog.json','catalog_files.json.gz','relationsh
 foreach ($module in 'numpy','torch','matplotlib','pandas','pytest','IPython','scipy','PIL','setuptools') {
     $options += '--exclude-module', $module
 }
-$cliOptions = $options
 if (Test-Path -LiteralPath 'resources/zh-deltas.json' -PathType Leaf) {
     $options += '--add-data', 'resources/zh-deltas.json;.'
 }
+$cliOptions = $options
 if ($PrivatePack) {
     python -B -X utf8 scripts/private_translations.py $PrivatePack
     if ($LASTEXITCODE) { exit $LASTEXITCODE }

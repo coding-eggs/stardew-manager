@@ -68,7 +68,8 @@ jobs:
         run: >-
           python -m unittest -v tests.test_app_updates tests.test_distribution
           tests.test_generate_guide tests.test_portable_import tests.test_startup
-          tests.test_preset_cli tests.test_signing tests.test_archive_runtime
+          tests.test_preset_cli tests.test_cli_list tests.test_cli_install tests.test_download_watch
+          tests.test_signing tests.test_archive_runtime
       - name: Approve and sign SaveLink before embedding it
         if: inputs.signed_release
         uses: ./.github/actions/sign

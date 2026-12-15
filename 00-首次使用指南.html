@@ -102,7 +102,7 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <div class="choice">
 <a href="#pack">A　有 .fmpack<small>导入整库包或配方包</small></a>
 <a href="#s3">B　有 S3 访问权限<small>连接已准备好的模组库</small></a>
-<a href="#nexus">C　只有单个模组<small>从 Nexus 手动获取原包</small></a>
+<a href="#nexus">C　从 Nexus 安装<small>使用模组 ID 或官网网址</small></a>
 </div>
 </div>
 <footer class="foot"><a href="#source">下一页　获取模组 →</a><span>01　/　04</span></footer>
@@ -129,17 +129,15 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <li>点顶部仓库按钮，把「存储方式」改成「S3 兼容仓库」。填写提供方给你的<b>服务地址、桶名称、Access Key 和 Secret Key</b>。地址示例为 <code>https://storage.example.com:9000</code>，桶名单独填写。</li>
 <li>依次点<b>「测试连接」→「保存设置」→「刷新清单」</b>。关闭面板，按<a href="#preset">第 3 页</a>创建预设。连接测试只检查读取能力。导入、入库和确认更新还需要写权限。</li>
 </ol>
-<p class="sub">请使用已有模组文件的桶。切换仓库不会自动搬运原包。请勿向他人发送密钥或含密钥的截图。</p>
+<p class="sub">请选择已有模组的桶。切换仓库不会搬运原包或自动安装。用 <code>sdv list</code> 查库存，<code>sdv list --installed</code> 查当前配置已装模组。请勿分享密钥或含密钥的截图。</p>
 </section>
 
 <section class="route sep" id="nexus">
-<h3><span class="step">C</span>从 Nexus 手动添加单个模组</h3>
-<ol>
-<li>选好目标 Profile，点搜索栏旁的<b>「＋ 新增模组」</b>，填星露谷模组的网址或 ID。点「原站下载」，用浏览器下载作者的原始压缩包。</li>
-<li>点「选择已下载的文件…」，选原包并保留原文件名。这条路径无需 API 密钥，可跳过「解析模组」。如无法核对编号，改填带 <code>file_id</code> 的文件链接。</li>
-<li>勾选「加入当前 Profile 的待应用列表」，点<b>「确认入库」</b>。若提示缺前置，先补齐，再选回该模组。回主界面点<b>「应用更改」</b>，然后看<a href="#save">存档步骤</a>。</li>
-</ol>
-<p class="sub">已配置 Nexus API 密钥的玩家也可点「解析模组」选择文件。能否直接下载取决于账号权限。已收录的模组如需升级，请使用「模组更新」。</p>
+<h3><span class="step">C</span>从 Nexus 安装模组</h3>
+<p><b>命令行</b>　安装版在终端输入 <code>sdv install 541</code>，便携版在解压目录输入 <code>.\sdv.exe install 541</code>。把 541 换成要装的模组 ID 或用引号包住的官网网址。仓库已有的包会直接复用。</p>
+<p>缺包时，免费用户按提示到官网确认普通下载，保留原文件名，保存到终端提示的文件夹。保持终端开启，下载完成后会自动入库并安装到当前 Profile。可用 <code>-p "我的农场"</code> 指定已有配置。</p>
+<p><b>桌面版</b>　选好 Profile，点「＋ 新增模组」，填网址或 ID。点「原站下载」，再点「选择已下载的文件…」选原包。勾选「加入当前 Profile 的待应用列表」，点「确认入库」，回主界面点「应用更改」。</p>
+<p class="sub">只安装可信的原包。若提示缺前置，先补齐再重试。安装成功后看<a href="#save">存档步骤</a>。更多命令见 README.md。</p>
 </section>
 </div>
 <footer class="foot"><a href="#play">下一页　配置与存档 →</a><span>02　/　04</span></footer>

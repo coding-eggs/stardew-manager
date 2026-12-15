@@ -49,6 +49,12 @@ FLAGS = getattr(subprocess,'CREATE_NO_WINDOW',0)
 class Problem(Exception):
     pass
 
+class MissingArchive(Problem):
+    """Let an interactive installer acquire the file after leaving the manager lock."""
+    def __init__(self, entry):
+        super().__init__('仓库缺包 '+entry['name'])
+        self.entry=entry
+
 class IncompleteInstall(Problem):
     """Offline launch preflight failed. Reapplying this Profile can repair it."""
 
@@ -105,6 +111,17 @@ def token(e):
     if e['group']=='optional':return 'f'+str(e['fileId'])
     if e['group']=='zh-CN':return 'z'+str(e['fileId'])
     return str(e['modId'])
+
+def translation_source(lib,entry,stock=None):
+    ids=entry.get('translationFileIds',[])
+    if stock is not None and ids:
+        ids=[i for i in ids if token(lib.by_file[i]) in stock]
+        if not ids and 'embedded' not in entry['zhStatus']:return '未入库'
+    if 'embedded' in entry['zhStatus']:
+        return '内置＋独立' if ids else '内置中文'
+    if ids:
+        return '手动汉化' if all(lib.by_file[i]['modId'] in NO_AUTO for i in ids) else '独立汉化'
+    return '未见文本' if entry['zhStatus']=='no-player-text-found' else '未检测到'
 
 @dataclass
 class Plan:
@@ -644,7 +661,7 @@ class Manager:
                     self.log(f'{origin}  {dest}')
         return self.home/'exports'
 
-    def apply(self,name,plan,offline=False,expected=None,confirmed=None):
+    def apply(self,name,plan,offline=False,expected=None,confirmed=None,*,repository_plan=False):
         from repository import check_storage
         with locked(self.home):
             check_storage(self)
@@ -654,12 +671,15 @@ class Manager:
             previous=self.release(name,state['current'])/'Mods'
             saved=read(previous.parent/'profile.json')
             self._check_bases(saved)
-            if confirmed is None:
+            if repository_plan:
+                # The CLI already resolved one exact plan for the entire download session.
+                if not expected or confirmed is not None:raise Problem('安装计划缺少原配置版本。')
+            elif confirmed is None:
                 plan=self.install_plan(plan,saved,refresh=not offline)
             else:
                 if confirmed.storage!=self.cache.storage:
                     raise Problem('检查后仓库已切换，请重新检查更新。')
-            return self._build(name,plan,offline,state,previous,confirmed)
+            return self._build(name,plan,offline,state,previous,confirmed,repository_plan=repository_plan)
 
     def install_version(self,name,key,version,*,sha256=None,expected=None,storage=None,offline=False):
         """Select one exact archive for this profile without publishing a new default."""
@@ -705,7 +725,7 @@ class Manager:
         try:
             with tempfile.TemporaryDirectory(dir=dest.parent,prefix='.patch-') as tmp:
                 yield Path(tmp)
-        except Exception:
+        except (Exception,KeyboardInterrupt):
             self._discard_stage(dest)
             raise
 
@@ -755,7 +775,7 @@ class Manager:
             self.saves.check_idle(external=True)
             return self._prune_history(name,self.state(name)['current'])
 
-    def _build(self,name,plan,offline,state=None,previous=None,confirmed=None,*,action='apply',restore=None):
+    def _build(self,name,plan,offline,state=None,previous=None,confirmed=None,*,action='apply',restore=None,repository_plan=False):
         from saves import deploy
         from incremental import Deployment,replay_translation
         live=self.release(name,state['current'])/'Mods' if state else previous
@@ -790,11 +810,17 @@ class Manager:
                         raise Problem('待确认更新包已变化，请重新准备。'+entry['name'])
                     unpack(sources[key],target)
                     return
+                acquired=False
                 try:
-                    with self.cache.archive(entry,offline,allow_upstream=restore is None) as (archive,origin):
+                    with self.cache.archive(entry,offline,allow_upstream=restore is None and not repository_plan) as (archive,origin):
+                        acquired=True
                         self.log(f'{origin}  {entry["name"]}')
                         unpack(archive,target)
                 except Problem as exc:
+                    if repository_plan and not acquired and not offline:
+                        from packs import _has_base
+                        if not _has_base(self.cache,entry,include_seed=True):
+                            raise MissingArchive(entry) from exc
                     if restore is not None:
                         raise Problem(f"无法恢复 {entry['name']} {entry['version']}，当前配置未切换。{exc}") from exc
                     raise

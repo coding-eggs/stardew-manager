@@ -2,9 +2,8 @@
 import argparse
 import os
 import sys
-from collections import Counter
 from app_version import VERSION
-from manager import Manager, Problem, locked, token, LABEL, SEED, PIN, digest, tempfile, Path, HOME, INSTALLED
+from manager import Manager, Problem, locked, token, SEED, PIN, digest, tempfile, Path, HOME, INSTALLED
 
 def parser():
     p=argparse.ArgumentParser(prog='sdv',description='星露谷模组管理器 · 不指定 -p 时使用当前 Profile')
@@ -56,13 +55,26 @@ def parser():
         if cmd in ('saves','bind','clone-save'):s.add_argument('-p','--profile',help='目标 Profile')
     sub.add_parser('search',help='按名称、用途或 ID 搜索').add_argument('text',nargs='?',default='')
     sub.add_parser('doctor',help='检查本地环境').add_argument('--s3',action='store_true',help='只读校验 S3 索引')
-    for cmd,helptext in [('plan','预览安装及依赖'),('install','安装到指定配置'),('remove','从指定配置移除'),('list','列出该配置的模组'),('launch','通过 SMAPI 启动'),('rollback','增量恢复上一版，模组设置恢复默认'),('path','显示当前 Mods 目录'),('fetch','逐包读取并校验，不保留下载副本')]:
+    listing=sub.add_parser('list',help='列出仓库模组并标记当前 Profile 的安装状态',
+        description='默认查看当前仓库中已入库的主模组和子模组。单独指定 -p 时查看该配置的安装明细。')
+    listing.add_argument('-p','--profile',metavar='配置名',help='指定 Profile，不切换当前配置')
+    views=listing.add_mutually_exclusive_group()
+    views.add_argument('--all',action='store_true',help='查看仓库及安装状态，可配合 -p 使用')
+    views.add_argument('--installed',action='store_true',help='只列已应用的模组及其依赖，无需联网')
+    views.add_argument('--missing',action='store_true',help='列出仓库缺少或大小不符的资源，包含前置和汉化')
+    for cmd,helptext in [('plan','预览安装及依赖'),('install','安装到指定配置'),('remove','从指定配置移除'),('launch','通过 SMAPI 启动'),('rollback','增量恢复上一版，模组设置恢复默认'),('path','显示当前 Mods 目录'),('fetch','逐包读取并校验，不保留下载副本')]:
         s=sub.add_parser(cmd,help=helptext)
         s.add_argument('-p','--profile',help='配置名称')
         if cmd in ('install','plan','remove','fetch'):
-            s.add_argument('mods',nargs='+',help='项目 ID、别名或可选包编号')
+            s.add_argument('mods',nargs='+',help='模组 ID、别名、可选包编号'+('或 Nexus 官网网址' if cmd=='install' else ''))
             s.add_argument('--offline',action='store_true',help='禁止联网取包')
             s.add_argument('--zh',action=argparse.BooleanOptionalAction,default=None,help='整个配置是否自动安装汉化')
+        if cmd=='install':
+            s.description='优先使用当前仓库。缺包时从 Nexus 获取，普通账号在浏览器确认下载后自动入库并安装。'
+            s.add_argument('--file-id',type=int,help='单个模组的 Nexus 文件编号')
+            s.add_argument('--archive',type=Path,help='直接使用已下载的单个原包')
+            s.add_argument('--downloads',type=Path,help='浏览器下载目录，默认用系统下载文件夹')
+            s.add_argument('--timeout',type=int,default=600,metavar='秒',help='每个手动下载的等待时间，默认 600 秒')
         if cmd=='launch':
             s.add_argument('--dry-run',action='store_true',help='只打印启动参数')
             s.add_argument('--allow-missing',action='store_true',help='确认缺少扩展或农场地图变化时仍启动')
@@ -105,6 +117,10 @@ def run(argv=None):
         return
     m=Manager()
     lib=m.lib
+    if cmd=='list':
+        from cli_list import show_list
+        show_list(m,args)
+        return
     if cmd=='repository':
         from repository import refresh
         from packs import audit
@@ -227,7 +243,10 @@ def run(argv=None):
     state=m.state(name)
     current=m.current(name)
     print('Profile',name)
-    if cmd=='launch':
+    if cmd=='install':
+        from cli_install import install
+        install(m,args,name,state['current'],current)
+    elif cmd=='launch':
         slots=m.saves.scan()
         print('此配置可见',sum(s.profile==name for s in slots),'个存档，未分配',sum(not s.profile for s in slots),'个。用 saves 查看，bind 分配。')
         m.launch(name,args.dry_run,args.allow_missing)
@@ -235,11 +254,6 @@ def run(argv=None):
     elif cmd=='rollback':
         m.rollback(name)
         print('当前目录',m.release(name)/'Mods')
-    elif cmd=='list':
-        for k,v in current['packages'].items():
-            print(k,lib.info[k][0],v,'已选择' if k in current['roots'] else '依赖')
-        print('汉化文件 ID',*current['translations'])
-        for w in current['warnings']:print('提示',w)
     else:
         ids=[lib.resolve(s) for s in args.mods]
         roots=list(current['roots'])
@@ -274,6 +288,9 @@ if __name__=='__main__':
         if stream and hasattr(stream,'reconfigure'):
             stream.reconfigure(encoding='utf-8')
     try:run()
+    except KeyboardInterrupt:
+        print('已中断操作。',file=sys.stderr)
+        sys.exit(130)
     except Exception as exc:
         print('操作失败',str(exc),file=sys.stderr)
         sys.exit(1)

@@ -92,14 +92,14 @@ def verify_exe(exe, console, private=False):
         embedded[str(Path('7zip') / name)] = SEVEN / name
     if not console:
         embedded['FarmMods.ico'] = ROOT / 'resources/FarmMods.ico'
-        rules = ROOT / 'resources/zh-deltas.json'
-        if rules.is_file():
-            from translation_delta import RULES_HASH
-            if hashlib.sha256(rules.read_bytes()).hexdigest() != RULES_HASH:
-                raise RuntimeError('Translation rules differ from the verified set.')
-            embedded[rules.name] = rules
-        elif rules.name in archive.toc:
-            raise RuntimeError('Unexpected translation rules. Rebuild the application.')
+    rules = ROOT / 'resources/zh-deltas.json'
+    if rules.is_file():
+        from translation_delta import RULES_HASH
+        if hashlib.sha256(rules.read_bytes()).hexdigest() != RULES_HASH:
+            raise RuntimeError('Translation rules differ from the verified set.')
+        embedded[rules.name] = rules
+    elif rules.name in archive.toc:
+        raise RuntimeError('Unexpected translation rules. Rebuild the application.')
     for name in ('manifest.json', 'FarmMods.SaveLink.dll'):
         embedded[str(Path('SaveLink') / name)] = ROOT / 'src/SaveLink' / name
     for name, path in embedded.items():

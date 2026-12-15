@@ -1,19 +1,7 @@
 """A native Treeview for the mod families. Package IDs stay unchanged in profiles."""
 from tkinter import ttk
 
-from manager import NO_AUTO, NO_INSTALL, token
-
-
-def translation_source(lib,entry,stock=None):
-    ids=entry.get('translationFileIds',[])
-    if stock is not None and ids:
-        ids=[i for i in ids if token(lib.by_file[i]) in stock]
-        if not ids and 'embedded' not in entry['zhStatus']:return '未入库'
-    if 'embedded' in entry['zhStatus']:
-        return '内置＋独立' if ids else '内置中文'
-    if ids:
-        return '手动汉化' if all(lib.by_file[i]['modId'] in NO_AUTO for i in ids) else '独立汉化'
-    return '未见文本' if entry['zhStatus']=='no-player-text-found' else '未检测到'
+from manager import NO_INSTALL, translation_source
 
 
 class ModTree(ttk.Treeview):

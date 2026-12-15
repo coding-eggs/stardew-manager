@@ -59,6 +59,9 @@ def discover(m,value):
     if e:
         if e['group']=='loader':raise Problem('SMAPI 请直接安装到游戏目录。')
         return [e]
+    return discover_files(mid,fid)
+
+def discover_files(mid,fid):
     main=metadata(mid,'')
     rows=metadata(mid,'/files')['files']
     out=[]
@@ -96,16 +99,13 @@ def scan_package(record,src,folder):
             dep={k.lower():v for k,v in d.items()}
             if dep.get('isrequired',True):required.add(dep['uniqueid'])
     primary=next(iter(mods.values()))
-    if len(mods)==1:
-        keys=[str(x).lower().split('@',1)[0] for x in primary.get('updatekeys') or []]
-        ids={int(x[6:]) for x in keys if re.fullmatch('nexus:[0-9]+',x)}
-        if ids and record['modId'] not in ids:raise Problem('清单中的 Nexus 编号和输入不一致。')
-    if not record.get('fileId'):
-        expected='nexus:'+str(record['modId'])
-        identified=any(str(k).casefold().split('@')[0]==expected for mf in mods.values()
-                       for k in mf.get('updatekeys') or [])
-        if not identified and '-'+str(record['modId'])+'-' not in record['fileName']:
-            raise Problem('无法从清单或原包文件名核对模组编号。请提供含 file_id 的原站链接。')
+    keys=[str(x).lower().split('@',1)[0] for mf in mods.values() for x in mf.get('updatekeys') or []]
+    ids={int(x[6:]) for x in keys if re.fullmatch('nexus:[0-9]+',x)}
+    if ids and record['modId'] not in ids:raise Problem('清单中的 Nexus 编号和输入不一致。')
+    if not ids and not record.get('fileId'):
+        from download_watch import matches_mod_id
+        if not matches_mod_id(record['fileName'],record['modId']):
+            raise Problem('无法从清单或原包文件名核对模组编号，请使用原站文件名。')
     embedded=any(p.name.lower()=='zh.json' or 'zh' in [x.lower() for x in p.relative_to(folder).parts]
                  for p in folder.rglob('*.json'))
     return check_entry(dict(record,name=record.get('name') or primary.get('name'),
