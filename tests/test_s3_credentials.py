@@ -59,10 +59,12 @@ class S3Credentials(unittest.TestCase):
         with patch('s3_credentials.client',return_value=conn):
             self.assertIn('连接成功',keys.probe(self.s))
             self.assertEqual([c[0] for c in conn.method_calls],['stat_object'])
-            conn.stat_object.side_effect=S3Error('NotFound','dummy',None,None,None,None)
+            conn.stat_object.side_effect=S3Error(code='NotFound',message='dummy',resource=None,
+                                                request_id=None,host_id=None,response=None)
             conn.bucket_exists.return_value=True
             self.assertIn('暂未找到',keys.probe(self.s))
-            conn.stat_object.side_effect=S3Error('AccessDenied','private-text',None,None,None,None)
+            conn.stat_object.side_effect=S3Error(code='AccessDenied',message='private-text',resource=None,
+                                                request_id=None,host_id=None,response=None)
             with self.assertRaisesRegex(Problem,'访问被拒绝') as error:keys.probe(self.s)
             self.assertNotIn('private-text',str(error.exception))
             conn.stat_object.side_effect=OSError('do-not-report-this')

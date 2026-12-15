@@ -25,7 +25,8 @@ class FakeS3:
         self.clash=False
         self.block=False
     def error(self,code):
-        raise S3Error(code,'fixture',None,None,None,None)
+        # The position of response differs between supported MinIO 7.2 releases.
+        raise S3Error(code=code,message='fixture',resource=None,request_id=None,host_id=None,response=None)
     def get_object(self,bucket,key):
         if key not in self.objects:self.error('NoSuchKey')
         payload,meta=self.objects[key]
