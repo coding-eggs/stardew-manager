@@ -364,6 +364,42 @@ class Repository(unittest.TestCase):
         ui.switch(None)
         self.assertEqual(combo.get(),'双城开拓')
 
+    def test_direct_game_targets(self):
+        from game_view import DEFAULT, VANILLA
+        self.m.game.mkdir(exist_ok=True)
+        (self.m.game/'StardewModdingAPI.exe').touch()
+        key=self.add()
+        ui=self.ui()
+        before=self.m.state('默认')
+        with patch('desktop.messagebox.showerror',side_effect=AssertionError('unexpected dialog')), \
+             patch('game_directory.launch') as launch:
+            self.assertIn(DEFAULT,ui.profiles['values'])
+            ui.name.set(DEFAULT)
+            ui.switch(None)
+            self.assertTrue(ui.updates_btn.instate(['disabled']))
+            self.assertFalse(ui.main.winfo_manager())
+            view=ui.game_view
+            view.tab.set('从仓库安装')
+            view.change_tab()
+            self.assertTrue(view.tree.exists(key))
+            view.tree.selection_set(key)
+            view.install()
+            self.pump(ui)
+            self.assertTrue(view.tree.exists('example.fresh'))
+            ui.launch()
+            launch.assert_called_with(self.m,vanilla=False)
+            ui.name.set(VANILLA)
+            ui.switch(None)
+            ui.launch()
+            launch.assert_called_with(self.m,vanilla=True)
+            self.assertEqual(self.m.state('默认'),before)
+            self.assertEqual(self.m.names(),['默认'])
+            ui.name.set('默认')
+            ui.switch(None)
+            self.assertIsNone(ui.mode)
+            self.assertEqual(ui.main.winfo_manager(),'pack')
+            self.assertTrue(ui.updates_btn.instate(['!disabled']))
+
     def test_manual_add_panel_and_settings(self):
         ui=self.ui()
         ui.settings_dialog().warehouse_btn.invoke()

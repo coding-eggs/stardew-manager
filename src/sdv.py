@@ -6,9 +6,15 @@ from app_version import VERSION
 from manager import Manager, Problem, locked, token, SEED, PIN, digest, tempfile, Path, HOME, INSTALLED
 
 def parser():
-    p=argparse.ArgumentParser(prog='sdv',description='星露谷模组管理器 · 不指定 -p 时使用当前 Profile')
+    p=argparse.ArgumentParser(prog='sdv',description='星露谷模组管理器 · 默认使用当前 Profile，--default 指向游戏 Mods 目录')
     p.add_argument('-V','--version',action='version',version=f'FarmMods {VERSION}')
     sub=p.add_subparsers(dest='cmd',required=True)
+    completion=sub.add_parser('completion',help='生成 PowerShell Tab 补全脚本')
+    completion.add_argument('shell',choices=['powershell'],nargs='?',default='powershell')
+    action=completion.add_mutually_exclusive_group()
+    action.add_argument('--install',action='store_true',help='为当前用户安装或刷新 PowerShell 补全')
+    action.add_argument('--uninstall',action='store_true',help='移除本安装目录注册的 PowerShell 补全')
+    completion.add_argument('--documents',type=Path,help=argparse.SUPPRESS)
     sub.add_parser('check-update',help='检查 FarmMods 管理器的正式版更新')
     migrate=sub.add_parser('migrate-portable',help='将便携版数据复制到空的用户数据目录')
     migrate.add_argument('source',type=Path,help='包含 local 的便携版程序目录')
@@ -57,14 +63,21 @@ def parser():
     sub.add_parser('doctor',help='检查本地环境').add_argument('--s3',action='store_true',help='只读校验 S3 索引')
     listing=sub.add_parser('list',help='列出仓库模组并标记当前 Profile 的安装状态',
         description='默认查看当前仓库中已入库的主模组和子模组。单独指定 -p 时查看该配置的安装明细。')
-    listing.add_argument('-p','--profile',metavar='配置名',help='指定 Profile，不切换当前配置')
+    target=listing.add_mutually_exclusive_group()
+    target.add_argument('-p','--profile',metavar='配置名',help='指定 Profile，不切换当前配置')
+    target.add_argument('--default',action='store_true',help='列出游戏 Mods 目录实际安装的组件')
     views=listing.add_mutually_exclusive_group()
     views.add_argument('--all',action='store_true',help='查看仓库及安装状态，可配合 -p 使用')
     views.add_argument('--installed',action='store_true',help='只列已应用的模组及其依赖，无需联网')
     views.add_argument('--missing',action='store_true',help='列出仓库缺少或大小不符的资源，包含前置和汉化')
     for cmd,helptext in [('plan','预览安装及依赖'),('install','安装到指定配置'),('remove','从指定配置移除'),('launch','通过 SMAPI 启动'),('rollback','增量恢复上一版，模组设置恢复默认'),('path','显示当前 Mods 目录'),('fetch','逐包读取并校验，不保留下载副本')]:
         s=sub.add_parser(cmd,help=helptext)
-        s.add_argument('-p','--profile',help='配置名称')
+        target=s.add_mutually_exclusive_group()
+        target.add_argument('-p','--profile',help='配置名称')
+        if cmd in ('launch','install','path','plan'):
+            target.add_argument('--default',action='store_true',help='使用游戏原有 Mods 目录，不切换 Profile')
+        if cmd=='launch':
+            target.add_argument('--vanilla',action='store_true',help='启动原版游戏，不加载 SMAPI')
         if cmd in ('install','plan','remove','fetch'):
             s.add_argument('mods',nargs='+',help='模组 ID、别名、可选包编号'+('或 Nexus 官网网址' if cmd=='install' else ''))
             s.add_argument('--offline',action='store_true',help='禁止联网取包')
@@ -102,7 +115,8 @@ def show_presets(m,name,chinese):
     for w in dict.fromkeys(plan.warnings):print('提示',w)
 
 def run(argv=None):
-    args=parser().parse_args(argv)
+    cli=parser()
+    args=cli.parse_args(argv)
     cmd=args.cmd
     if cmd=='migrate-portable':
         from portable_import import import_portable
@@ -115,8 +129,42 @@ def run(argv=None):
         except Exception as exc:raise Problem('无法检查 FarmMods 更新，请稍后重试。') from exc
         print(f'FarmMods {VERSION}',f'发现新版 {tag}  {RELEASES}/tag/{tag}' if tag else '已是最新正式版')
         return
+    if cmd=='completion':
+        from shell_completion import powershell
+        if args.install or args.uninstall:
+            from manager import BASE
+            from completion_install import configure,documents_folder
+            if not INSTALLED:raise Problem('自动注册仅适用于安装版。便携版请使用 sdv completion powershell。')
+            docs=args.documents or documents_folder()
+            if not docs.is_absolute():raise Problem('文档目录需要绝对路径。')
+            configure(BASE,docs,powershell(cli,Manager()) if args.install else None)
+            print('已注册 PowerShell 补全，请重新打开终端。' if args.install else '已移除 PowerShell 补全。')
+        else:print(powershell(cli,Manager()))
+        return
     m=Manager()
     lib=m.lib
+    if getattr(args,'default',False) or getattr(args,'vanilla',False):
+        from game_directory import launch,scan,additions
+        if cmd=='launch':
+            if args.allow_missing:cli.error('--allow-missing 仅适用于 Profile')
+            launch(m,args.vanilla,args.dry_run)
+        elif cmd=='path':print(m.game/'Mods')
+        elif cmd=='list':
+            if args.missing or args.all:cli.error('--default 仅列出游戏目录中的已安装组件')
+            items=scan(m.game)
+            print(m.game/'Mods',len(items),'个组件')
+            for uid,(_,data) in sorted(items.items()):
+                print(data.get('name',uid),data.get('version',''),data['uniqueid'],sep='  ')
+        elif cmd=='plan':
+            inventory=scan(m.game)
+            plan=additions(m,m.install_plan(lib.plan(args.mods,args.zh is not False),refresh=not args.offline),inventory)
+            print('游戏默认目录 · 新增',len(plan.packages),'汉化包',len(plan.patches))
+            for e in plan.files:print(token(e),e['name'],e['version'])
+            for w in plan.warnings:print('提示',w)
+        else:
+            from cli_install import install
+            install(m,args,None,scan(m.game),dict(roots=[],chinese=True))
+        return
     if cmd=='list':
         from cli_list import show_list
         show_list(m,args)

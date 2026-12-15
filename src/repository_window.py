@@ -338,7 +338,7 @@ class ImportPack(Sheet):
         create=self.name.get().strip()
         def done(n):
             self.close()
-            self.ui.profiles['values']=self.ui.m.names()
+            self.ui.refresh_targets()
             self.ui.status.set(f'导入完成，新增 {n} 个文件。'+('已新建 '+create if create else '已有文件已复用。'))
         self.run(lambda:packs.import_pack(self.ui.m,path,create),done,'正在校验资源包…')
 
@@ -349,7 +349,7 @@ class AddMod(Sheet):
         self.m=ui.m
         super().__init__(ui,'新增模组',f'从 Nexus 添加到{self.m.cache.storage.label}，所有 Profile 都能使用。')
         self.value=tk.StringVar(self.win)
-        self.add=tk.BooleanVar(self.win,value=True)
+        self.add=tk.BooleanVar(self.win,value=not ui.mode)
         self.manual=None
         self.records=[]
         row=self.row(margin=18)
@@ -368,7 +368,9 @@ class AddMod(Sheet):
         self.btn(row,'原站下载 ↗',self.original,left=True)
         self.btn(row,'选择已下载的文件…',self.attach,left=True)
         self.attachment=self.label(row,'')
-        self.check(self.row(),'加入当前 Profile 的待应用列表',self.add)
+        if ui.mode:
+            self.label(self.row(),'确认入库后，请到「游戏默认目录」的「从仓库安装」中选择模组。')
+        else:self.check(self.row(),'加入当前 Profile 的待应用列表',self.add)
         self.submit_btn=self.btn(self.footer,'确认入库',self.submit,True)
         self.btn(self.footer,'取消',self.close)
         self.reset()
@@ -445,6 +447,11 @@ class AddMod(Sheet):
             self.close()
             e=ui.lib.items[key]
             msg='已入库 '+e['name']+'。'
+            if ui.mode:
+                ui.game_view.tab.set('从仓库安装')
+                ui.game_view.term.set(key)
+                ui.status.set(msg+'请在「从仓库安装」中核对后安装。')
+                return
             if e.get('missing'):
                 msg+='请先补齐前置 '+', '.join(e['missing'])
             elif select and key not in NO_INSTALL:

@@ -65,7 +65,7 @@ class Runtime:
             for row in data.get('moddata',{}).values():
                 if row.get('Id'):self.metadata[row['Id'].casefold()]=row
 
-    def check(self,all_mods):
+    def check(self,all_mods,*,only=None):
         errors=[]
         def require(uid,target,current,minimum):
             if not minimum:return
@@ -73,6 +73,7 @@ class Runtime:
             if not actual or not needed or actual<needed:
                 errors.append(f'{uid} 要求 {target} ≥ {minimum}，检测到 {current or "未知"}')
         for uid,d in all_mods.items():
+            if only is not None and uid not in only:continue
             if uid in self.blocked:errors.append(uid+' 被本机 SMAPI 禁用')
             for field,value in self.metadata.get(uid,{}).items():
                 parts=[x.strip() for x in field.split('|')]

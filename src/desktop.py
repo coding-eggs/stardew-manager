@@ -10,6 +10,7 @@ from manager import APP, IncompleteInstall, Manager, Problem, NO_AUTO, NO_INSTAL
 from mod_tree import ModTree, translation_source
 from repository import available_packages
 from relationships import CATEGORIES
+from game_view import GameView, DEFAULT, VANILLA
 
 INK='#173e33'
 GREEN='#236c4f'
@@ -67,6 +68,8 @@ class Window:
         self.stock_message=''
         self.stock_storage=None
         self.busy=False
+        self.mode=None
+        self.inventory={}
         self.name=tk.StringVar()
         self.zh=tk.BooleanVar()
         self.term=tk.StringVar()
@@ -88,7 +91,8 @@ class Window:
         if manager is None and self.m.cache.storage.s3:self.read_shared_mods()
         self.term.trace_add('write',lambda *_:self.render())
         root.protocol('WM_DELETE_WINDOW',self.close)
-        root.bind('<Control-f>',lambda _:self.search.focus_set())
+        root.bind('<Control-f>',lambda _:(self.game_view.search if self.mode==DEFAULT else self.search).focus_set()
+                  if self.mode!=VANILLA else None)
         root.bind('<Configure>',self.monitor_changed,add='+')
         self.poll_job=root.after(100,self.poll)
         root.bind('<Destroy>',self.cancel_timers,add='+')
@@ -140,7 +144,7 @@ class Window:
         self.layout()
         self.tree.expanded=expanded
         self.updates.display()
-        self.profiles['values']=self.m.names()
+        self.refresh_targets()
         self.render()
         self.tree.yview_moveto(scroll)
         if focused:self.search.focus_set()
@@ -192,28 +196,31 @@ class Window:
         tk.Label(bar,text='  /  STARDEW VALLEY',bg=INK,fg='#adcdbb',font=('Consolas',-px(14))).pack(side='left')
         self.button(bar,'设置',self.settings_dialog,side='right',padx=(px(9),0))
         self.guide_btn=self.button(bar,'内置参考清单',self.guide,side='right')
-        self.button(bar,'存档管理',self.manage_saves,side='right',padx=px(9))
+        self.save_btn=self.button(bar,'存档管理',self.manage_saves,side='right',padx=px(9))
         self.updates_btn=self.button(bar,'模组更新',self.update_dialog,side='right')
         self.repo_btn=self.button(bar,self.repo_label(),self.warehouse,side='right',padx=(0,px(9)))
         self.pane=pane=ttk.Frame(root,padding=(px(17),px(12)))
         pane.pack(fill='both',expand=True)
         row=ttk.Frame(pane)
         row.pack(fill='x')
-        ttk.Label(row,text='当前 Profile  ',font=self.font(15,'bold')).pack(side='left')
+        ttk.Label(row,text='启动方式  ',font=self.font(15,'bold')).pack(side='left')
         self.profiles=ttk.Combobox(row,font=self.font(15),textvariable=self.name,state='readonly',width=18)
         self.profiles.pack(side='left',padx=(px(0),px(7)))
         self.profiles.bind('<<ComboboxSelected>>',self.switch)
+        self.profile_buttons=[self.save_btn,self.updates_btn]
         for text,fn in [('新建',lambda:self.create(False)),('预设库',self.presets),('复制配置',lambda:self.create(True)),('打开目录',self.open_dir),('回滚',self.rollback)]:
-            self.button(row,text,fn,side='left',padx=px(3))
-        self.button(row,'启动此配置  ▶',self.launch,True,side='right')
+            btn=self.button(row,text,fn,side='left',padx=px(3))
+            if text in ('复制配置','回滚'):self.profile_buttons.append(btn)
+        self.launch_btn=self.button(row,'启动此配置  ▶',self.launch,True,side='right')
         ttk.Label(pane,textvariable=self.stats,foreground=MUTED).pack(anchor='w',pady=(px(8),px(10)))
         foot=ttk.Frame(pane)
         foot.pack(fill='x',side='bottom',pady=(px(10),px(0)))
         self.apply_btn=self.button(foot,'应用更改',self.apply,True,side='right')
-        self.button(foot,'撤销选择',lambda:self.load(self.active),side='right',padx=px(7))
+        self.undo_btn=self.button(foot,'撤销选择',lambda:self.load(self.active),side='right',padx=px(7))
         self.progress=ttk.Progressbar(foot,mode='indeterminate',length=px(80))
-        ttk.Label(foot,textvariable=self.status,foreground=GREEN,anchor='w').pack(fill='x',expand=True,side='left')
-        main=ttk.Frame(pane)
+        self.status_label=ttk.Label(foot,textvariable=self.status,foreground=GREEN,anchor='w')
+        self.status_label.pack(fill='x',expand=True,side='left')
+        self.main=main=ttk.Frame(pane)
         main.pack(fill='both',expand=True)
         self.right=right=tk.Frame(main,bg='white',width=px(340),padx=px(15),pady=px(12))
         right.pack(side='right',fill='y',padx=(px(12),px(0)))
@@ -284,11 +291,33 @@ class Window:
         self.pin_menu=tk.Menu(self.pinned,tearoff=False)
         self.pinned.configure(menu=self.pin_menu)
         ttk.Label(options,textvariable=self.total,foreground=MUTED).pack(side='right')
+        self.game_view=GameView(self)
+
+    def refresh_targets(self):
+        self.profiles['values']=[*self.m.names(),DEFAULT,VANILLA]
+
+    def render_target(self):
+        for btn in self.profile_buttons:
+            btn.configure(state='disabled' if self.mode or self.busy else 'normal')
+        self.launch_btn.configure(text={DEFAULT:'启动 SMAPI  ▶',VANILLA:'启动原版  ▶'}.get(self.mode,'启动此配置  ▶'))
+        if self.mode:
+            self.main.pack_forget()
+            self.apply_btn.pack_forget()
+            self.undo_btn.pack_forget()
+            self.game_view.pack(fill='both',expand=True)
+            self.game_view.render()
+        else:
+            self.game_view.pack_forget()
+            self.main.pack(fill='both',expand=True)
+            if not self.apply_btn.winfo_manager():
+                self.apply_btn.pack(side='right',before=self.status_label)
+                self.undo_btn.pack(side='right',padx=self.px(7),after=self.apply_btn)
 
     def dirty(self):
         return not self.plan.matches(self.saved)
 
     def edited(self):
+        if self.mode:return False
         return self.selected!=self.saved['roots'] or self.zh.get()!=self.saved['chinese']
 
     def open_default(self):
@@ -327,11 +356,11 @@ class Window:
     def load(self,name):
         rev=self.m.state(name)['current']
         saved=self.m.check_profile(name)
-        names=self.m.names()
+        self.refresh_targets()
         if rev!=self.m.state(name)['current']:raise Problem('配置已经变化，请重新选择。')
         self.active=name
+        self.mode=None
         self.name.set(name)
-        self.profiles['values']=names
         self.rev=rev
         self.saved=saved
         self.selected=list(self.saved['roots'])
@@ -341,6 +370,9 @@ class Window:
         self.updates.display()
 
     def save_status(self):
+        if self.mode:
+            self.status.set('显示游戏原有存档，不按 Profile 筛选。请勿覆盖依赖缺失模组的存档。')
+            return
         if not self.edited() and self.dirty():
             self.status.set('前置规则已更新，点击「应用更改」同步此配置的依赖。')
             return
@@ -360,27 +392,45 @@ class Window:
 
     def switch(self,_):
         new=self.name.get()
-        if self.busy or not new or new==self.active or not self.discard():
-            self.name.set(self.active)
+        current=self.mode or self.active
+        if self.busy or not new or new==current or not self.discard():
+            self.name.set(current)
             return
+        old_mode=self.mode
         previous=(self.active,self.rev,self.saved,self.selected,self.zh.get(),self.current_key)
         try:
+            if new in (DEFAULT,VANILLA):
+                if new==DEFAULT:
+                    from game_directory import scan
+                    self.inventory=scan(self.m.game)
+                    self.versions_default=self.m.version_choices(self.lib.rows)
+                self.mode=new
+                self.selected=list(self.saved['roots'])
+                self.zh.set(self.saved['chinese'])
+                self.render_target()
+                self.save_status()
+                return
             self.load(new)
             self.m.use(new)
         except Exception as ex:
-            if self.active!=previous[0]:
+            if self.active!=previous[0] or self.mode!=old_mode:
+                self.mode=old_mode
                 self.active,self.rev,self.saved,self.selected,chinese,self.current_key=previous
                 self.zh.set(chinese)
                 self.replan()
                 self.save_status()
                 self.updates.display()
-            self.name.set(self.active)
+            self.name.set(current)
             messagebox.showerror('切换失败',str(ex))
 
     def discard(self):
         return not self.edited() or messagebox.askyesno('尚未应用','放弃当前未应用的选择吗？')
 
     def replan(self):
+        if self.mode:
+            if self.mode==DEFAULT:self.versions_default=self.m.version_choices(self.lib.rows)
+            self.render()
+            return
         self.plan=self.lib.plan(self.selected,self.zh.get())
         try:
             self.versions=self.m.version_choices(self.lib.rows,self.saved)
@@ -420,6 +470,8 @@ class Window:
         self.status.set('仍有模组依赖该前置，已转为自动安装。' if key in self.included else '点击「应用更改」后移除手动前置。')
 
     def render(self):
+        self.render_target()
+        if self.mode:return
         parents,children=self.tree.populate(self.active,self.group.get(),self.term.get(),self.listed,self.current_key)
         self.total.set(f'{parents} 个主模组  ·  {children} 个子模组')
         empty=not self.stock and self.group.get()!='已选择'
@@ -738,6 +790,7 @@ class Window:
         return ProfileDialog(self,clone)
 
     def apply(self):
+        if self.mode:return
         name,plan,rev=self.active,self.plan,self.rev
         before=set(self.saved['packages'])
         dropped=[self.lib.info[k][0] for k in before-self.included]
@@ -778,6 +831,13 @@ class Window:
         except Exception as ex:messagebox.showerror('无法回滚',str(ex))
 
     def launch(self):
+        if self.mode:
+            from game_directory import launch
+            try:
+                launch(self.m,vanilla=self.mode==VANILLA)
+                self.status.set('已启动 '+self.mode+'。请勿覆盖依赖缺失模组的存档。')
+            except Exception as ex:messagebox.showerror('启动失败',str(ex))
+            return
         if self.dirty():
             messagebox.showinfo('请先应用更改','先应用更改或撤销选择，再启动当前配置。' if self.edited()
                                 else '前置规则已更新，请点击「应用更改」同步依赖后再启动。')
@@ -801,6 +861,14 @@ class Window:
         except Exception as ex:messagebox.showerror('启动失败',str(ex))
 
     def open_dir(self):
+        if self.mode:
+            path=self.m.game/'Mods' if self.mode==DEFAULT else self.m.game
+            if not path.is_dir():path=self.m.game
+            if not path.is_dir():
+                messagebox.showerror('未找到游戏目录',str(path))
+                return
+            os.startfile(path)
+            return
         os.startfile(self.m.release(self.active)/'Mods')
 
     def export(self):

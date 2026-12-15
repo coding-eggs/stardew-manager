@@ -150,6 +150,79 @@ class InstallCLI(unittest.TestCase):
         self.assertEqual(self.m.current('A')['roots'], [KEY])
         self.assertEqual(len(list((self.m.home/'repository').rglob('*.zip'))), 1)
 
+    def game_folder(self):
+        folder = self.m.game / 'Mods' / 'Manual'
+        folder.mkdir(parents=True)
+        (self.m.game / 'StardewModdingAPI.exe').touch()
+        (self.m.game / 'Stardew Valley.exe').touch()
+        write(folder / 'manifest.json', dict(UniqueID='Someone.Manual', Name='Manual', Version='1.0'))
+        (folder / 'config.json').write_bytes(b'keep')
+        return folder
+
+    def test_direct_install_keeps_external_dependency_and_never_uses_profile(self):
+        manual = self.game_folder()
+        self.file.write_bytes(archive(deps=['Someone.Manual']))
+        self.mock('manager.Manager.state', side_effect=AssertionError('profile lookup'))
+        self.cli(KEY, '--default', '--archive', str(self.file), '--offline')
+        self.assertIn('未覆盖', self.cli(KEY, '--default', '--offline'))
+        self.assertEqual((manual/'config.json').read_bytes(), b'keep')
+        self.assertEqual(len(list(manual.parent.rglob('manifest.json'))), 2)
+        self.assertFalse(list(manual.parent.rglob('*SaveLink*')))
+        out = StringIO()
+        with redirect_stdout(out):
+            sdv.run(['list','--default'])
+            sdv.run(['path','--default'])
+            sdv.run(['plan',KEY,'--default','--offline'])
+        self.assertIn(str(manual.parent),out.getvalue())
+        self.assertIn('Someone.Manual',out.getvalue())
+        self.assertIn('新增 0',out.getvalue())
+
+    def test_direct_browser_install_and_changed_directory(self):
+        manual = self.game_folder()
+        def download(url):
+            self.file.write_bytes(self.data)
+            write(manual/'manifest.json', dict(UniqueID='Someone.New', Version='2.0'))
+            return True
+        self.browser.side_effect = download
+        with self.assertRaisesRegex(Problem,'目录已经变化'):
+            self.cli(KEY,'--default')
+        self.assertEqual(list(manual.parent.iterdir()), [manual])
+        self.file.unlink()
+        self.browser.side_effect = lambda url: self.file.write_bytes(self.data)
+        self.cli(webpage(MID),'--default')
+        self.assertEqual(len(list(manual.parent.rglob('manifest.json'))), 2)
+        self.assertEqual(self.m.state('A'), self.before)
+
+    def test_direct_incompatible_never_publishes(self):
+        manual = self.game_folder()
+        self.file.write_bytes(archive(minimum='99.0'))
+        with self.assertRaisesRegex(Problem,'99.0'):
+            self.cli(KEY, '--default', '--archive', str(self.file), '--offline')
+        self.assertEqual(list(manual.parent.iterdir()), [manual])
+        self.assertFalse(list(self.m.game.glob('.farmmods-*')))
+
+    def test_direct_launch_has_no_redirect_or_profile(self):
+        self.game_folder()
+        process = self.mock('game_directory.subprocess.Popen')
+        self.mock('manager.Manager.state', side_effect=AssertionError('profile lookup'))
+        with patch.dict(os.environ, FARMMODS_HOME='bad', FARMMODS_PROFILES='bad', SMAPI_MODS_PATH='bad'):
+            for flag, exe in [('--default','StardewModdingAPI.exe'),('--vanilla','Stardew Valley.exe')]:
+                process.reset_mock()
+                sdv.run(['launch', flag, '--dry-run'])
+                process.assert_not_called()
+                sdv.run(['launch', flag])
+                args, kwargs = process.call_args
+                self.assertEqual(args, ([str(self.m.game / exe)],))
+                self.assertEqual(kwargs['cwd'], self.m.game)
+                self.assertFalse({'FARMMODS_HOME','FARMMODS_PROFILES','SMAPI_MODS_PATH'} & kwargs['env'].keys())
+
+    def test_direct_flags_reject_profile_combinations(self):
+        from contextlib import redirect_stderr
+        for raw in ['launch --default --vanilla','install --default -p A 541','remove 541 --default',
+                    'install 541 --vanilla','list --default -p A','launch --vanilla --allow-missing']:
+            with self.subTest(raw=raw), redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                sdv.run(raw.split())
+
     def test_wrong_mod_rejected_before_publishing(self):
         self.browser.side_effect = lambda url: self.file.write_bytes(archive(mid=MID+1))
         with self.assertRaisesRegex(Problem, '编号'):

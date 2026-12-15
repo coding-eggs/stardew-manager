@@ -77,6 +77,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "快捷方式"
 Name: "startmenu"; Description: "创建开始菜单快捷方式"; GroupDescription: "快捷方式"
 Name: "addpath"; Description: "将 sdv 添加到当前用户的 PATH，新开终端后生效"; GroupDescription: "当前用户"
+Name: "completion"; Description: "启用 sdv 的 PowerShell 5.1 和 7 补全（更新当前用户启动脚本）"; GroupDescription: "当前用户"
 Name: "fileassoc"; Description: "用 FarmMods 打开 .fmpack 文件，保留已有默认应用"; GroupDescription: "当前用户"
 Name: "autostart"; Description: "登录 Windows 时启动 FarmMods"; GroupDescription: "当前用户"; Flags: unchecked checkedonce
 Name: "importportable"; Description: "从便携版导入数据，保留原目录"; GroupDescription: "已有数据"; Flags: unchecked checkedonce
@@ -328,6 +329,26 @@ begin
   Result := not ImportFailed;
 end;
 
+procedure ConfigureCompletion(Enable: Boolean);
+var
+  Params, Detail: String;
+  Code: Integer;
+begin
+  if Enable then begin
+    Params := 'completion powershell --install';
+    Detail := '未能启用 PowerShell 补全。可在终端运行 sdv completion powershell --install 查看原因。';
+  end else begin
+    if not FileExists(ExpandConstant('{app}\resources\sdv-completion.ps1')) then Exit;
+    Params := 'completion powershell --uninstall';
+    Detail := '未能移除 PowerShell 补全。请检查当前用户启动脚本中的 FarmMods sdv 标记。';
+  end;
+#ifdef TestRoot
+  Params := Params + ' --documents "{#TestRoot}\Documents"';
+#endif
+  if not Exec(ExpandConstant('{app}\bin\sdv.exe'), Params, ExpandConstant('{app}'),
+              SW_HIDE, ewWaitUntilTerminated, Code) or (Code <> 0) then Warn(Detail);
+end;
+
 function GetCustomSetupExitCode: Integer;
 begin
   if ImportFailed then Result := 12 else Result := 0;
@@ -349,11 +370,13 @@ begin
   end else if TasksShown or (ExpandConstant('{param:TASKS|unset}') <> 'unset') then
     DeleteMatchingValue(RunKey, 'FarmMods', AppCommand);
   if WizardIsTaskSelected('importportable') then ImportPortable;
+  ConfigureCompletion(WizardIsTaskSelected('completion'));
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep <> usUninstall then Exit;
+  ConfigureCompletion(False);
   RemoveOwnedPath;
   RemoveAssociation;
   DeleteMatchingValue(RunKey, 'FarmMods', AppCommand);

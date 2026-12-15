@@ -40,7 +40,10 @@ class InstallSession:
 
     def check(self):
         repository.check_storage(self.m)
-        if self.m.state(self.name)['current'] != self.expected:
+        if self.name is None:
+            from game_directory import check_snapshot
+            check_snapshot(self.m, self.expected)
+        elif self.m.state(self.name)['current'] != self.expected:
             raise Problem('等待下载期间配置已经变化，请核对后重新执行安装。')
 
     def has_key(self):
@@ -220,6 +223,10 @@ class InstallSession:
 
 
 def install(m, args, name, expected, current):
+    if name is None:
+        if not (m.game / 'StardewModdingAPI.exe').is_file():
+            raise Problem('游戏目录未找到 SMAPI，请检查 SDV_GAME。')
+        m.saves.check_idle(external=True)
     session = InstallSession(m, args, name, expected)
     keys = session.resolve()
     chinese = current['chinese'] if args.zh is None else args.zh
@@ -229,10 +236,23 @@ def install(m, args, name, expected, current):
         fid = session.file_ids.get(token(entry))
         if fid and fid != entry.get('updateFileId', entry.get('fileId')):
             raise Problem('指定的文件与配置版本不同，请使用「历史版本」选择。')
-        if entry.get('missing'):
+        if name is not None and entry.get('missing'):
             raise Problem('缺少前置 ' + ', '.join(entry['missing']) + '。请先按作者说明安装前置，再重试。')
     if args.archive and not session.added:
         session.store(next(e for e in plan.packages if token(e) == keys[0]), args.archive)
+    if name is None:
+        import game_directory
+        plan = game_directory.additions(m, plan, expected)
+        if not plan.packages:
+            print('游戏目录已有所选组件，未覆盖任何文件。')
+            return
+        if not args.offline:
+            for entry in plan.files:
+                if not _has_base(m.cache, entry, include_seed=True):
+                    session.collect(entry)
+        destination = game_directory.install(m, plan, expected, args.offline)
+        print('已安装到', destination)
+        return
     if plan.matches(current):
         print('已是目标配置。')
         return

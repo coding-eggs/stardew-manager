@@ -33,6 +33,9 @@ $exe = Join-Path $app 'FarmMods.exe'
 $linkPaths = @((Join-Path $TestRoot 'Desktop\FarmMods.lnk'), (Join-Path $TestRoot 'Programs\FarmMods.lnk'))
 $portable = Join-Path $TestRoot 'Portable App'
 $dataDir = Join-Path $TestRoot 'Data'
+$legacyProfile = Join-Path $TestRoot 'Documents\WindowsPowerShell\profile.ps1'
+$modernProfile = Join-Path $TestRoot 'Documents\PowerShell\profile.ps1'
+$completionFile = Join-Path $app 'resources\sdv-completion.ps1'
 $testKey = "Software\FarmModsTest\$id"
 $runKey = 'Software\Microsoft\Windows\CurrentVersion\Run'
 $extKey = 'Software\Classes\.fmpack'
@@ -97,7 +100,15 @@ try {
 
     $original = '%SystemRoot%\System32;' + $bin + '-other'
     Set-TestValue 'Environment' 'Path' $original 'ExpandString'
-    Invoke-TestSetup 'install' ('/TASKS="desktopicon,startmenu,addpath,fileassoc,autostart,importportable" /PORTABLE="{0}"' -f $portable)
+    [void][IO.Directory]::CreateDirectory((Split-Path -Parent $legacyProfile))
+    [IO.File]::WriteAllText($legacyProfile, '# ' + $owner, [Text.Encoding]::Unicode)
+    $originalProfile = [Convert]::ToBase64String([IO.File]::ReadAllBytes($legacyProfile))
+    Invoke-TestSetup 'install' ('/MERGETASKS="autostart,importportable" /PORTABLE="{0}"' -f $portable)
+    Assert-InstallerTest (Test-Path -LiteralPath $completionFile) 'Completion was not installed by default.'
+    foreach ($profilePath in $legacyProfile, $modernProfile) {
+        Assert-InstallerTest ([IO.File]::ReadAllText($profilePath).Contains('>>> FarmMods sdv')) 'Missing startup hook.'
+    }
+    $newHook = [IO.File]::ReadAllText($modernProfile)
     Assert-TestPath "$original;$bin" 'ExpandString'
     $shell = New-Object -ComObject WScript.Shell
     foreach ($path in $linkPaths) {
@@ -129,12 +140,18 @@ try {
         $env:Path = $before['Path']
         Pop-Location
     }
+    [IO.File]::AppendAllText($completionFile, '# stale')
     Invoke-TestSetup 'upgrade'
+    Assert-InstallerTest ([IO.File]::ReadAllText($modernProfile) -ceq $newHook) 'Upgrade duplicated completion.'
+    Assert-InstallerTest (-not [IO.File]::ReadAllText($completionFile).Contains('# stale')) 'Upgrade did not refresh completion.'
     Assert-TestPath "$original;$bin" 'ExpandString'
     Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq ('"{0}"' -f $exe)) 'Upgrade lost startup preference.'
     Assert-InstallerTest ([IO.File]::ReadAllText($migrated) -ceq $owner) 'Upgrade changed imported data.'
     Set-TestValue 'Environment' 'Path' "$original;$bin;AfterInstall" 'ExpandString'
     Invoke-TestSetup 'uninstall' -Remove
+    Assert-InstallerTest ([Convert]::ToBase64String([IO.File]::ReadAllBytes($legacyProfile)) -ceq $originalProfile) 'Uninstall changed the original profile.'
+    Assert-InstallerTest (-not (Test-Path -LiteralPath $modernProfile)) 'Uninstall left the generated profile.'
+    Assert-InstallerTest (-not (Test-Path -LiteralPath $completionFile)) 'Uninstall left the completion script.'
     Assert-TestPath "$original;AfterInstall" 'ExpandString'
     foreach ($path in ($linkPaths + @($exe,(Join-Path $bin 'sdv.exe')))) {
         Assert-InstallerTest (-not (Test-Path -LiteralPath $path)) "Unexpected leftover $path"
@@ -151,6 +168,7 @@ try {
     Set-TestValue $extKey '' 'Other.Pack'
     Set-TestValue $runKey 'FarmMods' 'Other.exe'
     Invoke-TestSetup 'existing' '/NOICONS /TASKS="desktopicon,startmenu,addpath,fileassoc,autostart"'
+    Assert-InstallerTest (-not (Test-Path -LiteralPath $modernProfile)) 'Ignored completion opt-out.'
     Assert-TestPath $existing 'String'
     foreach ($path in $linkPaths) { Assert-InstallerTest (-not (Test-Path -LiteralPath $path)) 'Ignored /NOICONS.' }
     Assert-InstallerTest ((Get-TestValue $extKey) -ceq 'Other.Pack') 'Replaced a different default.'

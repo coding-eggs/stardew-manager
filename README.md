@@ -4,7 +4,7 @@
 
 [Code signing policy](docs/code-signing.md) · [自动构建与发布](docs/release.md) · [MIT 许可证](LICENSE)
 
-当前 v1.3.7 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
+当前 v1.3.8 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
 
 > **第一次下载？** 运行 `FarmMods-Setup.exe` 或完整解压 `FarmMods-Portable.zip`。两种版本均可直接运行，无需另装 Python。打开程序目录里的 [00-首次使用指南.html](./00-首次使用指南.html)，先核对游戏路径，再选择模组来源。首次使用旧存档，请先看指南第 3 页。
 
@@ -181,7 +181,7 @@ sdv create 春日农场 --preset grandpa --offline
 
 ### 分配和复制
 
-首次升级请先点「存档管理」。**旧档默认未分配**，从 FarmMods 启动时不会出现在读档菜单。选中农场后核对下方完整存档目录名，指定目标 Profile，再点「分配到此配置」。每个存档同时只归一个 Profile。选择「解除关联」后文件仍在原处。新建农场首次成功保存后，房主的存档会自动关联当前 Profile。
+首次升级请先点「存档管理」。**旧档默认未分配**，从独立 Profile 启动时不会出现在读档菜单。选中农场后核对下方完整存档目录名，指定目标 Profile，再点「分配到此配置」。每个存档同时只归一个 Profile。选择「解除关联」后文件仍在原处。新建农场首次成功保存后，房主的存档会自动关联当前 Profile。
 
 想在扩展农场试用旧档，可以先把原档分配到原配置，再选「扩展农场」并点「复制到此配置」。副本会出现在游戏原有的 Saves 目录，保留原农场名和进度，使用独立的世界 ID。对照目录末尾的数字区分同名副本。新 ID 可能影响随机事件、联机或依赖旧 ID 的模组数据。只支持完整的标准 XML 存档。主档异常时先备份，检查后再操作。复制 Profile 只复制模组与设置，不复制农场。
 
@@ -216,6 +216,37 @@ sdv unbind "农场名_123"
 ## 命令行
 
 下文命令按安装版编写。便携版请在解压目录里将 `sdv` 替换为 `.\sdv.exe`，源码版可使用 `.\sdv.cmd`。
+
+### 不使用 Profile
+
+在桌面顶部「启动方式」中选择「游戏默认目录 · Mods」或「原版游戏 · 无模组」。这两个入口保留上次选择的独立 Profile。再次打开管理器或直接执行 `sdv launch` 仍使用该 Profile。名称为「默认」的 Profile 也有自己的独立模组目录。
+
+| 命令 | 作用 |
+| --- | --- |
+| `sdv launch --default` | 用 SMAPI 加载游戏安装目录下的 Mods |
+| `sdv launch --vanilla` | 直接运行 Stardew Valley.exe，跳过 SMAPI |
+| `sdv path --default` | 查看游戏 Mods 路径 |
+| `sdv list --default` | 扫描已安装组件，含手动安装的模组和前置 |
+| `sdv plan 541 --default` | 预览需要新增的模组、前置和汉化 |
+| `sdv install 541 --default` | 安装到游戏 Mods，支持模组编号、别名、Nexus 网址及浏览器确认下载 |
+
+两种直接启动方式都不部署 SaveLink，不筛选存档，也不自动绑定新档。**请先备份存档，缺少原来的扩展或地图时不要覆盖旧档。** 可以给启动命令追加 `--dry-run` 只查看程序路径。
+
+退出游戏后，在「游戏默认目录」选择「从仓库安装」，按住 Ctrl 可多选。管理器按组件 UniqueID 复用已有模组，校验通过后将本次新增内容一起放进 `Mods/FarmMods-编号-随机标识`。已有文件、版本和个人设置保留原样，自动汉化仅用于新增包。组件重叠、前置过旧或安装期间目录变化时会停止安装。目录模式只支持新增，移除、更新、历史版本和回滚仍限独立 Profile。切换回原 Profile 前后，游戏 Mods 目录的内容保持独立。
+
+### PowerShell 补全
+
+**安装版默认启用 Tab 补全。** 保留安装向导中的 PATH 和 PowerShell 补全选项，安装后重新打开 PowerShell 5.1 或 7，输入 `sdv la` 再按 Tab 即可。安装器在当前用户文档目录的 `WindowsPowerShell\profile.ps1` 和 `PowerShell\profile.ps1` 中加入带 FarmMods 标记的加载段。补全脚本保存在安装目录的 `resources\sdv-completion.ps1`，打开终端时不运行 sdv.exe。
+
+升级时会刷新补全。重新安装时取消勾选或卸载会清理自动添加的加载段。也可在安装版中运行 `sdv completion powershell --install` 开启或刷新，运行 `sdv completion powershell --uninstall` 关闭，下次打开终端生效。安装器不会降低脚本执行策略。使用 `-NoProfile` 或系统限制启动脚本时，自动补全不会加载。
+
+便携版或仅需在当前窗口启用时，可以运行以下命令。便携版请用 `.\sdv.exe` 代替 `sdv`。
+
+```powershell
+sdv completion powershell | Out-String | Invoke-Expression
+```
+
+试试输入 `sdv launch --v`、`sdv install 万物` 或 `sdv launch -p ` 再按 Tab。支持子命令、参数、配置名、预设和模组编号或别名。中文名和英文名可搜索对应编号。候选来自本地清单，包含尚未入库的模组。补全不连接 S3 或 Nexus。切换 Profile 存放位置或新增自定义模组后，可重新执行注册命令刷新。
 
 ### 查看仓库和已安装模组
 

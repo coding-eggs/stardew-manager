@@ -81,7 +81,7 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <p class="lead">先让管理器找到游戏，再选模组来源。拿到完整的 <code>.fmpack</code> 资源包，就能在本地安装包内的模组，无需配置 S3 或开通 Nexus 会员。</p>
 
 <h3><span class="step">1</span>选择安装版或便携版</h3>
-<p><b>安装版</b>　运行 <code>FarmMods-Setup.exe</code>。勾选加入 PATH 后，新开终端运行 <code>sdv --version</code> 即可验证。旧版用户可在安装时选择包含 <code>local</code> 的便携版目录，导入到空的数据目录。</p>
+<p><b>安装版</b>　运行 <code>FarmMods-Setup.exe</code>。默认勾选加入 PATH 和启用 PowerShell 补全。新开 PowerShell 5.1 或 7，运行 <code>sdv --version</code> 查看版本，输入 <code>sdv la</code> 后按 Tab 试用补全。系统需允许加载当前用户的启动脚本。旧版用户可在安装时选择包含 <code>local</code> 的便携版目录，导入到空的数据目录。</p>
 <p><b>便携版</b>　把 <code>FarmMods-Portable.zip</code> 全部解压到可写目录。两个版本都无需另装 Python。</p>
 <div class="box"><b>下载内容</b>　管理器、命令行、模组清单及说明。游戏、SMAPI、模组原包和密钥需自行准备。<code>.fmpack</code> 可由仓库面板导出，请只导入可信且获准分享的资源包。</div>
 
@@ -112,13 +112,14 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <div class="content">
 <h2>把模组放进仓库</h2>
 <p class="lead">仓库保存可用的安装包。Profile 是你这次想一起玩的模组组合。首次打开时，当前 Profile 叫「默认」，里面还没选模组。</p>
+<div class="box"><b>直接启动游戏</b>　在「启动方式」选择「游戏默认目录 · Mods」可用 SMAPI 加载原有模组，也能从仓库添加模组。选择「原版游戏 · 无模组」会跳过 SMAPI。命令分别为 <code>sdv launch --default</code> 和 <code>sdv launch --vanilla</code>。两者均不筛选存档，缺少必要模组时请勿覆盖旧档。「默认」仍是独立 Profile。</div>
 <div class="box warn"><b>第一次打开列表为空？</b> 列表只显示已入库的模组。Nexus Premium 用户可点「本地仓库」→「会员同步…」，选全部或单个预设，输入个人 API Key 后点「开始同步」。勾选「自动补全中文翻译」可在下载后生成配套汉化，保留仓库原包。</div>
 
 <section class="route" id="pack">
 <h3><span class="step">A</span>收到 .fmpack 资源包</h3>
 <p>点顶部<b>「本地仓库」→「导入资源包…」</b>，选择 <code>.fmpack</code>。仓库默认位于数据目录下的 <code>repository</code>。如果「需复用」大于 0，新电脑请先导入配套基包。</p>
 <ul>
-<li><b>看到「新建 Profile（可选）」</b>，填一个没用过的名字，如「我的农场」，点「确认导入」。完成后在主界面的「当前 Profile」手动选中它，直接看<a href="#save">第 3 页的存档步骤</a>。</li>
+<li><b>看到「新建 Profile（可选）」</b>，填一个没用过的名字，如「我的农场」，点「确认导入」。完成后在主界面的「启动方式」手动选中它，直接看<a href="#save">第 3 页的存档步骤</a>。</li>
 <li><b>没有名称输入框</b>，说明这是整库包。点「确认导入」，完成后按<a href="#preset">第 3 页</a>创建预设。预设包和 Profile 包的名称留空也只入库，可在已有配置里自行选模组。</li>
 </ul>
 </section>
@@ -171,7 +172,7 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 </section>
 
 <h3><span class="step">3</span>从管理器启动</h3>
-<p>核对「当前 Profile」，点<b>「启动此配置 ▶」</b>。直接点 Steam 的「开始游戏」不会自动套用这里选的配置。第一次加载大型扩展可能较慢。</p>
+<p>核对「启动方式」中的 Profile，点<b>「启动此配置 ▶」</b>。直接点 Steam 的「开始游戏」不会自动套用这里选的配置。第一次加载大型扩展可能较慢。</p>
 <div class="box"><b>怎么知道成功了？</b> 如果选了「轻松日常」，进入农场后把鼠标移到物品上按 F1，查看是否打开查询面板。下次打开 FarmMods，选中同一配置即可再次启动。</div>
 </div>
 <footer class="foot"><a href="#help">下一页　常见问题 →</a><span>03　/　04</span></footer>
