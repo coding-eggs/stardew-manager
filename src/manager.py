@@ -309,11 +309,29 @@ class Cache:
             yield self.obtain(e,offline,scratch=tmp,allow_upstream=allow_upstream)
 
 def seven(args):
-    exe=shutil.which('7z') or next((str(p) for p in (BASE/'7z.exe',Path(os.getenv('ProgramFiles','C:/Program Files'))/'7-Zip'/'7z.exe') if p.is_file()),None)
-    if not exe:raise Problem('处理 RAR 或 7z 需要安装 7-Zip 并将 7z.exe 加入 PATH。')
-    r=subprocess.run([exe,*args],capture_output=True,timeout=120,creationflags=FLAGS)
-    if r.returncode:raise Problem('7-Zip 无法读取归档。')
+    from archive_runtime import verify
+    if os.name=='nt' or FROZEN:
+        try:exe=verify(APP/'7zip')
+        except (OSError,ValueError) as exc:
+            raise Problem('内置 7-Zip 组件缺失或校验失败，请重新安装 FarmMods。') from exc
+    else:
+        # Non-Windows source checkouts cannot run the Windows console binary.
+        program=shutil.which('7zz') or shutil.which('7z')
+        if not program:raise Problem('非 Windows 源码运行需要 7zz 或 7z。')
+        exe=Path(program).resolve()
+    try:
+        r=subprocess.run([exe,*args],cwd=exe.parent,stdin=subprocess.DEVNULL,
+                         capture_output=True,timeout=120,creationflags=FLAGS)
+    except subprocess.TimeoutExpired as exc:raise Problem('7-Zip 处理归档超时。') from exc
+    except OSError as exc:raise Problem('无法启动 7-Zip 解压组件。') from exc
+    if r.returncode:raise Problem('7-Zip 无法读取归档，请检查文件是否损坏或加密。')
     return r.stdout
+
+def seven_status():
+    info=seven(['i','-sccUTF-8']).decode('utf-8',errors='replace')
+    if not all(re.search(r'\s'+fmt+r'\s+',info) for fmt in ('7z','Rar','Rar5')):
+        raise Problem('7-Zip 缺少 RAR 或 7z 解压支持。')
+    return ('内置' if os.name=='nt' or FROZEN else '系统')+' '+info.strip().splitlines()[0].split(' : ')[0]+' · RAR / RAR5 / 7z'
 
 def unpack(archive,folder):
     """Only materialize regular files under a fresh staging directory."""
@@ -340,6 +358,7 @@ def unpack(archive,folder):
                     with z.open(entry) as src,dst.open('xb') as out:
                         shutil.copyfileobj(src,out,1024*1024)
     else:
+        archive=archive.resolve()
         listing=seven(['l','-slt','-ba','-sccUTF-8','-p-',str(archive)]).decode('utf-8').replace('\r','')
         for block in listing.strip().split('\n\n'):
             fields=dict(s.split(' = ',1) for s in block.splitlines() if ' = ' in s)

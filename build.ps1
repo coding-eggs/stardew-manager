@@ -14,6 +14,8 @@ if ($Phase -ne 'Programs') {
     Copy-Item -LiteralPath '.\src\SaveLink\bin\Release\net6.0\FarmMods.SaveLink.dll' -Destination '.\src\SaveLink\' -Force
 }
 if ($Phase -eq 'Plugin') { return }
+python -B -X utf8 src/archive_runtime.py
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
 # The signed build replaces the DLL between these two phases. Never rebuild it here.
 if (!(Test-Path -LiteralPath 'src/SaveLink/FarmMods.SaveLink.dll' -PathType Leaf)) { throw 'Build SaveLink first.' }
 $env:PYTHONPATH=(Resolve-Path '.\local\build-deps').Path
@@ -27,6 +29,9 @@ $options = @(
     '--add-data', 'src/SaveLink/manifest.json;SaveLink',
     '--add-data', 'src/SaveLink/FarmMods.SaveLink.dll;SaveLink'
 )
+foreach ($file in '7z.exe','7z.dll','License.txt','Copying.txt') {
+    $options += '--add-data', "resources/7zip/$file;7zip"
+}
 foreach ($file in 'guide.txt','catalog.json','catalog_files.json.gz','relationships.json') {
     $options += '--add-data', "resources/$file;."
 }

@@ -3,3 +3,4 @@
 /resources/zh-deltas.json -text
 /resources/catalog_files.json.gz binary
 /resources/FarmMods.ico binary
+/resources/7zip/* -text

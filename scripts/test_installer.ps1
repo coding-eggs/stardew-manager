@@ -123,6 +123,8 @@ try {
         Assert-InstallerTest (($LASTEXITCODE -eq 0) -and ($result -eq "FarmMods $version")) 'Unexpected sdv version.'
         $result = & sdv doctor
         Assert-InstallerTest (($LASTEXITCODE -eq 0) -and (($result -join ' ').Contains($dataDir))) 'sdv doctor failed or used another home.'
+        Assert-InstallerTest (($result -join ' ') -match '7-Zip .*RAR5') 'Missing embedded archive runtime.'
+        Assert-InstallerTest (Test-Path -LiteralPath (Join-Path $app 'ThirdParty\7-Zip\License.txt')) 'Missing 7-Zip notices.'
     } finally {
         $env:Path = $before['Path']
         Pop-Location

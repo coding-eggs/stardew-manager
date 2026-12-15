@@ -154,12 +154,12 @@ def run(argv=None):
         print(m.export([{**e,**pins.get(token(e),{})} for e in files],args.offline))
         return
     if cmd=='doctor':
-        import shutil
+        from manager import seven_status
         print(f'FarmMods {VERSION}', '安装版' if INSTALLED else '便携版 / 源码版')
         print('数据目录',m.home)
         print('Profile 目录',m.folder)
         print('游戏目录',m.game,'SMAPI', (m.game/'StardewModdingAPI.exe').is_file())
-        print('7-Zip',shutil.which('7z') or '未发现，RAR 和 7z 需要安装 7-Zip')
+        print(seven_status())
         print('索引',len(lib.rows),'个包，当前来源',m.cache.storage.label)
         print('本机原包归档',SEED if SEED.is_dir() else '未找到')
         if args.s3:

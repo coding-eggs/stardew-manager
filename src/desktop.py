@@ -845,6 +845,8 @@ def main():
 def self_test():
     import tempfile
     import minio
+    from manager import seven_status
+    if os.name=='nt':assert 'RAR5' in seven_status()
     with tempfile.TemporaryDirectory() as tmp:
         root=create_root()
         root.withdraw()

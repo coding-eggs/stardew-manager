@@ -68,7 +68,7 @@ jobs:
         run: >-
           python -m unittest -v tests.test_app_updates tests.test_distribution
           tests.test_generate_guide tests.test_portable_import tests.test_startup
-          tests.test_preset_cli tests.test_signing
+          tests.test_preset_cli tests.test_signing tests.test_archive_runtime
       - name: Approve and sign SaveLink before embedding it
         if: inputs.signed_release
         uses: ./.github/actions/sign
@@ -92,6 +92,8 @@ jobs:
           $cliVersion = ./local/release/sdv.exe --version
           if ($LASTEXITCODE -or $cliVersion -ne "FarmMods $env:PRODUCT_VERSION") { throw 'Unexpected CLI version' }
           ./local/release/sdv.exe presets
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./local/release/sdv.exe doctor
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/package_release.py --iscc "$env:ISCC" --language "$env:ISLANG"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

@@ -36,7 +36,7 @@ def language(path, name):
                 raise Problem('语言文件超过限制。')
             data = archive.read(info)
     else:
-        data = seven(['x', '-so', '-spd', '-p-', str(path), '--', name])
+        data = seven(['x', '-so', '-spd', '-p-', str(path.resolve()), '--', name])
     text = data.decode('utf-8-sig')
     for pattern in (r'"(?:\\.|[^"\\])*"|//[^\r\n]*|/\*.*?\*/',
                     r'"(?:\\.|[^"\\])*"|,(?=\s*[}\]])'):

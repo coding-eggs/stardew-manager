@@ -4,7 +4,7 @@
 
 [Code signing policy](docs/code-signing.md) · [自动构建与发布](docs/release.md) · [MIT 许可证](LICENSE)
 
-当前 v1.3.4 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
+当前 v1.3.5 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
 
 > **第一次下载？** 运行 `FarmMods-Setup.exe` 或完整解压 `FarmMods-Portable.zip`。两种版本均可直接运行，无需另装 Python。打开程序目录里的 [00-首次使用指南.html](./00-首次使用指南.html)，先核对游戏路径，再选择模组来源。首次使用旧存档，请先看指南第 3 页。
 
@@ -37,9 +37,9 @@
 
 ## 模组仓库与离线安装
 
-「会员同步」仍在测试中，FarmMods 尚未完成 Nexus 应用注册。请遵守 [Nexus API 使用政策](https://help.nexusmods.com/article/114-api-acceptable-use-policy)。普通版包含 15 组增量汉化规则，默认勾选「自动补全中文翻译」。补全时保留原包和原汉化，将生成的汉化包单独保存到当前仓库。已校验的文件会跳过。水族馆的 RAR 汉化需要 7-Zip。[同步说明](docs/sync-mods.md)
+「会员同步」仍在测试中，FarmMods 尚未完成 Nexus 应用注册。请遵守 [Nexus API 使用政策](https://help.nexusmods.com/article/114-api-acceptable-use-policy)。普通版包含 15 组增量汉化规则，默认勾选「自动补全中文翻译」。补全时保留原包和原汉化，将生成的汉化包单独保存到当前仓库。已校验的文件会跳过。[同步说明](docs/sync-mods.md)
 
-1. 先在游戏目录安装 SMAPI。RAR 和 7z 归档需要 7-Zip，支持标准安装目录、PATH 或工具旁的 7z.exe。便携程序不附带游戏、模组或服务密钥。
+1. 先在游戏目录安装 SMAPI。Windows 安装版和便携版都能直接读取 ZIP、RAR、RAR5 和 7z 文件，无需另装解压软件。便携程序不附带游戏、模组或服务密钥。
 2. 主界面上方的「本地仓库」或「S3 私有库」按钮可打开仓库面板。「设置 → 模组仓库与资源包」也能进入。空仓库不显示数量和内置模组列表。导入后，按钮按当前仓库中默认版本的文件路径和大小统计包数，包含前置与汉化。已有 Profile 的选择仍可在「已选择」查看。手动变动仓库文件后点「刷新清单」。如需核对文件内容，点「检查完整性」，S3 全量校验需要逐个读取远端对象。
 3. 本地默认目录为 `local/repository`。可选择其他独立文件夹并保存。要使用 S3，请选择「S3 兼容仓库」，填写完整服务地址、已有桶名称、Access Key 和 Secret Key。点「测试连接」后再点「保存设置」。不会自动创建桶。切换仓库不会搬迁、删除原文件或改变已应用的 Profile。不同仓库分别记录可用模组，S3 按服务地址和桶隔离清单。已安装但当前缺少来源的自定义模组会标注缺包。若同一编号对应不同原包，程序会拦截替换。建议先导出资源包再切换并导入。旧窗口检测到仓库变化时需重新打开。
 4. 点击「导入资源包」选择可信的 `.fmpack`。也可以将文件拖到 FarmMods.exe 图标上或用 Windows 的「打开方式」打开。安装时若已选择关联，也可双击资源包打开。包内可能包含 DLL，哈希校验只能核对文件内容，无法证明发布者可信。
@@ -271,7 +271,7 @@ sdv export 3753 2736
 - S3 模式只为需要补取的包逐个下载，并校验大小和 SHA-256，解压或导出后即清理临时文件。本地模式直接读取仓库或本机归档，不复制到下载缓存。缺少精选原包时仍可尝试官方接口。上游未提供 SHA-256 时，通过 HTTPS 下载后记录文件哈希，确认应用时再次核验。检查和自动准备不会上传文件。
 - Nexus 先读 `NEXUS_API_KEY`，未设置时取桌面 Nexus 文件的首个非空行。接口或账号不允许下载时会给出提示，可通过「原下载页」查看。未配置 Nexus 时仍能检查 S3。
 - 可在「模组仓库」配置私有 S3 服务地址和桶名，前缀固定为 `stardewvalley/`。优先使用 HTTPS。仓库设置保存在 `local/repository.json`，不随便携包分发。
-- 默认游戏目录为 D:\SteamLibrary\steamapps\common\Stardew Valley，可用 SDV_GAME 指定其他目录。需提前安装 SMAPI。处理 RAR 和 7z 文件需要系统可找到 7z.exe。
+- 默认游戏目录为 D:\SteamLibrary\steamapps\common\Stardew Valley，可用 SDV_GAME 指定其他目录。需提前安装 SMAPI。使用 `sdv doctor` 可检查内置 7-Zip 的版本和格式支持。
 - 可用 SDV_HOME 指定数据目录，SDV_ARCHIVE 指定含 archives 的原始备份根目录。默认会查找项目旁的 temp/sdv-personal-sync-20261214。
 - 优先使用界面保存的密钥。未在界面保存时，读取 `SDV_S3_ACCESS_KEY` 和 `SDV_S3_SECRET_KEY`，其次读取用户桌面 Nexus 文件第 2、3 个非空行冒号后的值。可用 `SDV_CREDENTIALS` 指定其他路径。工具不把凭据写入 Profile、清单、资源包或便携程序包。
 
@@ -312,3 +312,5 @@ python -X utf8 scripts\package_release.py --iscc "C:\Tools\Inno Setup 6\ISCC.exe
 ## 许可范围
 
 FarmMods 原创代码及其配套文档采用 [MIT 许可证](LICENSE)。游戏、SMAPI、第三方模组、翻译、素材以及其他依赖的权利归各自权利人所有。清单收录和导入导出功能不授予第三方内容的复制或再分发许可。
+
+Windows 版本使用 [7-Zip](https://www.7-zip.org/) 26.06 x64 的原版命令行程序和动态库，版权归 Igor Pavlov 及相关贡献者所有。7-Zip 主要采用 GNU LGPL 2.1 或更高版本，部分代码适用 BSD 条款及 unRAR 限制。随附的 `ThirdParty/7-Zip` 目录包含许可全文与[对应源码](https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz)。

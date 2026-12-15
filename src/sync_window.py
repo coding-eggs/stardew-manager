@@ -102,7 +102,7 @@ class MemberSync(Sheet):
         elif self.complete.get():
             text+='\n用匹配的原包和增量译文生成完整汉化包，另存到当前仓库，保留原文件。'
             if any(e.get('fileId')==-126216 for e in self.rows):
-                text+='\n水族馆原汉化为 RAR 格式，补全此包需安装 7-Zip。'
+                text+='\n水族馆的 RAR 汉化会由内置 7-Zip 自动解压。'
         else:
             text+='\n仅同步上游原包和原汉化，不生成补充汉化，也不会删除已有汉化。'
         self.describe(text)

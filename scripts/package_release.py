@@ -13,6 +13,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from app_version import VERSION
+import archive_runtime
 
 RELEASE = ROOT / 'local/release'
 PRIVATE = ROOT / 'local/private'
@@ -22,6 +23,9 @@ RULES = ROOT / 'resources/relationships.json'
 COMMON = {name: ROOT / name for name in ('00-首次使用指南.html', 'README.md', 'LICENSE')}
 COMMON['index.html'] = RELEASE / 'index.html'
 COMMON['FarmMods.exe'] = GUI
+SEVEN = ROOT / 'resources/7zip'
+for name in archive_runtime.NOTICES:
+    COMMON['ThirdParty/7-Zip/' + name] = SEVEN / name
 PORTABLE = {**COMMON, 'sdv.exe': CLI, 'sdv.cmd': ROOT / 'sdv.cmd', 'relationships.json': RULES}
 INSTALLED = {**COMMON, 'bin/sdv.exe': CLI, 'resources/relationships.json': RULES}
 
@@ -83,6 +87,9 @@ def verify_exe(exe, console, private=False):
         verify_bundle(archive.extract('private-zh.zip'))
     resources = ('catalog.json', 'catalog_files.json.gz', 'guide.txt', 'relationships.json')
     embedded = {name: ROOT / 'resources' / name for name in resources}
+    archive_runtime.verify(SEVEN, distribution=True)
+    for name in (*archive_runtime.BINARIES, 'License.txt', 'Copying.txt'):
+        embedded[str(Path('7zip') / name)] = SEVEN / name
     if not console:
         embedded['FarmMods.ico'] = ROOT / 'resources/FarmMods.ico'
         rules = ROOT / 'resources/zh-deltas.json'
@@ -99,7 +106,7 @@ def verify_exe(exe, console, private=False):
         data = archive.extract(name)
         if data != path.read_bytes():
             raise RuntimeError(f'Embedded {name} differs from the release copy. Rebuild first.')
-        if name.endswith('.dll') and b'.pdb' in data.lower():
+        if name.endswith('FarmMods.SaveLink.dll') and b'.pdb' in data.lower():
             raise RuntimeError('Build SaveLink in Release mode without debug paths.')
     modules = archive.open_embedded_archive('PYZ.pyz')
     if VERSION not in modules.extract('app_version').co_consts:

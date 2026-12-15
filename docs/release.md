@@ -22,3 +22,9 @@ gh workflow run windows.yml --ref vX.Y.Z -f signed_release=true
 签名请求依次为 SaveLink、两个应用程序和安装器。每批请求最多等待人工审批 60 分钟。每批取回后验证 Windows 信任链、时间戳、发布者和产品版本，再用于下一步。已签插件嵌入两个程序，已签程序装入便携包和安装器。最后重新计算校验值，仅独立的发布作业具有写入 GitHub Release 的权限。正式标签、凭据、签名或校验不满足条件时不会降级成未签名发布。
 
 签名能验证发布者和文件完整性。[微软说明](https://learn.microsoft.com/zh-cn/windows/apps/package-and-deploy/smartscreen-reputation)指出新版本仍可能出现 SmartScreen 信誉提示。
+
+## 内置 7-Zip
+
+Windows x64 构建使用 [7-Zip 26.06 官方发布文件](https://github.com/ip7z/7zip/releases/tag/26.06)。从 `7z2606-x64.exe`（SHA-256 为 `9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec`）提取原版 `7z.exe`、`7z.dll` 和 `License.txt`。另保存同版本的 `7z2606-src.tar.xz` 及其中的 `DOC/copying.txt`，后者存为 `Copying.txt`。这五个文件位于 `resources/7zip`，保留原始字节。
+
+更新时同步核对 `src/archive_runtime.py` 的校验值、构建脚本中的源码包文件名与用户文档。构建前执行 `python src/archive_runtime.py` 校验。打包后运行 `sdv doctor` 核实 RAR、RAR5 和 7z 支持，并检查成品的 `ThirdParty/7-Zip` 目录。
