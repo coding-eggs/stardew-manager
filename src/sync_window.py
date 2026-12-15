@@ -1,5 +1,5 @@
 """In-window repository sync. Tk widgets are only touched on the UI thread."""
-import os
+import nexus_credentials
 import threading
 import tkinter as tk
 from tkinter import ttk
@@ -90,9 +90,9 @@ class MemberSync(Sheet):
         if not counts['nexus']:
             self.key.set('')
             hint='内嵌汉化不需要 Nexus 账号，导入后按原有汉化规则使用。'
-        elif os.getenv('NEXUS_API_KEY','').strip():
-            hint='已检测到 NEXUS_API_KEY。留空使用环境变量，手动输入仅本次有效。'
-        else:hint='在 Nexus 账号的 API Access 中获取个人 API Key。只在本次同步时使用。'
+        elif source:=nexus_credentials.source():
+            hint=f'留空使用{source}的密钥。手动输入仅本次有效。'
+        else:hint='可在「设置 → Nexus 账号」中保存密钥。此处输入仅本次有效。'
         self.hint.configure(text=hint)
         text=f'先检查已有文件，最多下载 {size:.1f} MiB。下载后核对大小和 SHA-256。'
         if self.standalone:
@@ -119,7 +119,7 @@ class MemberSync(Sheet):
         if self.storage!=cache.storage:
             self.note('仓库设置已变化，请返回仓库重新打开。',True)
             return
-        credential=self.key.get().strip() or os.getenv('NEXUS_API_KEY','').strip()
+        credential=self.key.get().strip()
         self.key.set('')
         self.describe('已入库的包会自动跳过。如遇中断，可再次同步补齐。')
         self.stop=stop=threading.Event()

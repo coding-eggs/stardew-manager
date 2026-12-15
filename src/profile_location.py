@@ -3,7 +3,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from manager import Problem, digest, is_link, locked, read, write
+from manager import Problem, digest, io_path, is_link, locked, read, write
 
 
 def configured(home):
@@ -42,6 +42,7 @@ def _overlap(first,second):
 
 def _inventory(root):
     """Track empty directories and detect changes during large transfers."""
+    root=io_path(root)
     entries={}
     def scan(folder):
         for child in folder.iterdir():
@@ -60,6 +61,7 @@ def _inventory(root):
 
 
 def _verify(source,target,entries,log):
+    source,target=io_path(source),io_path(target)
     if {p.name for p in source.iterdir()}!={p.name for p in target.iterdir()}:return False
     copied=_inventory(target)
     if entries.keys()!=copied.keys():return False
@@ -78,16 +80,16 @@ def _copy(m,target,entries):
     if shutil.disk_usage(target).free<size:
         raise Problem(f'目标磁盘空间不足，至少需要 {size/1024**3:.2f} GB 可用空间。')
     # Only a private staging directory is removed on failure. Never replace user files.
-    with tempfile.TemporaryDirectory(dir=target,prefix='.farmmods-') as tmp:
+    with tempfile.TemporaryDirectory(dir=io_path(target),prefix='.farmmods-') as tmp:
         stage=Path(tmp)
         for i,(key,info) in enumerate(entries.items()):
             if i%200==0:m.log(f'正在复制 Profile  ·  {i} / {len(entries)}')
             if info is None:(stage/key).mkdir()
-            else:shutil.copy2(source/key,stage/key)
+            else:shutil.copy2(io_path(source/key),stage/key)
         m.log('正在校验全部 Profile 文件…')
         if not _verify(source,stage,entries,m.log):
             raise Problem('文件校验未通过，原有配置仍在使用。')
-        if any(item!=stage for item in target.iterdir()):
+        if any(io_path(item)!=stage for item in target.iterdir()):
             raise Problem('目标目录出现其他文件，请选择空目录重试。')
         # A Windows file lock may interrupt publication after the first profile.
         # Only take back copies we published and that still match the source.
@@ -126,7 +128,7 @@ def relocate(m,folder):
         protected=[m.cache.folder,m.saves.root,m.saves.links,m.saves.backups,m.home/'exports',m.game]
         protected.append(Path(m.cache.storage.folder))
         protected.extend(m.home/name for name in ('paths.json','selection.json','manager.lock','savelink.running'))
-        if m.home.is_relative_to(target) or any(_overlap(target,p.resolve()) for p in protected):
+        if m.home.is_relative_to(target) or any(_overlap(target,p.resolve()) for p in protected if p is not None):
             raise Problem('请为 Profile 选择独立的文件夹，避开游戏、存档、缓存和备份目录。')
         m.saves.check_idle(external=True)
         if not m.names():raise Problem('当前没有可复制的 Profile。')

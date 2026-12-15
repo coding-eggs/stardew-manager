@@ -5,7 +5,7 @@ from pathlib import Path
 import time
 
 from compatibility import Runtime, check_requirements, components, version
-from manager import Problem, apply_translation, manifest, read, token, unpack, write
+from manager import Problem, apply_translation, io_path, manifest, read, token, unpack, write
 from update_sources import Sources
 
 
@@ -161,7 +161,7 @@ def _translation_check(m,plan,selected,temp,live):
 def inspect_profile(m,name,sources,prepare=True,progress=lambda _:None,cancel=lambda:False):
     rev=m.state(name)['current']
     release=m.release(name,rev)
-    live=release/'Mods'
+    live=io_path(release/'Mods')
     saved=read(release/'profile.json')
     m._check_bases(saved)
     plan=m.lib.plan(saved['roots'],saved['chinese']).pinned(saved.get('overrides'))
@@ -174,7 +174,7 @@ def inspect_profile(m,name,sources,prepare=True,progress=lambda _:None,cancel=la
     report.runtime=f'游戏 {rt.game or "未知"}  ·  SMAPI {rt.api or "未知"}'
     rows={token(e):e for e in plan.files}
     selected={}
-    with tempfile.TemporaryDirectory(prefix='farmmods-check-') as folder:
+    with tempfile.TemporaryDirectory(dir=io_path(Path(tempfile.gettempdir())),prefix='farmmods-check-') as folder:
         temp=Path(folder)
         for i,(k,old) in enumerate(rows.items(),1):
             if cancel():raise Problem('已取消更新检查。')

@@ -84,6 +84,39 @@ class Smoke(unittest.TestCase):
         inventory.start()
         self.addCleanup(inventory.stop)
 
+    def test_reinstall_controls_only_use_applied_profile_and_require_confirmation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            m=Manager(home=tmp,log=lambda _:None,saves_root=tmp+'/Saves')
+            m.create('甲')
+            root=create_root()
+            root.withdraw()
+            try:
+                ui=Window(root,m)
+                ui.term.set('speed')
+                root.update()
+                self.assertFalse(ui.reinstall_btn.winfo_manager())
+                self.assertTrue(ui.reinstall_all_btn.instate(['disabled']))
+                plan=m.lib.plan(['2736'])
+                write(m.release('甲')/'profile.json',dict(roots=plan.roots,chinese=True,
+                    packages={token(e):e['version'] for e in plan.packages},
+                    translations=[z['fileId'] for z in plan.patches],hashes={token(e):e['sha256'] for e in plan.files}))
+                ui.load('甲')
+                root.update()
+                self.assertEqual(ui.reinstall_btn.winfo_manager(),'pack')
+                self.assertTrue(ui.reinstall_all_btn.instate(['!disabled']))
+                with patch('desktop.messagebox.askokcancel',side_effect=[False,True,True]), \
+                        patch.object(ui,'work',side_effect=lambda job,done:job()),patch.object(m,'reinstall') as reinstall:
+                    ui.reinstall_btn.invoke()
+                    reinstall.assert_not_called()
+                    ui.reinstall_btn.invoke()
+                    reinstall.assert_called_once_with('甲',['2736'],expected=ui.rev,storage=m.cache.storage)
+                    ui.reinstall_all_btn.invoke()
+                    reinstall.assert_called_with('甲',None,expected=ui.rev,storage=m.cache.storage)
+                ui.check.invoke()
+                self.assertTrue(ui.reinstall_btn.instate(['disabled']))
+                self.assertTrue(ui.reinstall_all_btn.instate(['disabled']))
+            finally:root.destroy()
+
     def test_controls(self):
         with tempfile.TemporaryDirectory() as tmp:
             m=Manager(home=tmp,log=lambda _:None,saves_root=tmp+'/Saves')

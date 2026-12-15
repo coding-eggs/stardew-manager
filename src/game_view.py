@@ -19,7 +19,7 @@ class GameView(ttk.Frame):
         self.vanilla = ttk.Frame(self)
         ttk.Label(self.vanilla, text='原版星露谷物语', font=ui.font(22, 'bold')).pack()
         ttk.Label(self.vanilla, text='直接运行 Stardew Valley.exe，跳过 SMAPI 和所有模组。').pack(pady=px(12))
-        ttk.Label(self.vanilla, text=str(ui.m.game), foreground='#526b60').pack()
+        ttk.Label(self.vanilla, text=str(ui.m.game or '未找到游戏目录'), foreground='#526b60').pack()
         ui.button(self.vanilla, '启动原版游戏  ▶', ui.launch, True, pady=px(24))
         self.mods = ttk.Frame(self)
         row = ttk.Frame(self.mods)

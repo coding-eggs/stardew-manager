@@ -50,10 +50,12 @@ Register-ArgumentCompleter -Native -CommandName sdv,sdv.exe,sdv.cmd -ScriptBlock
         return
     } elseif ($cmd -eq 'repository' -and $before.Count -eq 2 -and !$prefix.StartsWith('-')) {
         $choices = @('show','refresh','verify')
+    } elseif ($cmd -eq 'nexus' -and $before.Count -eq 2 -and !$prefix.StartsWith('-')) {
+        $choices = @('status','verify','set','clear')
     } elseif ($cmd -eq 'completion' -and $before.Count -eq 2 -and !$prefix.StartsWith('-')) {
         $choices = @('powershell')
     } else {
-        if (!$prefix.StartsWith('-') -and $cmd -in @('install','plan','remove','fetch','export','search','add')) {
+        if (!$prefix.StartsWith('-') -and $cmd -in @('install','reinstall','plan','remove','fetch','export','search','add')) {
             foreach ($mod in $data.mods) {
                 if ($before -contains $mod.key) { continue }
                 foreach ($aliasName in $mod.aliases) {

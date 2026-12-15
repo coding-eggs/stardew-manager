@@ -2,7 +2,7 @@
 from pathlib import Path
 import re,shutil,tempfile,time
 from urllib.parse import urlsplit,parse_qs
-from manager import Problem,Library,locked,digest,unpack,token,relative,is_link
+from manager import Problem,Library,locked,digest,unpack,token,relative,is_link,io_path
 from compatibility import components
 from repository import check_entry,check_storage,read_remote,extra_rows,merge,commit_catalog,put_archive
 from update_sources import request,fetch_upstream,NEXUS,MAX_PACKAGE
@@ -119,7 +119,7 @@ def ingest(m,value,choice,manual=None):
         raise Problem('输入已变化，请重新解析。')
     fid=choice['fileId']
     if len(relative(choice['fileName']).parts)!=1:raise Problem('文件信息无效。')
-    with locked(m.home),tempfile.TemporaryDirectory() as tmp:
+    with locked(m.home),tempfile.TemporaryDirectory(dir=io_path(Path(tempfile.gettempdir()))) as tmp:
         check_storage(m)
         storage=m.cache.storage
         rows=extra_rows(m.home,storage)

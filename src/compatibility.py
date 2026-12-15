@@ -51,11 +51,14 @@ def _applies(spec,installed):
 
 class Runtime:
     def __init__(self,game):
+        self.blocked=set()
+        self.metadata={}
+        if game is None:
+            self.game=self.api=None
+            return
         game=Path(game)
         self.game=file_version(game/'Stardew Valley.dll')
         self.api=file_version(game/'StardewModdingAPI.dll')
-        self.blocked=set()
-        self.metadata={}
         for name in ('blacklist.json','blacklist-updated.json','metadata.json'):
             path=game/'smapi-internal'/name
             if not path.is_file():continue

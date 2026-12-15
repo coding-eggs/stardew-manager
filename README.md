@@ -4,7 +4,7 @@
 
 [Code signing policy](docs/code-signing.md) · [自动构建与发布](docs/release.md) · [MIT 许可证](LICENSE)
 
-当前 v1.3.8 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
+当前 v1.3.12 为未签名版本。正式签名需由 SignPath Foundation 审核并完成接入。Actions 测试包仅用于验证构建。
 
 > **第一次下载？** 运行 `FarmMods-Setup.exe` 或完整解压 `FarmMods-Portable.zip`。两种版本均可直接运行，无需另装 Python。打开程序目录里的 [00-首次使用指南.html](./00-首次使用指南.html)，先核对游戏路径，再选择模组来源。首次使用旧存档，请先看指南第 3 页。
 
@@ -20,6 +20,10 @@
 | 命令行 | 在新终端执行 `sdv profiles` | 在解压目录执行 `.\sdv.exe profiles` |
 
 安装向导只为当前 Windows 账户安装。默认创建快捷方式、将安装目录的 `bin` 加入用户 PATH 并注册 `.fmpack` 打开方式，保留原有默认应用。开机启动和导入便携版数据均需主动勾选。安装后请重新打开终端，输入 `sdv --version` 和 `sdv doctor`，核对当前版本、数据位置和 Profile 目录。如果终端仍然找不到命令或运行的是其他程序，用 `where.exe sdv` 查找命令，或直接运行安装目录里的 `bin\sdv.exe`。
+
+桌面端和 `sdv` 会按 A 到 Z 的顺序，逐个检查现有盘符下的 `SteamLibrary\steamapps\common\Stardew Valley`。找到含有 `Stardew Valley.exe` 或 `StardewModdingAPI.exe` 的第一个目录就停止。空目录和无法访问的目录会跳过。所有盘符都未命中时，再检查 `%ProgramFiles(x86)%\Steam\steamapps\common\Stardew Valley`。
+
+运行 `sdv doctor` 可查看选中的游戏目录、路径来源和 SMAPI 状态。如果有多份游戏或使用自定义目录，可以把用户环境变量 `SDV_GAME` 设为所需游戏的根目录，重新打开管理器和终端。手动路径优先，清除此变量后恢复自动检测。只找到原版游戏时，可以直接启动原版，使用模组需在该目录安装 SMAPI。
 
 下文的 `local/` 指表中的数据目录。首次打开桌面端会创建「默认」配置，保留本机可用的 SMAPI 控制台和存档备份组件。已有配置时会打开上次选中的 Profile。指定 `SDV_HOME` 后，两种版本的桌面和命令行都使用该目录。
 
@@ -46,6 +50,21 @@
 5. 预设包和 Profile 包可填写未使用的名称，导入后新建独立配置。不填写只入库。全库包导入后请在「预设库」选择玩法。增量包依赖原有文件，请先导入基包。导入不主动切换配置，也不会恢复存档。
 
 「整个仓库」包括初始归档、已确认的版本历史和对应文件。只有新版的条目可随新版导出，缺少默认版或已登记的历史归档时会提示补齐。导入 Profile 包时，所用的新版也会登记到历史版本。目标仓库已有可用默认版时保持原选择，空仓库只有新版时可直接安装新版。
+
+### Nexus 账号与 API Key
+
+打开「设置 → Nexus 账号与 API Key」，输入个人密钥，点「验证并保存」。如果面板已识别环境变量或旧版密钥文件，可以留空并直接点击「验证并保存」。只点「验证账号」可查看用户名和会员状态，不改动已保存的密钥。仅在 Nexus 返回会员到期时间时显示日期。更换密钥时先验证，失败会保留旧密钥。
+
+同一 Windows 用户的安装版、便携版、`sdv` 和会员同步工具共用密钥。Windows 用 DPAPI 加密后将它保存在 `%LOCALAPPDATA%\FarmMods.Credentials\nexus.key`，不会写入 Profile、S3 仓库或资源包。会员同步窗口手动填写的密钥仅本次有效，留空使用共用密钥。普通账号也能验证和保存，下载权限仍由 Nexus 决定。
+
+| 命令 | 用途 |
+| --- | --- |
+| `sdv nexus status` | 查看当前密钥来源，不联网 |
+| `sdv nexus verify` | 在线验证并显示账号与会员状态 |
+| `sdv nexus set` | 按提示输入密钥，验证后加密保存。不要把密钥写在命令中 |
+| `sdv nexus clear` | 清除本机保存的密钥，并显示当前生效的来源 |
+
+清除操作不会删除环境变量或桌面文件，也不会在 Nexus 撤销授权。若需彻底停用，请同时检查其他来源。旧版桌面文件还可能含有 S3 凭据，请勿直接删除。
 
 ### S3 密钥
 
@@ -112,6 +131,18 @@ sdv updates -p 测试农场
 sdv updates -p 测试农场 --s3-only --prepare
 sdv updates -p 测试农场 --prepare
 sdv updates -p 测试农场 --apply
+```
+
+### 给已有 Profile 重新安装模组
+
+退出游戏，先应用或撤销尚未保存的选择。切换到目标 Profile，在模组详情下方点「重新安装」。即使版本号没变，也会从当前 S3 或本地仓库重新读取该模组及已启用的配套汉化。要连同所有前置一起重装，点主窗口底部的「全部重装」。
+
+重装使用仓库默认版本，会替换重装范围内手动指定的版本。它保留 `config.json` 和存档关联，不会修改其他 Profile、游戏默认 Mods 目录或仓库。缺包、校验失败或设置无法保留时不会切换配置。重装成功后可使用「回滚」恢复上一版模组组合。
+
+```powershell
+sdv reinstall 12369
+sdv reinstall 12369 239 -p "双城开拓"
+sdv reinstall --all -p "双城开拓"
 ```
 
 ## 预设库
@@ -340,14 +371,15 @@ sdv export 3753 2736
 ## 文件和网络
 
 - `local/cache/versions` 只保存当前 S3 地址和桶对应的版本清单。安装、导出和回滚不在这里保留压缩包。已有配置可离线启动。使用 S3 时，启动、查询版本和新增模组时仍可能访问仓库清单，补取安装包需要连接仓库。
-- `local/paths.json` 记录自定义 Profile 位置。每个 Profile 的 `state.json` 记录当前和上一版编号。只有当前版本保留 `releases/版本号/Mods`，各历史版本只保留 `profile.json`。`Mods/.farmmods-files.json` 记录已安装文件的 SHA-256 和汉化写入位置。旧版配置首次应用更改时，内置原版包会对照 `catalog_files.json.gz` 校验，没有可信文件清单的自定义版本需要从原始归档重建一次。
+- `local/paths.json` 记录自定义 Profile 位置。每个 Profile 的 `state.json` 记录当前和上一版编号。只有当前版本保留 `releases/版本号/Mods`，各历史版本只保留 `profile.json`。从 v1.3.10 起，新版本使用 12 位目录名，旧版 32 位目录仍可读取和回滚，无需手动改名。Windows 下解包和复用模组文件时支持长路径。升级后如需重试之前因路径过长失败的安装，重新应用该配置即可。
+- `Mods/.farmmods-files.json` 记录已安装文件的 SHA-256 和汉化写入位置。旧版配置首次应用更改时，内置原版包会对照 `catalog_files.json.gz` 校验，没有可信文件清单的自定义版本需要从原始归档重建一次。
 - 普通增量安装会保留同版本目录中的额外 JSON、XML、文本、数据库等常见数据文件。无法直接迁移的额外文件会单独备份至 `local/backups/配置名/mod-data/`。请勿把这些 ZIP 当作农场存档恢复。模组设置和手工改过的原始文件仍建议自行备份。
 - local/exports 存放手动导出的原包。项目之外原有的 Mods 目录不会被重命名或覆盖。
 - 同一 Profile 内，能复用的文件优先通过硬链接放入临时目录，文件系统不支持时会复制。正常应用时单独复制匹配的 `config.json`。复制到其他 Profile 时使用独立文件。切换成功后清理旧的 `Mods`，被占用或清单不完整的旧目录会跳过，后续成功切换时再尝试清理。构建需要额外临时空间。
 - S3 模式只为需要补取的包逐个下载，并校验大小和 SHA-256，解压或导出后即清理临时文件。本地模式直接读取仓库或本机归档，不复制到下载缓存。缺少精选原包时仍可尝试官方接口。上游未提供 SHA-256 时，通过 HTTPS 下载后记录文件哈希，确认应用时再次核验。检查和自动准备不会上传文件。
-- Nexus 先读 `NEXUS_API_KEY`，未设置时取桌面 Nexus 文件的首个非空行。接口或账号不允许下载时会给出提示，可通过「原下载页」查看。未配置 Nexus 时仍能检查 S3。
+- Nexus 优先使用设置中加密保存的密钥，其次使用 `NEXUS_API_KEY`，最后读取 `SDV_CREDENTIALS` 指定文件或桌面 Nexus 文件的第一个非空行。已存密钥损坏时请先清除或重新保存。未配置 Nexus 时仍能检查 S3。
 - 可在「模组仓库」配置私有 S3 服务地址和桶名，前缀固定为 `stardewvalley/`。优先使用 HTTPS。仓库设置保存在 `local/repository.json`，不随便携包分发。
-- 默认游戏目录为 D:\SteamLibrary\steamapps\common\Stardew Valley，可用 SDV_GAME 指定其他目录。需提前安装 SMAPI。使用 `sdv doctor` 可检查内置 7-Zip 的版本和格式支持。
+- 管理器会自动查找游戏目录，可用 `SDV_GAME` 指定其他目录。使用 `sdv doctor` 可检查路径、SMAPI 以及内置 7-Zip 的版本和格式支持。
 - 可用 SDV_HOME 指定数据目录，SDV_ARCHIVE 指定含 archives 的原始备份根目录。默认会查找项目旁的 temp/sdv-personal-sync-20261214。
 - 优先使用界面保存的密钥。未在界面保存时，读取 `SDV_S3_ACCESS_KEY` 和 `SDV_S3_SECRET_KEY`，其次读取用户桌面 Nexus 文件第 2、3 个非空行冒号后的值。可用 `SDV_CREDENTIALS` 指定其他路径。工具不把凭据写入 Profile、清单、资源包或便携程序包。
 

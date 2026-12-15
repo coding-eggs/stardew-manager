@@ -38,7 +38,7 @@ class SyncTests(unittest.TestCase):
         hide = redirect_stdout(self.output)
         hide.__enter__()
         self.addCleanup(hide.__exit__, None, None, None)
-        env = patch.dict(os.environ, NEXUS_API_KEY='not-a-real-key')
+        env = patch.dict(os.environ, NEXUS_API_KEY='not-a-real-key', LOCALAPPDATA=str(self.home.parent/'appdata'))
         env.start()
         self.addCleanup(env.stop)
         block = patch('update_sources._metadata', side_effect=AssertionError('unexpected API request'))

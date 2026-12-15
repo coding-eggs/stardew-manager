@@ -42,7 +42,8 @@ class InstallCLI(unittest.TestCase):
         self.folder = self.root/'downloads'
         self.folder.mkdir()
         self.file = self.folder/FILENAME
-        env = patch.dict(os.environ, LIVE_S3='0', NEXUS_API_KEY='', SDV_CREDENTIALS=str(self.root/'no-key'))
+        env = patch.dict(os.environ, LIVE_S3='0', NEXUS_API_KEY='', SDV_CREDENTIALS=str(self.root/'no-key'),
+                         LOCALAPPDATA=str(self.root/'appdata'))
         env.start()
         self.addCleanup(env.stop)
         self.m = self.manager('a')

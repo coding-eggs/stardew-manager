@@ -169,7 +169,7 @@ def _remember(home,storage,rows):
 
 def catalog_library(m,rows):
     """Retain installed metadata for offline launch, separately from available stock."""
-    from manager import Library,is_link
+    from manager import Library,is_link,REVISION
     lib=Library(rows)
     legacy=m.home/'added-mods.json'
     known={str(e['modId']):e for e in read(legacy)} if legacy.exists() else {}
@@ -181,7 +181,7 @@ def catalog_library(m,rows):
             state=directory/'state.json'
             if not state.is_file() or is_link(state):continue
             rev=read(state)['current']
-            if not re.fullmatch('[0-9a-f]{32}',rev):continue
+            if not REVISION.fullmatch(rev):continue
             path=directory/'releases'/rev/'profile.json'
             if path.resolve()!=path:continue
             saved=read(path)
@@ -361,7 +361,7 @@ def configure(m,storage):
         if not storage.s3:
             path=Path(storage.folder)
             if path.resolve()!=path or any(path.is_relative_to(x) or x.is_relative_to(path) for x in
-                (m.folder,m.cache.folder,m.saves.root,m.saves.links,m.saves.backups,m.game,m.home/'exports')):
+                (m.folder,m.cache.folder,m.saves.root,m.saves.links,m.saves.backups,m.game,m.home/'exports') if x is not None):
                 raise Problem('请为仓库选择独立的普通目录。')
             path.mkdir(parents=True,exist_ok=True)
         old=m.cache.storage

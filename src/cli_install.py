@@ -224,8 +224,7 @@ class InstallSession:
 
 def install(m, args, name, expected, current):
     if name is None:
-        if not (m.game / 'StardewModdingAPI.exe').is_file():
-            raise Problem('游戏目录未找到 SMAPI，请检查 SDV_GAME。')
+        m.game_exe()
         m.saves.check_idle(external=True)
     session = InstallSession(m, args, name, expected)
     keys = session.resolve()

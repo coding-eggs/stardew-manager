@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from manager import Cache, Manager, Problem
+from manager import Cache, Manager, Problem, io_path
 
 
 def contents(root):
@@ -102,7 +102,7 @@ class ProfileLocationTests(unittest.TestCase):
             # Unprivileged Windows accounts may not be able to create symlinks.
             link.mkdir()
             original=Path.is_symlink
-            fake=patch.object(Path,'is_symlink',lambda p:p==link or original(p))
+            fake=patch.object(Path,'is_symlink',lambda p:p in (link,io_path(link)) or original(p))
             fake.start()
             self.addCleanup(fake.stop)
         with self.assertRaises(Problem):self.m.set_profile_folder(self.dest)

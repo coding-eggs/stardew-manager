@@ -16,6 +16,9 @@ def parser():
     action.add_argument('--uninstall',action='store_true',help='移除本安装目录注册的 PowerShell 补全')
     completion.add_argument('--documents',type=Path,help=argparse.SUPPRESS)
     sub.add_parser('check-update',help='检查 FarmMods 管理器的正式版更新')
+    nexus=sub.add_parser('nexus',help='管理与桌面端共用的 Nexus 密钥，不显示密钥内容')
+    nexus.add_argument('action',choices=['status','verify','set','clear'],nargs='?',default='status',
+                       help='查看来源、验证账号、交互输入并保存、清除已存密钥')
     migrate=sub.add_parser('migrate-portable',help='将便携版数据复制到空的用户数据目录')
     migrate.add_argument('source',type=Path,help='包含 local 的便携版程序目录')
     add=sub.add_parser('add',help='从 Nexus 新增模组到当前仓库，不改 Profile')
@@ -48,6 +51,10 @@ def parser():
     export.add_argument('--offline',action='store_true')
     sub.add_parser('use',help='切换默认配置').add_argument('name')
     sub.add_parser('profiles',help='列出所有配置')
+    reinstall=sub.add_parser('reinstall',help='按仓库默认版本重新安装已装模组及配套汉化')
+    reinstall.add_argument('-p','--profile',help='目标 Profile，默认使用当前配置')
+    reinstall.add_argument('mods',nargs='*',help='已安装的模组 ID 或别名，可指定多个')
+    reinstall.add_argument('--all',action='store_true',help='重新获取此配置的全部模组、前置和已启用的汉化')
     update=sub.add_parser('updates',help='检查当前 Profile 的模组和汉化更新')
     update.add_argument('-p','--profile',help='目标 Profile')
     update.add_argument('--s3-only',action='store_true',help='只查当前仓库，不查 Nexus 或 GitHub')
@@ -118,6 +125,22 @@ def run(argv=None):
     cli=parser()
     args=cli.parse_args(argv)
     cmd=args.cmd
+    if cmd=='nexus':
+        import nexus_credentials as nexus
+        if args.action=='set':
+            from getpass import getpass
+            if not sys.stdin.isatty():raise Problem('请在交互终端运行 sdv nexus set 或通过管理器设置密钥。')
+            key=nexus.checked(getpass('Nexus API Key（输入不显示） '))
+            print(nexus.verify(key,save=True).label())
+            print('已加密保存，FarmMods 和 sdv 共用。')
+        elif args.action=='verify':
+            print(nexus.verify().label())
+        else:
+            if args.action=='clear':
+                nexus.clear()
+                print('已清除本机保存的 Nexus 密钥。环境变量和旧版密钥文件不变。')
+            print('Nexus 密钥来源',nexus.source() or '未配置')
+        return
     if cmd=='migrate-portable':
         from portable_import import import_portable
         import_portable(args.source,HOME)
@@ -145,25 +168,26 @@ def run(argv=None):
     lib=m.lib
     if getattr(args,'default',False) or getattr(args,'vanilla',False):
         from game_directory import launch,scan,additions
+        game=m.game_path()
         if cmd=='launch':
             if args.allow_missing:cli.error('--allow-missing 仅适用于 Profile')
             launch(m,args.vanilla,args.dry_run)
-        elif cmd=='path':print(m.game/'Mods')
+        elif cmd=='path':print(game/'Mods')
         elif cmd=='list':
             if args.missing or args.all:cli.error('--default 仅列出游戏目录中的已安装组件')
-            items=scan(m.game)
-            print(m.game/'Mods',len(items),'个组件')
+            items=scan(game)
+            print(game/'Mods',len(items),'个组件')
             for uid,(_,data) in sorted(items.items()):
                 print(data.get('name',uid),data.get('version',''),data['uniqueid'],sep='  ')
         elif cmd=='plan':
-            inventory=scan(m.game)
+            inventory=scan(game)
             plan=additions(m,m.install_plan(lib.plan(args.mods,args.zh is not False),refresh=not args.offline),inventory)
             print('游戏默认目录 · 新增',len(plan.packages),'汉化包',len(plan.patches))
             for e in plan.files:print(token(e),e['name'],e['version'])
             for w in plan.warnings:print('提示',w)
         else:
             from cli_install import install
-            install(m,args,None,scan(m.game),dict(roots=[],chinese=True))
+            install(m,args,None,scan(game),dict(roots=[],chinese=True))
         return
     if cmd=='list':
         from cli_list import show_list
@@ -222,7 +246,10 @@ def run(argv=None):
         print(f'FarmMods {VERSION}', '安装版' if INSTALLED else '便携版 / 源码版')
         print('数据目录',m.home)
         print('Profile 目录',m.folder)
-        print('游戏目录',m.game,'SMAPI', (m.game/'StardewModdingAPI.exe').is_file())
+        if m.game is None:print('游戏目录 未自动找到，请检查游戏安装位置或设置 SDV_GAME。')
+        else:
+            source='SDV_GAME' if os.environ.get('SDV_GAME','').strip() else '自动检测'
+            print('游戏目录',m.game,'SMAPI',(m.game/'StardewModdingAPI.exe').is_file(),f'（{source}）')
         print(seven_status())
         print('索引',len(lib.rows),'个包，当前来源',m.cache.storage.label)
         print('本机原包归档',SEED if SEED.is_dir() else '未找到')
@@ -291,7 +318,11 @@ def run(argv=None):
     state=m.state(name)
     current=m.current(name)
     print('Profile',name)
-    if cmd=='install':
+    if cmd=='reinstall':
+        if bool(args.mods)==args.all:cli.error('请指定已安装的模组，或单独使用 --all 全部重装。')
+        m.reinstall(name,None if args.all else args.mods,expected=state['current'])
+        print('重新安装完成',m.release(name)/'Mods')
+    elif cmd=='install':
         from cli_install import install
         install(m,args,name,state['current'],current)
     elif cmd=='launch':

@@ -4,7 +4,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from manager import Problem, digest, is_link, locked, read, safe_name, write
+from manager import Problem, digest, io_path, is_link, locked, read, safe_name, write
 from profile_location import _inventory, _overlap, configured
 from repository import Storage
 
@@ -109,6 +109,7 @@ def _copy(entries, stage):
     if shutil.disk_usage(stage).free < size:
         raise Problem(f'导入所需空间不足，请至少留出 {size / 1024**3:.2f} GB。')
     for key, (src, info) in entries.items():
+        src = io_path(src)
         dest = stage / key
         if info is None:
             dest.mkdir(parents=True, exist_ok=True)
@@ -144,7 +145,7 @@ def import_portable(source: Path, home: Path) -> None:
         with guard:
             entries, rewrites = _plan(source, home)
             home.parent.mkdir(parents=True, exist_ok=True)
-            with tempfile.TemporaryDirectory(dir=home.parent, prefix='.farmmods-import-') as tmp:
+            with tempfile.TemporaryDirectory(dir=io_path(home.parent), prefix='.farmmods-import-') as tmp:
                 stage = Path(tmp) / 'data'
                 stage.mkdir()
                 _copy(entries, stage)

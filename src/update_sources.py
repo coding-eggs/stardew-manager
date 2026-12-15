@@ -1,7 +1,6 @@
 """Read-only index discovery and retrieval of a selected archive. No cloud uploads."""
 import json
 import http.client
-import os
 from pathlib import Path
 import re
 import tempfile
@@ -15,6 +14,7 @@ from app_version import VERSION
 from compatibility import version
 from versions import latest,load_history
 from manager import Problem, digest, read, relative
+from nexus_credentials import api_key
 
 MAX_INDEX=12*1024**2
 MAX_PACKAGE=3*1024**3
@@ -28,17 +28,6 @@ class RateLimited(Problem):
 
 class PermissionDenied(Problem):
     pass
-
-
-def api_key():
-    key=os.getenv('NEXUS_API_KEY','').strip()
-    if not key:
-        try:
-            path=Path(os.getenv('SDV_CREDENTIALS',Path.home()/'Desktop'/'Nexus'))
-            key=next(s.strip() for s in path.read_text(encoding='utf-8-sig').splitlines() if s.strip())
-        except (StopIteration,OSError,ValueError):pass
-    if not key:raise Problem('未配置 Nexus 密钥')
-    return key
 
 
 def allowed(url,domains):

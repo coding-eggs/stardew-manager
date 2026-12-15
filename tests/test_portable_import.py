@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from manager import Manager, Problem, locked, read, write
+from manager import Manager, Problem, io_path, locked, read, write
 from portable_import import import_portable
 
 
@@ -141,7 +141,7 @@ class PortableImportTests(unittest.TestCase):
         folder = self.local / 'profiles' / 'link'
         folder.mkdir(parents=True)
         original = Path.is_symlink
-        with patch.object(Path, 'is_symlink', lambda path: path == folder or original(path)):
+        with patch.object(Path, 'is_symlink', lambda path: path in (folder, io_path(folder)) or original(path)):
             with self.assertRaises(Problem):
                 import_portable(self.source, self.home)
         with locked(self.local), self.assertRaises(Problem):

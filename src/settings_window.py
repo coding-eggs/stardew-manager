@@ -91,8 +91,12 @@ class SettingsWindow(Modal):
         label(boot,'开机自启动',True).pack(anchor='w')
         label(boot,'登录 Windows 后自动打开管理器，不会启动游戏。').pack(anchor='w',pady=(px(4),0))
         if self.initial is None:self.switch.configure(state='disabled',cursor='arrow')
-        self.warehouse_btn=link(self.panel,'模组仓库与资源包  ›',self.warehouse)
-        self.warehouse_btn.pack(anchor='w',pady=(px(13),0))
+        links=tk.Frame(self.panel,bg=WHITE)
+        links.pack(fill='x',pady=(px(13),0))
+        self.warehouse_btn=link(links,'模组仓库与资源包  ›',self.warehouse)
+        self.warehouse_btn.pack(side='left')
+        self.nexus_btn=link(links,'Nexus 账号与 API Key  ›',self.nexus)
+        self.nexus_btn.pack(side='right')
         tk.Frame(self.panel,bg='#e0e8e1',height=max(1,px(1))).pack(fill='x',pady=px(15))
         release=tk.Frame(self.panel,bg=WHITE)
         release.pack(fill='x')
@@ -144,6 +148,15 @@ class SettingsWindow(Modal):
             self.close()
             self.ui.warehouse()
 
+    def nexus(self):
+        if self.saving:return
+        if not self.submit_btn.instate(['disabled']):
+            self.message('请先保存当前修改，再打开 Nexus 账号设置。')
+            return
+        from nexus_window import NexusAccount
+        self.close()
+        return NexusAccount(self.ui)
+
     def open_folder(self):
         try:os.startfile(self.ui.m.folder)
         except OSError as exc:self.message(str(exc))
@@ -180,7 +193,7 @@ class SettingsWindow(Modal):
 
     def enter(self,event):
         if event.widget in (self.switch,self.browse_btn,self.cancel_btn,self.reset_btn,self.open_btn,
-                            self.dismiss,self.warehouse_btn,self.release_btn):
+                            self.dismiss,self.warehouse_btn,self.nexus_btn,self.release_btn):
             event.widget.invoke()
         else:self.submit_btn.invoke()
         return 'break'
@@ -188,7 +201,8 @@ class SettingsWindow(Modal):
     def working(self,busy):
         self.saving=busy
         self.release_btn.configure(state='disabled' if busy or self.release_ticket is not None else 'normal')
-        for control in (self.dismiss,self.open_btn,self.browse_btn,self.reset_btn,self.cancel_btn,self.switch):
+        for control in (self.dismiss,self.open_btn,self.browse_btn,self.reset_btn,self.cancel_btn,self.switch,
+                        self.warehouse_btn,self.nexus_btn):
             control.configure(state='disabled' if busy or (control==self.switch and self.initial is None) else 'normal')
         if busy:self.submit_btn.configure(state='disabled',text='保存中…')
         else:self.changed()

@@ -45,6 +45,46 @@ class SettingsTests(unittest.TestCase):
         self.assertFalse(self.ui.busy)
         self.popup.assert_not_called()
 
+    @unittest.skipUnless(os.name=='nt','Requires Windows DPAPI')
+    def test_nexus_account_panel(self):
+        import nexus_credentials as nexus
+        def click(button):
+            button.invoke()
+            deadline=time.monotonic()+6
+            while self.ui.busy and time.monotonic()<deadline:
+                self.root.update()
+                time.sleep(.01)
+            self.assertFalse(self.ui.busy)
+        with patch.dict(os.environ,LOCALAPPDATA=str(self.m.home),NEXUS_API_KEY='',
+                        SDV_CREDENTIALS=str(self.m.home/'no-file')), \
+                patch('update_sources._metadata',return_value={'name':'Farmer','is_premium':False}) as api:
+            self.ui.settings_dialog().nexus_btn.invoke()
+            dialog=self.ui.profile_dialog
+            self.assertTrue(dialog.entry.cget('show'))
+            self.assertTrue(dialog.save_btn.instate(['disabled']))
+            dialog.key.set('placeholder-key')
+            click(dialog.verify_btn)
+            self.assertFalse(nexus.path().exists())
+            self.assertIn('普通账号',dialog.account.cget('text'))
+            click(dialog.save_btn)
+            self.assertEqual(dialog.key.get(),'')
+            self.assertEqual(nexus.api_key(),'placeholder-key')
+            dialog.back_btn.invoke()
+            self.ui.profile_dialog.nexus_btn.invoke()
+            dialog=self.ui.profile_dialog
+            self.assertFalse(dialog.key.get())
+            self.assertIn('加密',dialog.origin.cget('text'))
+            api.return_value={'name':'Farmer','is_premium':True}
+            click(dialog.verify_btn)
+            self.assertIn('Premium',dialog.account.cget('text'))
+            with patch('tkinter.messagebox.askyesno',side_effect=[False,True]):
+                click(dialog.clear_btn)
+                self.assertTrue(nexus.path().exists())
+                click(dialog.clear_btn)
+                self.assertFalse(nexus.path().exists())
+            dialog.close()
+            self.assertIsNone(self.ui.profile_dialog)
+
     def test_cancel_writes_nothing(self):
         dialog=self.ui.settings_dialog()
         self.assertEqual(Path(dialog.folder.get()),self.original)

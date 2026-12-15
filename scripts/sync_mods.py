@@ -11,6 +11,7 @@ if not getattr(sys, 'frozen', False):
 from app_version import VERSION
 from manager import Cache, Library, Problem, runtime_paths, token
 from member_sync import execute, scan, selection
+import nexus_credentials
 from presets import PRESETS
 
 
@@ -26,13 +27,12 @@ def default_home():
 
 
 def prompt_key():
-    key = os.environ.get('NEXUS_API_KEY', '').strip()
-    if not key:
-        if not sys.stdin.isatty():
-            raise Problem('非交互模式需要 NEXUS_API_KEY。')
-        print('在 Nexus 账号设置中的 API Access 获取自己的个人密钥。请勿分享密钥。')
-        key = getpass('粘贴 Nexus API Key 后回车（输入不显示，不保存） ').strip()
-    return key
+    if nexus_credentials.source():
+        return nexus_credentials.api_key()
+    if not sys.stdin.isatty():
+        raise Problem('请先在 FarmMods 设置中保存 Nexus 密钥，或配置 NEXUS_API_KEY。')
+    print('在 Nexus 账号设置中的 API Access 获取自己的个人密钥。请勿分享密钥。')
+    return getpass('粘贴 Nexus API Key 后回车（输入不显示，不保存） ').strip()
 
 
 def sync(home, cache, rows, *, jobs=3, dry_run=False, yes=False):

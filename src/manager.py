@@ -13,6 +13,7 @@ import tempfile
 import uuid
 import zipfile
 from dataclasses import dataclass, field
+from game_location import find_game, GAME_EXE, SMAPI_EXE, LIBRARY_GAME
 
 SRC = Path(__file__).resolve().parent
 
@@ -35,7 +36,6 @@ FROZEN = getattr(sys, 'frozen', False)
 BASE, HOME, INSTALLED = runtime_paths(Path(sys.executable) if FROZEN else None, os.environ)
 APP = SRC if FROZEN else BASE / 'resources'
 SEED = Path(os.environ.get('SDV_ARCHIVE', BASE.parent / 'temp' / 'sdv-personal-sync-20261214'))
-GAME = Path(os.environ.get('SDV_GAME', r'D:\SteamLibrary\steamapps\common\Stardew Valley'))
 PREFIX = 'stardewvalley/'
 PIN = 'cebedf61ad5ea396f5e8a47e04a5a90eebffce559aa45609d31220d033696f4e'
 LABEL = {'utility':'实用功能','expansion':'内容扩展','dependency':'前置框架','visual':'外观美化','optional':'可选地图与补丁'}
@@ -90,6 +90,18 @@ def relative(name):
 
 def is_link(p):
     return p.is_symlink() or bool(getattr(p.lstat(),'st_file_attributes',0)&0x400)
+
+# Older profiles used a full UUID. Only accept the two exact forms, including
+# when deciding whether a retired folder is eligible for cleanup.
+REVISION = re.compile(r'(?:[0-9a-f]{12}|[0-9a-f]{32})')
+
+def io_path(path):
+    """Use extended Windows paths for disk I/O only, never in state or SMAPI args."""
+    if os.name!='nt' or path is None:return path
+    raw=os.path.abspath(path)
+    if raw.startswith(('\\\\?\\','\\\\.\\')):return Path(raw)
+    if raw.startswith('\\\\'):return Path('\\\\?\\UNC\\'+raw[2:])
+    return Path('\\\\?\\'+raw)
 
 @contextlib.contextmanager
 def locked(home):
@@ -352,6 +364,7 @@ def seven_status():
 
 def unpack(archive,folder):
     """Only materialize regular files under a fresh staging directory."""
+    folder=io_path(folder)
     folder.mkdir(parents=True,exist_ok=False)
     size=0
     def path(name,n):
@@ -359,6 +372,9 @@ def unpack(archive,folder):
         rel=relative(name)
         if '__MACOSX' in rel.parts or rel.name.startswith('._') or rel.name=='.DS_Store':return None
         dst=folder/rel
+        if os.name=='nt' and (any(len(part.encode('utf-16-le'))>510 for part in rel.parts)
+                              or len(str(dst).encode('utf-16-le'))>=65534):
+            raise Problem('模组文件名或路径超过 Windows 文件系统限制，请检查原包或缩短安装目录。'+name[:160])
         size+=n
         if n<0 or size>3*1024**3:
             raise Problem('归档超限或含越界路径。')
@@ -400,6 +416,29 @@ def manifest(path):
         return {k.lower():v for k,v in json.loads(clean).items()}
     except (ValueError,AttributeError) as exc:
         raise Problem('无法解析模组清单 '+str(path)) from exc
+
+NORA_MAP = '[NPC] Nora the Herpetologist v.2.9.2 ESR/[CP] The Herpetologist/content.json'
+NORA_ORIGINAL = 'a0258ede282d7e64c48fb13af4763cd1c6994678b68fdcf1bb3d6c6e209c4b6d'
+
+def fix_nora_map(entry,folder,hashes=None):
+    """Use Nora's own locale key for both SVE and vanilla East Scarp map labels."""
+    if entry.get('modId')!=18176 or entry.get('fileId')!=155655:return False
+    path=folder/NORA_MAP
+    if not path.is_file() or is_link(path) or path.resolve()!=path.absolute():return False
+    raw=path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=NORA_ORIGINAL:return False
+    old=b'"Tori and Nora\'s House"'
+    if raw.count(old)!=3:return False
+    fixed=raw.replace(old,b'"{{i18n:MiniMap.House.Name}}"')
+    # Incremental staging may share a hard link with the active release.
+    tmp=path.with_name('.'+uuid.uuid4().hex+'.tmp')
+    try:
+        tmp.write_bytes(fixed)
+        os.replace(tmp,path)
+    finally:
+        tmp.unlink(missing_ok=True)
+    if hashes is not None:hashes[NORA_MAP]=hashlib.sha256(fixed).hexdigest()
+    return True
 
 def translation_inputs(z,source):
     from incremental import BRIDGE_PATCHES
@@ -449,17 +488,19 @@ def apply_translation(z,source,base,components,mods,outputs=None):
         count+=1
     return count
 
-def config_copy(previous,current):
+def config_copy(previous,current,*,require_paths=False):
     if not previous or not previous.exists():return
     from incremental import setting
     for old in previous.rglob('config.json'):
         if not setting(old.relative_to(previous)):continue
         dest=current/old.relative_to(previous)
-        if not old.is_file() or not dest.parent.is_dir():continue
-        if old.resolve()!=old or is_link(old):continue
+        if not old.is_file() or old.resolve()!=old or is_link(old) or not dest.parent.is_dir():
+            if require_paths:raise Problem('无法保留模组设置，已取消重装。请检查 '+str(old.relative_to(previous)))
+            continue
         if old.stat().st_size<=8*1024**2:
             if dest.exists():dest.unlink()
             shutil.copyfile(old,dest)
+        elif require_paths:raise Problem('模组设置文件过大，已取消重装。'+str(old.relative_to(previous)))
 
 def validate(mods,packages):
     detected={}
@@ -486,11 +527,11 @@ def validate(mods,packages):
     return sorted(detected)
 
 class Manager:
-    def __init__(self,home=HOME,game=GAME,seed=SEED,log=print,saves_root=None):
+    def __init__(self,home=HOME,game=None,seed=SEED,log=print,saves_root=None):
         from saves import SaveStore
         from profile_location import configured
         self.home=Path(home).resolve()
-        self.game=Path(game).resolve()
+        self.game=Path(game).resolve() if game is not None else find_game()
         self.cache=Cache(self.home,seed)
         from repository import catalog_library,extra_rows
         self.folder=configured(self.home)
@@ -499,6 +540,19 @@ class Manager:
         self.last_install=''
         self.settings=self.home/'selection.json'
         self.saves=SaveStore(self,saves_root)
+    def game_path(self):
+        if self.game is None:
+            raise Problem(f'未找到星露谷物语。已按盘符检查 {LIBRARY_GAME} 和 Steam 默认安装目录。\n'
+                          '如果游戏装在其他位置，请将 SDV_GAME 设为游戏文件夹，重新打开管理器。')
+        return self.game
+    def game_exe(self,vanilla=False):
+        game=self.game_path()
+        exe=game/(GAME_EXE if vanilla else SMAPI_EXE)
+        if not exe.is_file():
+            if not vanilla and (game/GAME_EXE).is_file():
+                raise Problem(f'已找到游戏，但未找到 SMAPI。请在此目录安装 SMAPI，或选择「原版游戏」。\n{game}\n缺少 {SMAPI_EXE}')
+            raise Problem(f'未找到 {exe}\n请核对游戏目录或检查 SDV_GAME 设置。')
+        return exe
     def set_profile_folder(self,folder):
         from profile_location import relocate
         relocate(self,folder)
@@ -525,7 +579,7 @@ class Manager:
         return read(path)
     def release(self,name,rev=None):
         rev=rev or self.state(name)['current']
-        if not re.fullmatch('[0-9a-f]{32}',rev):raise Problem('无效版本号。')
+        if not REVISION.fullmatch(rev):raise Problem('无效版本号。')
         path=self.profile(name)/'releases'/rev
         if path.resolve()!=path:raise Problem('版本目录异常。')
         return path
@@ -681,6 +735,47 @@ class Manager:
                     raise Problem('检查后仓库已切换，请重新检查更新。')
             return self._build(name,plan,offline,state,previous,confirmed,repository_plan=repository_plan)
 
+    def reinstall(self,name,requests,*,expected=None,storage=None):
+        """Rebuild installed packages from repository defaults. None explicitly means all."""
+        from repository import check_storage
+        from versions import choices,history_options,load_history
+        from incremental import owner
+        with locked(self.home):
+            check_storage(self)
+            if storage is not None and storage!=self.cache.storage:raise Problem('仓库已切换，请重新选择。')
+            state=self.state(name)
+            if expected and state['current']!=expected:raise Problem('配置已经变化，请先刷新。')
+            self.saves.check_idle(external=True)
+            saved=self.check_profile(name)
+            current=self.lib.plan(saved['roots'],saved['chinese']).pinned(saved.get('overrides'))
+            if not current.matches(saved):raise Problem('前置规则已变化，请先应用当前配置。')
+            installed=set(saved['packages'])
+            selected=installed if requests is None else {self.lib.resolve(s) for s in requests}
+            if not selected:raise Problem('没有可重新安装的模组。')
+            if selected-installed:
+                raise Problem('当前配置未安装这些模组：'+'、'.join(sorted(selected-installed)))
+            # Keep unrelated pins, including shared dependencies. A repair must
+            # fail on a catalog read error rather than use a stale local mirror.
+            history=load_history(self.cache,refresh=True)
+            pins=choices(history,self.lib.rows,saved)
+            defaults=choices(history,self.lib.rows)
+            force=selected.copy()
+            for z in current.patches:
+                target=token(self.lib.by_file[z['targetFileId']])
+                if target in selected or owner(self.lib,z) in selected:force.add(token(z))
+            for e in self.lib.rows:
+                key=token(e)
+                if key not in force:continue
+                history_options(history,e)  # Reject a history from a different catalog base.
+                pins.pop(key,None)
+                if key in defaults:pins[key]=defaults[key]
+            base=self.lib.plan(saved['roots'],saved['chinese'])
+            plan=self._compatible_plan(base,pins,set(saved['hashes']))
+            warnings=self.saves.warnings(name,{token(e) for e in plan.packages})
+            if warnings:raise Problem('存在未解决的存档兼容问题。\n'+'\n'.join(warnings))
+            previous=self.release(name,state['current'])/'Mods'
+            return self._build(name,plan,False,state,previous,action='reinstall',force=force)
+
     def install_version(self,name,key,version,*,sha256=None,expected=None,storage=None,offline=False):
         """Select one exact archive for this profile without publishing a new default."""
         from repository import check_storage
@@ -723,7 +818,7 @@ class Manager:
         # Publish by switching state.json only. Windows can lock freshly extracted DLLs.
         dest.mkdir()
         try:
-            with tempfile.TemporaryDirectory(dir=dest.parent,prefix='.patch-') as tmp:
+            with tempfile.TemporaryDirectory(dir=io_path(dest.parent),prefix='.patch-') as tmp:
                 yield Path(tmp)
         except (Exception,KeyboardInterrupt):
             self._discard_stage(dest)
@@ -732,7 +827,7 @@ class Manager:
     def _discard_stage(self,dest):
         resolved=dest.resolve()
         if resolved==dest and resolved.is_relative_to(self.folder) and dest.is_dir() and not is_link(dest):
-            shutil.rmtree(resolved,ignore_errors=True)
+            shutil.rmtree(io_path(resolved),ignore_errors=True)
 
     def _restore_plan(self,saved):
         plan=self.lib.plan(saved['roots'],saved['chinese']).pinned(saved.get('overrides'))
@@ -750,7 +845,7 @@ class Manager:
             if self.state(name)['current']!=current or not (live/'Mods').is_dir() or not (live/'profile.json').is_file():
                 raise Problem('活动版本已变化或不完整。')
             for entry in live.parent.iterdir():
-                if entry.name==current or not re.fullmatch('[0-9a-f]{32}',entry.name):continue
+                if entry.name==current or not REVISION.fullmatch(entry.name):continue
                 mods=entry/'Mods'
                 if not mods.is_dir():continue
                 try:
@@ -761,7 +856,7 @@ class Manager:
                     self._restore_plan(read(metadata))
                     if self.state(name)['current']!=current:raise Problem('活动版本已变化。')
                     # Remove only the retired, manager-owned payload, never the manifest or siblings.
-                    shutil.rmtree(mods)
+                    shutil.rmtree(io_path(mods))
                     removed+=1
                 except (OSError,Problem,ValueError,KeyError,TypeError,AttributeError) as exc:
                     self.log('跳过历史目录 '+entry.name[:8]+'，'+str(exc))
@@ -775,13 +870,21 @@ class Manager:
             self.saves.check_idle(external=True)
             return self._prune_history(name,self.state(name)['current'])
 
-    def _build(self,name,plan,offline,state=None,previous=None,confirmed=None,*,action='apply',restore=None,repository_plan=False):
+    def _build(self,name,plan,offline,state=None,previous=None,confirmed=None,*,action='apply',restore=None,repository_plan=False,force=frozenset()):
         from saves import deploy
         from incremental import Deployment,replay_translation
-        live=self.release(name,state['current'])/'Mods' if state else previous
+        previous=io_path(previous)
+        live=io_path(self.release(name,state['current'])/'Mods') if state else previous
         saved=read(live.parent/'profile.json') if live else None
         if saved:self._check_bases(saved)
         delta=Deployment(self.lib,plan,live,saved,rollback=restore is not None,clone=state is None)
+        cache=self.cache
+        if force:
+            # A reinstall must use the selected repository, never a developer
+            # seed or a Nexus fallback. Keep the same authenticated S3 client.
+            from copy import copy
+            cache=copy(self.cache)
+            cache.seed=None
         taken=set()
         for entry in plan.packages:
             if entry.get('unavailable') and token(entry) not in (saved or {}).get('packages',{}):
@@ -795,12 +898,16 @@ class Manager:
         profile=self.profile(name)
         # Reuse a manifest-only revision on rollback. Never overwrite a legacy installation.
         reuse=restore is not None and not (self.release(name,state['previous'])/'Mods').exists()
-        rev=state['previous'] if reuse else uuid.uuid4().hex
-        dest=self.release(name,rev)
+        # Short IDs leave room for nested content packs. Keep the original
+        # directory on rollback so old installations and save links still work.
+        while True:
+            rev=state['previous'] if reuse else uuid.uuid4().hex[:12]
+            dest=self.release(name,rev)
+            if reuse or not os.path.lexists(dest):break
         dest.parent.mkdir(parents=True,exist_ok=True)
         warnings=plan.warnings.copy()
-        mods=dest/'Mods'
-        created=mods if reuse else dest
+        mods=io_path(dest/'Mods')
+        created=dest/'Mods' if reuse else dest
         with self._stage(created) as folder:
             def extract(entry,target):
                 key=token(entry)
@@ -812,7 +919,7 @@ class Manager:
                     return
                 acquired=False
                 try:
-                    with self.cache.archive(entry,offline,allow_upstream=restore is None and not repository_plan) as (archive,origin):
+                    with cache.archive(entry,offline,allow_upstream=not force and restore is None and not repository_plan) as (archive,origin):
                         acquired=True
                         self.log(f'{origin}  {entry["name"]}')
                         unpack(archive,target)
@@ -828,14 +935,16 @@ class Manager:
             components={}
             for e in plan.packages:
                 k=token(e)
-                if delta.reuse(e,mods/k):
+                if k not in force and delta.reuse(e,mods/k):
                     self.log('复用  '+self.lib.info[k][0])
                 else:
                     self.log('解包  '+self.lib.info[k][0])
                     extract(e,mods/k)
                     delta.record_package(e,mods/k)
+                fix_nora_map(e,mods/k,delta.packages[k]['files'])
                 components[k]=[m.parent for m in (mods/k).rglob('manifest.json')]
             for foldername in ('SaveBackup','ConsoleCommands'):
+                if self.game is None:break
                 src=self.game/'Mods'/foldername
                 if not (src/'manifest.json').is_file():continue
                 m=manifest(src/'manifest.json')
@@ -846,13 +955,13 @@ class Manager:
                     shutil.copyfile(src/fn,target/fn)
             applied=[]
             for z in plan.patches:
-                if token(z) in delta.carried:
+                if token(z) in delta.carried and token(z) not in force:
                     applied.append(z['fileId'])
                     continue
                 e=self.lib.by_file[z['targetFileId']]
                 k=token(e)
                 src=Path(folder)/token(z)
-                if token(z) in sources or not replay_translation(delta.index,live,z,src):extract(z,src)
+                if token(z) in force or token(z) in sources or not replay_translation(delta.index,live,z,src):extract(z,src)
                 outputs=[]
                 n=apply_translation(z,src,mods/k,components[k],mods,outputs)
                 if n:
@@ -860,10 +969,10 @@ class Manager:
                     delta.record_translation(z,src,mods,outputs)
                 else:warnings.append(z['name']+' 无法安全定位语言文件，已跳过。')
             delta.finish(mods)
-            config_copy(previous,mods)
+            config_copy(previous,mods,require_paths=action=='reinstall')
             deploy(mods)
             ids=validate(mods,plan.packages)
-            if action=='version' or plan.overrides or any(e.get('custom') for e in plan.packages):
+            if action in ('version','reinstall') or plan.overrides or any(e.get('custom') for e in plan.packages):
                 from compatibility import Runtime,components as inspect_mods
                 runtime=Runtime(self.game)
                 if not runtime.game or not runtime.api:raise Problem('无法验证当前游戏或 SMAPI 版本，更新未应用。')
@@ -937,11 +1046,10 @@ class Manager:
             saved=self.check_profile(name)
             try:
                 from incremental import verify_launch
-                verify_launch(path,saved,self.lib)
+                verify_launch(io_path(path),saved,self.lib)
             except (Problem,OSError,ValueError,KeyError,TypeError,AttributeError) as exc:
                 raise IncompleteInstall('当前模组目录不完整，已停止启动。请先修复此配置。'+str(exc)) from exc
-            exe=self.game/'StardewModdingAPI.exe'
-            if not exe.is_file():raise Problem('未找到 SMAPI，请核对 SDV_GAME 指向的游戏目录。')
+            exe=self.game_exe()
             args=[str(exe),'--mods-path',str(path)]
             self.log(subprocess.list2cmdline(args))
             warnings=self.saves.warnings(name,saved['packages'])

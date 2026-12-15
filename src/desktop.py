@@ -217,6 +217,7 @@ class Window:
         foot.pack(fill='x',side='bottom',pady=(px(10),px(0)))
         self.apply_btn=self.button(foot,'应用更改',self.apply,True,side='right')
         self.undo_btn=self.button(foot,'撤销选择',lambda:self.load(self.active),side='right',padx=px(7))
+        self.reinstall_all_btn=self.button(foot,'全部重装',lambda:self.reinstall(True),side='right')
         self.progress=ttk.Progressbar(foot,mode='indeterminate',length=px(80))
         self.status_label=ttk.Label(foot,textvariable=self.status,foreground=GREEN,anchor='w')
         self.status_label.pack(fill='x',expand=True,side='left')
@@ -235,7 +236,10 @@ class Window:
         self.history_btn.pack(side='right')
         self.version_label.pack(side='left',fill='x',expand=True)
         self.buttons.append(self.history_btn)
-        self.toggle_btn=self.button(right,'加入配置',self.toggle,True,side='bottom',fill='x',pady=(px(6),px(0)))
+        actions=ttk.Frame(right)
+        actions.pack(side='bottom',fill='x',pady=(px(6),px(0)))
+        self.toggle_btn=self.button(actions,'加入配置',self.toggle,True,side='right',fill='x',expand=True)
+        self.reinstall_btn=self.button(actions,'重新安装',self.reinstall,side='left',fill='x',expand=True)
         links=ttk.Frame(right)
         links.pack(side='bottom',fill='x')
         self.button(links,'原下载页 ↗',self.original,side='left',fill='x',expand=True)
@@ -304,6 +308,7 @@ class Window:
             self.main.pack_forget()
             self.apply_btn.pack_forget()
             self.undo_btn.pack_forget()
+            self.reinstall_all_btn.pack_forget()
             self.game_view.pack(fill='both',expand=True)
             self.game_view.render()
         else:
@@ -312,6 +317,8 @@ class Window:
             if not self.apply_btn.winfo_manager():
                 self.apply_btn.pack(side='right',before=self.status_label)
                 self.undo_btn.pack(side='right',padx=self.px(7),after=self.apply_btn)
+                self.reinstall_all_btn.pack(side='right',after=self.undo_btn)
+            self.reinstall_all_btn.configure(state='normal' if self.saved['packages'] and not self.busy and not self.dirty() else 'disabled')
 
     def dirty(self):
         return not self.plan.matches(self.saved)
@@ -400,9 +407,10 @@ class Window:
         previous=(self.active,self.rev,self.saved,self.selected,self.zh.get(),self.current_key)
         try:
             if new in (DEFAULT,VANILLA):
+                game=self.m.game_path()
                 if new==DEFAULT:
                     from game_directory import scan
-                    self.inventory=scan(self.m.game)
+                    self.inventory=scan(game)
                     self.versions_default=self.m.version_choices(self.lib.rows)
                 self.mode=new
                 self.selected=list(self.saved['roots'])
@@ -537,7 +545,7 @@ class Window:
                 tech=[token(x) for x in p.packages if token(x) in self.rules.hidden]
                 line(('▼' if self.show_deps else '▶')+f'  技术依赖（{len(tech)+1}）','deps')
                 if self.show_deps:
-                    line('SMAPI 已由游戏提供' if (self.m.game/'StardewModdingAPI.exe').exists() else '游戏目录未找到 SMAPI','sub')
+                    line('SMAPI 已由游戏提供' if self.m.game and (self.m.game/'StardewModdingAPI.exe').is_file() else '游戏目录未找到 SMAPI','sub')
                     for dep in tech:line(self.lib.info[dep][0]+' · '+self.lib.items[dep]['name'],'sub')
                 patches=[x for x in p.patches if x['targetFileId']==e.get('fileId') and token(x) in self.stock]
                 if patches:line('自动安装可合并 '+str(len(patches))+' 个汉化包。')
@@ -565,6 +573,10 @@ class Window:
         if sel and sel[0].startswith('group:'):action='展开或折叠分组'
         disabled=self.busy or not k or k in NO_INSTALL or bool(self.lib.items[k].get('missing')) or (clear and not self.tree.clear_rows[sel[0]])
         self.toggle_btn.configure(text=action,state='disabled' if disabled else 'normal')
+        if k and sel[0]==k and k in self.saved['packages']:
+            self.reinstall_btn.pack(side='left',fill='x',expand=True,padx=(0,self.px(5)))
+            self.reinstall_btn.configure(state='disabled' if self.busy or self.dirty() else 'normal')
+        else:self.reinstall_btn.pack_forget()
 
     def toggle_deps(self,_=None):
         scroll=self.detail.yview()[0]
@@ -809,6 +821,25 @@ class Window:
             if self.saved['warnings']:
                 messagebox.showinfo('已应用，注意汉化与兼容性','\n'.join(dict.fromkeys(self.saved['warnings']))[:1200])
         self.work(lambda:self.m.apply(name,plan,expected=rev),finish)
+
+    def reinstall(self,all_mods=False):
+        if self.mode or self.busy or self.profile_dialog or self.dirty():return
+        name,rev,storage=self.active,self.rev,self.m.cache.storage
+        key=self.current_key
+        if not self.saved['packages'] or (not all_mods and key not in self.saved['packages']):return
+        targets=None if all_mods else [key]
+        title='全部重装' if all_mods else '重新安装'
+        subject=f'全部 {len(self.saved["packages"])} 个模组（含前置）' if all_mods else f'「{self.lib.info[key][0]}」'
+        message=(f'从{storage.label}重新安装「{name}」中的{subject}？\n\n'
+                 '使用仓库默认版本，替换所选范围内手动指定的版本。'
+                 '已启用的配套汉化也会重新获取。\n\n'
+                 '保留模组设置和存档关联。完成后可回滚到本次操作前的版本。')
+        if not messagebox.askokcancel(title,message,parent=self.root):return
+        def finish():
+            self.load(name)
+            self.status.set(f'已重新安装{subject} · {self.m.last_install}。')
+        self.work(lambda:self.m.reinstall(name,targets,expected=rev,storage=storage),finish)
+        self.status.set(f'正在从{storage.label}重新安装{subject}…')
 
     def rollback(self):
         from manager import read

@@ -16,6 +16,37 @@ class Profiles(unittest.TestCase):
         self.m.create('甲')
         self.lib=self.m.lib
 
+    def test_nora_world_map_modes_and_incremental_upgrade(self):
+        import incremental
+        plan=self.lib.plan(['18176'])
+        if not all((sd.SEED/e['key']).is_file() for e in plan.files):
+            self.skipTest('requires the local East Scarp and Nora archives')
+        def check_labels(profile):
+            mods=self.m.release(profile)/'Mods'
+            path=mods/'18176'/sd.NORA_MAP
+            houses={c['LogName']:c['Entries']['NoraandToriHouse']
+                    for c in sd.manifest(path)['changes'] if c.get('Target')=='Data/WorldMap'
+                    and 'NoraandToriHouse' in c.get('Entries',{})}
+            self.assertEqual(set(houses),{'NO SVE','YES SVE'})
+            for house in houses.values():
+                self.assertEqual(house['Tooltips'][0]['Text'],'{{i18n:MiniMap.House.Name}}')
+                self.assertEqual(house['WorldPositions'][0]['ScrollText'],'{{i18n:MiniMap.House.Name}}')
+            self.assertEqual(sd.manifest(path.parent/'i18n/zh.json')['minimap.house.name'],'多莉和诺拉的房子')
+            index=sd.read(mods/incremental.INDEX)
+            self.assertEqual(index['packages']['18176']['files'][sd.NORA_MAP],sd.digest(path))
+        self.m.apply('甲',plan,offline=True)
+        check_labels('甲')
+        with patch.object(sd,'fix_nora_map',return_value=False):
+            self.m.create('乙')
+            self.m.apply('乙',plan,offline=True)
+        before=self.m.release('乙')/'Mods/18176'/sd.NORA_MAP
+        self.assertEqual(sd.digest(before),sd.NORA_ORIGINAL)
+        with patch.object(sd,'unpack',side_effect=AssertionError('unexpected archive access')):
+            self.m.apply('乙',plan,offline=True)
+            check_labels('乙')
+            self.m.apply('乙',plan,offline=True)
+            check_labels('乙')
+
     def test_direct_repository_and_isolation(self):
         self.m.create('乙')
         plan=self.lib.plan(['speed'])
@@ -104,7 +135,7 @@ class Profiles(unittest.TestCase):
         first=m.release('甲')
         remove=sd.shutil.rmtree
         def simulate_lock(target,*args,**kwargs):
-            if Path(target)==first/'Mods':raise PermissionError('in use')
+            if Path(target)==sd.io_path(first/'Mods'):raise PermissionError('in use')
             return remove(target,*args,**kwargs)
         with patch.object(sd.shutil,'rmtree',side_effect=simulate_lock):
             m.apply('甲',self.lib.plan(['speed'],False),offline=True)
@@ -114,6 +145,37 @@ class Profiles(unittest.TestCase):
         self.assertFalse((first/'Mods').exists())
         self.assertTrue((first/'profile.json').is_file())
         self.assertEqual(list(first.parent.glob('*/Mods')),[m.release('甲')/'Mods'])
+
+    def test_legacy_revision_rebuild_and_long_files(self):
+        m=self.m
+        entry=self.lib.items['29995']
+        archive=m.cache.seed/sd.relative(entry['key']) if m.cache.seed else None
+        if not archive or not archive.is_file():self.skipTest('needs the local 29995 archive')
+        m.set_profile_folder(Path(self.temp.name)/('nested-profiles-'+'x'*42))
+        m.create('allfarm')
+        plan=self.lib.plan(['29995'])
+        m.apply('allfarm',plan,offline=True)
+        active=m.release('allfarm')
+        self.assertEqual(len(active.name),12)
+        with zipfile.ZipFile(archive) as z:
+            filename=next(k for k in z.namelist() if k.endswith('NinTheCactus/fall_Otter.Cambria.png'))
+            expected=z.read(filename)
+        portrait=Path('Mods/29995')/filename
+        self.assertGreaterEqual(len(str(active/portrait)),260)
+        self.assertEqual(sd.io_path(active/portrait).read_bytes(),expected)
+        # Simulate a pre-upgrade installation, then reuse it and roll back to
+        # the old manifest after its payload has been pruned.
+        legacy=active.with_name('d60b2209db84425f956cf75eee365bdb')
+        active.rename(legacy)
+        state=m.state('allfarm')
+        sd.write(m.profile('allfarm')/'state.json',dict(state,current=legacy.name))
+        m.apply('allfarm',self.lib.plan(['29995','541']),offline=True)
+        self.assertFalse((legacy/'Mods').exists())
+        self.assertEqual(sd.io_path(m.release('allfarm')/portrait).read_bytes(),expected)
+        m.rollback('allfarm')
+        self.assertEqual(m.release('allfarm'),legacy)
+        self.assertEqual(sd.io_path(legacy/portrait).read_bytes(),expected)
+        self.assertNotIn('\\\\?\\',str(m.release('allfarm')))
 
     def test_corrupt_download_never_applied(self):
         plan=self.lib.plan(['speed'])

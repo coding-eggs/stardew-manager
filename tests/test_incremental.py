@@ -242,6 +242,74 @@ class IncrementalInstall(unittest.TestCase):
         self.assertEqual(self.m.current('A')['translations'], [patch_id])
         self.assertEqual((self.mods()/FIRST/'Test/i18n/zh.json').read_text(), '{"title":"translated"}')
 
+    def test_reinstall_refetches_only_selected_base_and_even_unchanged_translation(self):
+        self.add_translation(STANDALONE)
+        self.apply(FIRST, STANDALONE, chinese=True)
+        self.m.create('B', 'A')
+        self.s3.downloads.clear()
+        before = self.m.state('A')['current']
+        other = self.m.state('B')
+        cfg = Path(STANDALONE)/'Test/config.json'
+        (self.mods()/cfg).write_text('{"speed":42}')
+        self.m.reinstall('A', [STANDALONE], expected=before)
+        self.downloaded(STANDALONE, 'zh')
+        self.assertEqual(self.m.state('A')['previous'], before)
+        self.assertEqual((self.mods()/cfg).read_text(), '{"speed":42}')
+        self.assertEqual(self.m.state('B'), other)
+        self.assertEqual((self.m.release('B')/'Mods'/cfg).read_text(), '{"speed":1,"enabled":true}')
+        self.assertEqual((self.mods()/STANDALONE/'Test/i18n/zh.json').read_text(), '{"title":"translated"}')
+        with self.assertRaises(Problem):
+            self.m.reinstall('A', [STANDALONE], expected=before)
+        self.downloaded()
+
+    def test_reinstall_selects_repository_default_for_pinned_mod_and_can_rollback(self):
+        self.apply(FIRST, SECOND)
+        self.s3.downloads.clear()
+        report, new = self.prepare_first_update()
+        apply_report(self.m, report)
+        self.m.install_version('A', FIRST, '1.0')
+        self.s3.downloads.clear()
+        self.m.reinstall('A', [SECOND])
+        self.downloaded(SECOND)
+        self.assertEqual(self.m.current('A')['packages'][FIRST], '1.0')
+        writes = self.s3.writes.copy()
+        self.m.reinstall('A', [FIRST])
+        self.assertEqual(self.s3.downloads, [PREFIX+new['key']])
+        self.assertEqual(self.m.current('A')['packages'][FIRST], '2.0')
+        self.assertEqual(self.s3.writes, writes)
+        self.m.rollback('A')
+        self.assertEqual(self.m.current('A')['packages'][FIRST], '1.0')
+
+    def test_reinstall_all_cli_rebuilds_dependencies_and_honors_disabled_chinese(self):
+        import sdv
+        self.add_translation()
+        self.apply(FIRST, SECOND)
+        self.s3.downloads.clear()
+        with patch('sdv.Manager', return_value=self.m), patch('builtins.print'):
+            sdv.run(['reinstall', FIRST, SECOND, '-p', 'A'])
+            self.downloaded(FIRST, SECOND)
+            sdv.run(['reinstall', '--all', '-p', 'A'])
+            self.downloaded(FRAMEWORK, FIRST, SECOND)
+            for args in ([], [FIRST, '--all']):
+                with self.assertRaises(SystemExit), patch('sys.stderr', io.StringIO()):
+                    sdv.run(['reinstall', *args])
+        self.assertEqual(self.m.current('A')['translations'], [])
+        self.downloaded()
+
+    def test_reinstall_rejects_uninstalled_or_missing_without_changing_active_release(self):
+        self.apply(FIRST)
+        state = self.m.state('A')
+        self.s3.downloads.clear()
+        for keys in ([], [FIRST, STANDALONE]):
+            with self.assertRaises(Problem):
+                self.m.reinstall('A', keys)
+        self.downloaded()
+        del self.s3.objects[PREFIX+self.rows[FIRST]['key']]
+        with self.assertRaises(Problem):
+            self.m.reinstall('A', [FIRST])
+        self.assertEqual(self.m.state('A'), state)
+        self.assertTrue((self.mods()/FIRST/'Test/Test.dll').exists())
+
     def test_enabling_then_disabling_additive_translation_fetches_only_the_patch_once(self):
         patch_id = self.add_translation()
         self.apply(FIRST)

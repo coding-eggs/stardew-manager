@@ -10,7 +10,8 @@ from manager import APP, Problem, locked
 from packs import _has_base
 from repository import Storage, put_archive
 import translation_delta
-from update_sources import VALIDATE, PermissionDenied, RateLimited, fetch_upstream, request
+import nexus_credentials
+from update_sources import PermissionDenied, RateLimited, fetch_upstream, request
 
 BUNDLE = APP / 'private-zh.zip'
 
@@ -33,15 +34,8 @@ def selection(lib, preset=None, *, complete=True):
 
 
 def membership(key):
-    if not key or not key.isascii() or not key.isprintable() or ' ' in key:
-        raise Problem('请填写 Nexus API Key，或配置 NEXUS_API_KEY。')
-    try:
-        account = request(VALIDATE, ('api.nexusmods.com',), key=key)
-    except Problem:
-        raise
-    except Exception:
-        raise Problem('无法核对会员状态，请检查网络或密钥。') from None
-    if not isinstance(account, dict) or account.get('is_premium') is not True:
+    key = nexus_credentials.checked(key) if key else nexus_credentials.api_key()
+    if not nexus_credentials.validate(key, fetch=request).premium:
         raise Problem('未确认当前账号具有 Nexus Premium 权限，已停止。')
     return key
 

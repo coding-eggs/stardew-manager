@@ -264,6 +264,10 @@ end;
 
 procedure InitializeWizard;
 begin
+  { TNewCheckListBox right-aligns the theme glyph in its check column.
+    Leave enough room for a 200% glyph even when the cached width was 100%. }
+  WizardForm.TasksList.Offset := ScaleX(12);
+  WizardForm.RunList.Offset := ScaleX(12);
   ImportPage := CreateInputDirPage(wpSelectTasks, '从便携版导入', '选择旧版 FarmMods 文件夹',
     '请选择包含 local 文件夹的便携版根目录。导入前请退出游戏和旧版管理器。' +
     '仓库较大时，请预留足够空间并耐心等待。', False, '');

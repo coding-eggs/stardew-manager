@@ -7,15 +7,13 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from compatibility import Runtime, components
-from manager import (CONFLICTS, Problem, apply_translation, is_link, locked,
+from manager import (CONFLICTS, Problem, apply_translation, fix_nora_map, io_path, is_link, locked,
                      manifest, relative, token, unpack)
 from repository import check_storage
 
 
 def launch(m, vanilla=False, dry=False):
-    exe = m.game / ('Stardew Valley.exe' if vanilla else 'StardewModdingAPI.exe')
-    if not exe.is_file():
-        raise Problem(f'找不到 {exe}，请核对 SDV_GAME。')
+    exe = m.game_exe(vanilla)
     args = [str(exe)]
     m.log(subprocess.list2cmdline(args))
     m.log('使用游戏原有存档，不按 Profile 筛选。请勿在缺少必要模组时覆盖旧存档。')
@@ -31,7 +29,7 @@ def launch(m, vanilla=False, dry=False):
 
 def scan(game):
     """Read enabled components, stopping at each mod root as SMAPI does."""
-    root = game / 'Mods'
+    root = io_path(game / 'Mods')
     found = {}
     if not os.path.lexists(root):
         return found
@@ -60,7 +58,7 @@ def scan(game):
         uid = str(data.get('uniqueid') or '').strip().casefold()
         if not uid or uid in found:
             raise Problem(f'组件 ID 缺失或重复 {uid}，请检查 {path}')
-        found[uid] = (path, data)
+        found[uid] = (game / 'Mods' / path.relative_to(root), data)
     return found
 
 
@@ -83,7 +81,7 @@ def additions(m, plan, inventory):
             for uid in overlap:
                 path, data = inventory[uid]
                 dll = data.get('entrydll')
-                if dll and not (path / relative(dll)).is_file():
+                if dll and not io_path(path / relative(dll)).is_file():
                     raise Problem('已有组件缺少文件，请先修复 ' + uid)
             m.log('沿用游戏目录已有模组  ' + e['name'])
             continue
@@ -109,8 +107,7 @@ def check_snapshot(m, inventory):
 def install(m, plan, inventory, offline=False):
     if not plan.packages:
         return None
-    if not (m.game / 'StardewModdingAPI.exe').is_file():
-        raise Problem('游戏目录未找到 SMAPI，请先安装 SMAPI 或检查 SDV_GAME。')
+    m.game_exe()
     m.saves.check_idle(external=True)
     check_storage(m)
     check_snapshot(m, inventory)
@@ -123,11 +120,12 @@ def install(m, plan, inventory, offline=False):
 
     # Stage on the same volume but outside SMAPI's search path. Only publish
     # the newly extracted batch, with a single rename after all checks pass.
-    with TemporaryDirectory(dir=m.game, prefix='.farmmods-') as folder:
+    with TemporaryDirectory(dir=io_path(m.game), prefix='.farmmods-') as folder:
         stage = Path(folder) / 'batch'
         stage.mkdir()
         for e in plan.packages:
             extract(e, stage / token(e))
+            fix_nora_map(e, stage / token(e))
         staged_keys = {token(e) for e in plan.packages}
         for z in plan.patches:
             src = Path(folder) / token(z)

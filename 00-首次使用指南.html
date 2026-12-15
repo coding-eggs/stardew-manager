@@ -92,10 +92,10 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <li>确认游戏文件夹里有 <code>StardewModdingAPI.exe</code>。FarmMods 已内置 7-Zip，安装 ZIP、RAR 或 7z 模组时无需另装解压软件。</li>
 </ol>
 
-<h3><span class="step">3</span>核对游戏路径，再打开管理器</h3>
-<p>先看下面的默认路径和你的游戏安装目录是否相同。</p>
-<code class="path">D:\SteamLibrary\steamapps\common\Stardew Valley</code>
-<p><b>路径相同</b>，直接双击 <code>FarmMods.exe</code>。<b>路径不同</b>，先在 Windows 开始菜单搜索「编辑帐户的环境变量」。在用户变量里新建 <code>SDV_GAME</code>，值填上一步找到的游戏文件夹完整路径，已有该变量就编辑。保存后重新打开管理器。</p>
+<h3><span class="step">3</span>打开管理器，自动查找游戏</h3>
+<p>双击 <code>FarmMods.exe</code>。管理器会按 A 到 Z 的顺序检查已有盘符，找到第一份游戏就停止。若各盘都未找到，还会检查 Steam 在 Program Files (x86) 下的默认游戏库。</p>
+<code class="path">盘符:\SteamLibrary\steamapps\common\Stardew Valley</code>
+<p>用 <code>sdv doctor</code> 可查看检测结果。<b>找不到游戏或想指定另一份游戏时</b>，在 Windows 开始菜单搜索「编辑帐户的环境变量」，新建或编辑用户变量 <code>SDV_GAME</code>，填入游戏文件夹完整路径。保存后重新打开管理器和终端。手动设置优先，删除此变量可恢复自动查找。</p>
 <p class="sub">例如游戏装在 E 盘的 Games 文件夹内，就填 <code>E:\Games\Stardew Valley</code>。路径不含引号、程序名或 <code>\Mods</code>。「设置」里的 Profile 位置只管配置的存放位置。</p>
 
 <h3>接下来，选一条适合你的路线</h3>
@@ -113,7 +113,8 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <h2>把模组放进仓库</h2>
 <p class="lead">仓库保存可用的安装包。Profile 是你这次想一起玩的模组组合。首次打开时，当前 Profile 叫「默认」，里面还没选模组。</p>
 <div class="box"><b>直接启动游戏</b>　在「启动方式」选择「游戏默认目录 · Mods」可用 SMAPI 加载原有模组，也能从仓库添加模组。选择「原版游戏 · 无模组」会跳过 SMAPI。命令分别为 <code>sdv launch --default</code> 和 <code>sdv launch --vanilla</code>。两者均不筛选存档，缺少必要模组时请勿覆盖旧档。「默认」仍是独立 Profile。</div>
-<div class="box warn"><b>第一次打开列表为空？</b> 列表只显示已入库的模组。Nexus Premium 用户可点「本地仓库」→「会员同步…」，选全部或单个预设，输入个人 API Key 后点「开始同步」。勾选「自动补全中文翻译」可在下载后生成配套汉化，保留仓库原包。</div>
+<div class="box warn"><b>第一次打开列表为空？</b> 列表只显示已入库的模组。Nexus Premium 用户可点「本地仓库」→「会员同步…」，选全部或单个预设，再点「开始同步」。勾选「自动补全中文翻译」可在下载后生成配套汉化，保留仓库原包。</div>
+<p><b>Nexus 账号</b>　打开「设置 → Nexus 账号与 API Key」，输入个人密钥后点「验证并保存」。当前 Windows 用户的安装版、便携版和命令行共用加密保存的密钥。会员同步时留空即可使用，手动输入仅本次生效。用 <code>sdv nexus status</code> 查看来源，<code>sdv nexus verify</code> 在线验证账号。清除已存密钥后仍会读取环境变量或旧版密钥文件。</p>
 
 <section class="route" id="pack">
 <h3><span class="step">A</span>收到 .fmpack 资源包</h3>
@@ -194,6 +195,8 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <dd>旧档首次使用时通常尚未分配。退出游戏，点「存档管理」，确认选中游戏目录里的完整存档。若只看到 Steam 缓存，先切换到原账号并等同步完成，再点「刷新」。原档通常位于 <code>%APPDATA%\StardewValley\Saves</code>。</dd></div>
 <div><dt>汉化不完整，或者提示版本不兼容</dt>
 <dd>查看模组详情里的「汉化来源」。自动汉化只合并可识别的资源，手动汉化需另按作者说明处理。遇到锁版提示，可在「历史版本」选兼容初版，或保留现有语言方案。纯贴图和独立汉化请勿作为新模组导入。</dd></div>
+<div><dt>已有配置怎么用仓库里的新版汉化？</dt>
+<dd>退出游戏，选中目标 Profile，先应用或撤销待处理的选择。选中已安装模组，在详情下方点「重新安装」。要重装整个配置和前置，点窗口底部的「全部重装」。重装会按仓库默认版本重新获取模组和已启用的汉化，替换手动指定的版本，保留个人设置和存档关联。命令行可用 <code>sdv reinstall 12369</code> 或 <code>sdv reinstall --all</code>。</dd></div>
 <div><dt>模组更新和回滚会影响什么？</dt>
 <dd>「模组更新」可自动检查并准备更新，等你确认后才应用到当前配置并同步仓库。回滚需要仓库中仍有对应旧包，模组设置会恢复默认值，农场进度保持不变。可在「存档管理」→「备份目录」找备份。</dd></div>
 </dl>
