@@ -199,6 +199,8 @@ dl.rows{margin-top:7px}.rows div{display:grid;grid-template-columns:156px 1fr;pa
 <dd>退出游戏，选中目标 Profile，先应用或撤销待处理的选择。选中已安装模组，在详情下方点「重新安装」。要重装整个配置和前置，点窗口底部的「全部重装」。重装会按仓库默认版本重新获取模组和已启用的汉化，替换手动指定的版本，保留个人设置和存档关联。命令行可用 <code>sdv reinstall 12369</code> 或 <code>sdv reinstall --all</code>。</dd></div>
 <div><dt>模组更新和回滚会影响什么？</dt>
 <dd>「模组更新」可自动检查并准备更新，等你确认后才应用到当前配置并同步仓库。回滚需要仓库中仍有对应旧包，模组设置会恢复默认值，农场进度保持不变。可在「存档管理」→「备份目录」找备份。</dd></div>
+<div><dt>如何更新 FarmMods 本身？</dt>
+<dd>安装版和完整便携版会在启动时检查 GitHub 正式版。点「立即更新」即可下载、校验、升级并重启管理器。选「稍后」后可在「设置」里继续。升级保留配置、仓库和存档。Windows 可能要求确认。</dd></div>
 </dl>
 <div class="box"><b>升级与备份</b>　在「设置」点「检查管理器更新」。升级前退出游戏和管理器，备份存档与数据目录。安装版数据默认在 <code>%LocalAppData%\FarmMods</code>，便携版在程序旁的 <code>local</code>。自定义的 Profile 和仓库目录也要保留。</div>
 <p class="sub">完整功能说明请查看程序目录里的 README.md。导入后可点击「内置参考清单」查阅模组说明。</p>

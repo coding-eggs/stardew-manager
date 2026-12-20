@@ -125,6 +125,90 @@ class Updating(unittest.TestCase):
         e=self.m.lib.items['3213']
         fake.objects[PREFIX+repo.blob_key(e)]=((self.m.cache.seed/e['key']).read_bytes(),{'x-amz-meta-sha256':e['sha256']})
 
+    def register_revision(self,revision='7.3.0.1+zh',file_id=None,**component):
+        self.make_package(**{'ver':'7.3',**component})
+        old=self.m.lib.items['2736']
+        pin=dict(version=revision,updateFileId=old['fileId'] if file_id is None else file_id,
+                 updateSource='S3',key=repo.blob_key(self.new),fileName=self.archive.name,
+                 bytes=self.new['bytes'],sha256=self.new['sha256'])
+        folder=Path(self.m.cache.storage.folder)
+        repo.put_archive(self.m.cache,{**old,**pin},self.archive)
+        record=dict(base=old['sha256'],versions=[pin])
+        (folder/INDEX).write_text(json.dumps(dict(format=1,packages={'2736':record})))
+        return pin
+
+    def test_registered_zh_revision_can_apply_and_roll_back(self):
+        pin=self.register_revision()
+        m=self.m
+        report=inspect_profile(m,'一个',Sources(m.cache,False))
+        self.assertEqual([x.key for x in report.ready],['2736'])
+        self.assertIn('汉化修订',report.ready[0].reason)
+        self.assertEqual(m.release('一个'),self.old)
+        apply_report(m,report)
+        self.assertEqual(m.current('一个')['hashes']['2736'],pin['sha256'])
+        self.assertFalse(inspect_profile(m,'一个',Sources(m.cache,False)).changes)
+        self.assertEqual((m.release('一个')/'Mods/2736/MovementSpeed/config.json').read_text(),'{"Speed":4}')
+        m.rollback('一个')
+        self.assertEqual(m.current('一个')['packages']['2736'],'7.3')
+
+    def test_zh_revision_requires_approval_and_same_upstream(self):
+        self.make_package(ver='7.3')
+        self.new.update(fileId=self.m.lib.items['2736']['fileId'],version='7.3.0.1+zh')
+        self.assertIn('组件版本均未提升',self.scan().changes[0].reason)
+        for opts in [dict(revision='7.3.0.1'),dict(revision='7.4.0.1+zh'),dict(file_id=123456)]:
+            with self.subTest(**opts):
+                self.register_revision(**opts)
+                report=inspect_profile(self.m,'一个',Sources(self.m.cache,False))
+                self.assertFalse(report.ready)
+                self.assertIn('组件版本均未提升',report.changes[0].reason)
+
+    def test_s3_zh_revision_reuses_published_default_without_changing_history(self):
+        from tests.test_repository import FakeS3
+        m=self.m
+        pin=self.register_revision()
+        history=load_history(m.cache)
+        fake=FakeS3()
+        self.add_dependency(fake)
+        base=m.lib.items['2736']
+        fake.objects[PREFIX+base['key']]=((m.cache.seed/base['key']).read_bytes(),{'x-amz-meta-sha256':base['sha256']})
+        fake.objects[PREFIX+INDEX]=(json.dumps(history).encode(),{})
+        fake.objects[PREFIX+pin['key']]=(self.archive.read_bytes(),{'x-amz-meta-sha256':pin['sha256']})
+        repo.configure(m,repo.Storage('s3',str(self.home/'repository'),'https://s3.example.com','test-bucket'))
+        m.cache.remote=fake
+        m.cache.seed=None
+        sources=Sources(m.cache,False)
+        report=inspect_profile(m,'一个',sources)
+        self.assertEqual(len(report.ready),1)
+        self.assertEqual(sources.history,history)
+        apply_report(m,report)
+        self.assertEqual(m.current('一个')['packages']['2736'],pin['version'])
+        self.assertEqual(load_history(m.cache,refresh=True),history)
+        self.assertFalse(fake.writes)
+
+    def test_zh_revision_keeps_integrity_and_compatibility_checks(self):
+        for opts,error in [({'ver':'7.2'},'降级'),({'uid':'wrong'},'UniqueID'),
+                           ({'api':'9.0'},'SMAPI'),({'minimum':'9.0'},'stardewhack')]:
+            with self.subTest(**opts):
+                self.register_revision(**opts)
+                report=inspect_profile(self.m,'一个',Sources(self.m.cache,False))
+                self.assertEqual(report.changes[0].status,'已拦截')
+                self.assertIn(error,report.changes[0].reason)
+        pin=self.register_revision()
+        (Path(self.m.cache.storage.folder)/pin['key']).write_bytes(b'x'*pin['bytes'])
+        report=inspect_profile(self.m,'一个',Sources(self.m.cache,False))
+        self.assertIn('SHA-256',report.changes[0].reason)
+        self.assertFalse(report.ready)
+
+    def test_withdrawn_zh_revision_cannot_be_republished_by_confirmation(self):
+        self.register_revision()
+        report=inspect_profile(self.m,'一个',Sources(self.m.cache,False))
+        self.assertTrue(report.ready)
+        index=Path(self.m.cache.storage.folder)/INDEX
+        index.write_text('{"format":1,"packages":{}}')
+        with self.assertRaisesRegex(Problem,'汉化修订'):apply_report(self.m,report)
+        self.assertEqual(self.m.release('一个'),self.old)
+        self.assertFalse(load_history(self.m.cache)['packages'])
+
     def test_prepare_never_changes_profile_and_apply_persists_with_rollback(self):
         m=self.m
         report=self.scan()

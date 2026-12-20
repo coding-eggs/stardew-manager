@@ -7,6 +7,7 @@ import time
 from compatibility import Runtime, check_requirements, components, version
 from manager import Problem, apply_translation, io_path, manifest, read, token, unpack, write
 from update_sources import Sources
+from versions import approved_zh_revision
 
 
 @dataclass(frozen=True)
@@ -40,6 +41,7 @@ class Change:
     reason:str=''
     pin:dict=field(default_factory=dict)
     prepared:object=field(default=None,repr=False,compare=False)
+    zh_revision:dict=field(default_factory=dict,repr=False)
 
 
 @dataclass
@@ -72,7 +74,7 @@ class Report:
         return f'已检查 {self.count} 个包，{state}。'+('部分来源不可用。' if self.issues else '')
 
 
-def _read_archive(change,old,archive,temp,live,plan):
+def _read_archive(change,old,archive,temp,live,plan,history):
     folder=temp/change.key
     if old['group']!='zh-CN':
         if any(z.get('targetFileId')==old.get('fileId') and z.get('targetSha256') and
@@ -98,7 +100,10 @@ def _read_archive(change,old,archive,temp,live,plan):
         if not a or not b or b<a:raise Problem('组件版本不明确或降级 '+uid)
         if b>a:upgraded=True
     if not upgraded:
-        raise Problem('安装包已变化，但所有组件版本均未提升，请到原下载页核对版本说明。')
+        if not approved_zh_revision(history,plan.library.items[change.key],old,change.pin):
+            raise Problem('安装包已变化，但所有组件版本均未提升，请到原下载页核对版本说明。')
+        # Retain the exact approved record before adding inferred dependencies.
+        change.zh_revision=change.pin.copy()
     # Nexus metadata does not describe SMAPI dependencies. Preserve requirements
     # observed in the verified update so later Profiles can reconstruct its graph.
     owners={c['uniqueId'].casefold():e['modId'] for e in plan.packages if e['group']!='optional'
@@ -190,6 +195,8 @@ def inspect_profile(m,name,sources,prepare=True,progress=lambda _:None,cancel=la
                 if not pin:continue
                 item.new=pin['version']
                 item.source=pin['updateSource']
+                # Preparing one Profile must not mutate the shared repository record.
+                pin=pin.copy()
                 item.pin=pin
                 if not prepare:
                     item.status='发现新版'
@@ -203,10 +210,11 @@ def inspect_profile(m,name,sources,prepare=True,progress=lambda _:None,cancel=la
                     prepared=sources.obtain(old,pin)
                     # Nexus and some GitHub releases only provide a digest after download.
                     if pin['sha256']==old['sha256']:continue
-                    selected[k]=_read_archive(item,old,prepared.path,temp,live,plan)
+                    selected[k]=_read_archive(item,old,prepared.path,temp,live,plan,sources.history)
                     item.prepared=prepared
                     item.status='待应用'
                     notes=['已核对前置、组件与 SMAPI 版本要求']
+                    if item.zh_revision:notes.insert(0,'仓库汉化修订已校验，组件版本不变')
                     if old['group'] in ('expansion','optional'):notes.append('地图和剧情变化请先核对作者说明')
                     if old['group']=='zh-CN' or old.get('translationFileIds'):notes.append('仅检查中文资源路径，译文覆盖率需进游戏确认')
                     if item.source=='S3':notes.append('按当前仓库清单校验 SHA-256')

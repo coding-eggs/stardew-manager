@@ -145,6 +145,67 @@ class SettingsTests(unittest.TestCase):
         self.assertTrue(dialog.submit_btn.instate(['disabled']))
         dialog.cancel_btn.invoke()
 
+    def test_startup_check_shared_with_settings_and_deferred_install(self):
+        self.mock('app_updates.supported',return_value=True)
+        check=self.mock('app_updates.start_check')
+        install=self.mock('app_updates.install',side_effect=OSError('network'))
+        self.ui.app_ticket=object()
+        dialog=self.ui.settings_dialog()
+        check.assert_not_called()
+        self.ui.events.put(('app-release',(self.ui.app_ticket,'v99.0.0','')))
+        self.wait_release(dialog)
+        self.assertEqual(dialog.release_btn.cget('text'),'立即更新')
+        self.assertEqual(self.ui.app_banner.winfo_manager(),'pack')
+        dialog.switch.invoke()
+        dialog.release_btn.invoke()
+        self.assertIs(self.ui.profile_dialog,dialog)
+        dialog.close()
+        self.ui.hide_app_update()
+        self.assertFalse(self.ui.app_banner.winfo_manager())
+        install.assert_not_called()
+        dialog=self.ui.settings_dialog()
+        dialog.release_btn.invoke()
+        deadline=time.monotonic()+4
+        while self.ui.busy and time.monotonic()<deadline:
+            self.root.update()
+            time.sleep(.01)
+        self.assertFalse(self.ui.busy)
+        self.assertIsNone(self.ui.profile_dialog)
+        self.popup.assert_called_once()
+        install.assert_called_once()
+        self.assertEqual(install.call_args.args[0],'v99.0.0')
+        self.write.assert_not_called()
+
+    def test_banner_protects_unapplied_profile_edits(self):
+        install=self.mock('app_updates.install')
+        info=self.mock('tkinter.messagebox.showinfo')
+        self.ui.show_app_update('v99.0.0')
+        self.ui.zh.set(not self.ui.zh.get())
+        self.ui.app_install_btn.invoke()
+        info.assert_called_once()
+        install.assert_not_called()
+
+    def test_banner_restarts_only_after_install_handoff(self):
+        def handoff(tag,report,cancelled,before_install):
+            report('正在校验更新包…')
+            before_install()
+            self.assertFalse(cancelled())
+        self.mock('app_updates.install',side_effect=handoff)
+        self.ui.show_app_update('v99.0.0')
+        with patch.object(self.root,'destroy') as close:
+            self.ui.app_install_btn.invoke()
+            dialog=self.ui.profile_dialog
+            self.assertTrue(self.ui.busy)
+            close.assert_not_called()
+            deadline=time.monotonic()+4
+            while not close.called and time.monotonic()<deadline:
+                self.root.update()
+                time.sleep(.01)
+            close.assert_called_once()
+            self.assertTrue(dialog.installing)
+            self.assertTrue(dialog.cancel_btn.instate(['disabled']))
+        self.popup.assert_not_called()
+
     def test_change_login_without_profile_operations(self):
         with patch.object(self.m,'set_profile_folder') as move:
             for initial in (False,True):

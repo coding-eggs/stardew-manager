@@ -97,6 +97,18 @@ def latest(history,e):
     return pin if old and version(pin['version'])>old else None
 
 
+def approved_zh_revision(history,base,installed,pin):
+    """A fourth-component +zh revision of the same file, approved in versions.json."""
+    if not history or pin.get('updateSource')!='S3' or not pin['version'].endswith('+zh'):
+        return False
+    file_id=installed.get('updateFileId',installed.get('fileId'))
+    if not file_id or pin.get('updateFileId')!=file_id:return False
+    record=history['packages'].get(token(base))
+    if not record or record['base']!=base['sha256'] or latest(history,installed)!=pin:return False
+    # latest already requires a strictly newer package and a different SHA-256.
+    return version(pin['version'])[:3]==version(installed['version'])[:3]
+
+
 def history_options(history,base):
     """Return approved pins newest first. None means the original catalog entry."""
     record=history['packages'].get(token(base))
@@ -200,7 +212,7 @@ def check_recovery(m,saved,data,delta,mods,publishing,offline):
     return verified
 
 
-def publish(m,old,plan,sources,keys,*,verified=()):
+def publish(m,old,plan,sources,keys,*,verified=(),zh_revisions=None):
     """Publish verified archives before making the batch visible to new installs."""
     check_storage(m)
     cache=m.cache
@@ -225,13 +237,22 @@ def publish(m,old,plan,sources,keys,*,verified=()):
         batch[k]=(bases[k]['sha256'],previous,pin)
     if custom:
         publish_index(cache,[e for e in extra_rows(m.home,cache.storage) if token(e) in custom])
+
+    def merge_current(doc):
+        # Check again under the local lock or on each S3 conditional-write retry.
+        if zh_revisions:_validate(doc)
+        for k,pin in (zh_revisions or {}).items():
+            if not approved_zh_revision(doc,bases[k],before[k],pin):
+                raise Problem('仓库汉化修订已变化，请重新检查更新。')
+        return _merge(doc,batch)
+
     if cache.storage.s3:
-        data=publish_remote(cache,INDEX,dict(format=1,packages={}),lambda doc:_merge(doc,batch))
+        data=publish_remote(cache,INDEX,dict(format=1,packages={}),merge_current)
         _mirror(cache,data)
     else:
         folder=Path(cache.storage.folder)
         with locked(folder) if folder!=m.home else nullcontext():
-            data=_merge(load_history(cache),batch)
+            data=merge_current(load_history(cache))
             if len(json.dumps(data,ensure_ascii=False,indent=2).encode())>LIMIT:
                 raise Problem('仓库版本清单过大。')
             write(_path(cache),data)

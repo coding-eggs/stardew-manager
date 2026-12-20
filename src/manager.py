@@ -430,6 +430,11 @@ def fix_nora_map(entry,folder,hashes=None):
     old=b'"Tori and Nora\'s House"'
     if raw.count(old)!=3:return False
     fixed=raw.replace(old,b'"{{i18n:MiniMap.House.Name}}"')
+    replace_content(path,fixed)
+    if hashes is not None:hashes[NORA_MAP]=hashlib.sha256(fixed).hexdigest()
+    return True
+
+def replace_content(path,fixed):
     # Incremental staging may share a hard link with the active release.
     tmp=path.with_name('.'+uuid.uuid4().hex+'.tmp')
     try:
@@ -437,7 +442,36 @@ def fix_nora_map(entry,folder,hashes=None):
         os.replace(tmp,path)
     finally:
         tmp.unlink(missing_ok=True)
-    if hashes is not None:hashes[NORA_MAP]=hashlib.sha256(fixed).hexdigest()
+
+POLY_CONTENT = 'PolyamorySweet/[CP] Polyamory Sweet/content.json'
+POLY_ORIGINAL = '9b8b79da0fa036276a3397df70de7217241e4456c1c7be5781e13552ddb70d6f'
+POLY_FLOWERS = {
+    'AineFlower': ('安雅花', '相传这种花最早盛开在爱尔兰的安雅湖畔，得名于掌管夏日、爱情与情欲的女神安雅。送给配偶，可让对方主要负责照料家庭。也可以送给心爱的人。'),
+    'AineFlowerSeeds': ('安雅花种子', '春、夏、秋三季均可播种，9天成熟。相传安雅花会在花舞节当天盛开。'),
+    'AphroditeFlower': ('阿芙洛狄忒花', '以掌管爱情、情欲与战争的女神阿芙洛狄忒命名。送给心爱的人，表达想和对方一起养育孩子的心愿。'),
+    'AphroditeFlowerSeeds': ('阿芙洛狄忒花种子', '像爱情一样，四季都能生长。播种后6天成熟。'),
+}
+
+def fix_poly_flowers(entry,folder,hashes,chinese):
+    """Overlay only Chinese display fields on the known 1.6.1 content pack."""
+    if entry.get('modId')!=20599 or entry.get('fileId')!=173541:return False
+    path=folder/POLY_CONTENT
+    if not path.is_file() or is_link(path) or path.resolve()!=path.absolute():return False
+    raw=path.read_bytes()
+    # The last array is Changes. Keep the pack's JSON comments and trailing commas.
+    before,end,after=raw.rpartition(b']')
+    if not end:return False
+    fields={'ApryllForever.CPPolyamorySweet_'+key:dict(DisplayName=name,Description=desc)
+            for key,(name,desc) in POLY_FLOWERS.items()}
+    patch=dict(Action='EditData',Target='Data/Objects',When={'Language':'zh'},Fields=fields)
+    extra=b',\r\n    '+json.dumps(patch,ensure_ascii=False).encode('utf-8')+b'\r\n  '
+    before=before.removesuffix(extra)
+    original=before+end+after
+    if hashlib.sha256(original).hexdigest()!=POLY_ORIGINAL:return False
+    fixed=before+extra+end+after if chinese else original
+    if fixed==raw:return False
+    replace_content(path,fixed)
+    hashes[POLY_CONTENT]=hashlib.sha256(fixed).hexdigest()
     return True
 
 def translation_inputs(z,source):
@@ -942,6 +976,7 @@ class Manager:
                     extract(e,mods/k)
                     delta.record_package(e,mods/k)
                 fix_nora_map(e,mods/k,delta.packages[k]['files'])
+                fix_poly_flowers(e,mods/k,delta.packages[k]['files'],plan.chinese)
                 components[k]=[m.parent for m in (mods/k).rglob('manifest.json')]
             for foldername in ('SaveBackup','ConsoleCommands'):
                 if self.game is None:break
@@ -1005,7 +1040,8 @@ class Manager:
                 for line in self.saves.warnings(name,data['packages']):self.log('存档提醒  '+line)
             if confirmed is not None:
                 self.log('正在同步更新到'+self.cache.storage.label+'…')
-                try:publish(self,before,plan,sources,keys,verified=verified)
+                revisions={item.key:item.zh_revision for item in confirmed.ready if item.zh_revision}
+                try:publish(self,before,plan,sources,keys,verified=verified,zh_revisions=revisions)
                 except (OSError,Problem) as exc:
                     raise Problem('同步仓库失败，当前 Profile 保持原版本。'+str(exc)) from exc
             if state:self.saves._check_account(owner_id)

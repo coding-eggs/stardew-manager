@@ -147,6 +147,16 @@ try {
     Assert-TestPath "$original;$bin" 'ExpandString'
     Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq ('"{0}"' -f $exe)) 'Upgrade lost startup preference.'
     Assert-InstallerTest ([IO.File]::ReadAllText($migrated) -ceq $owner) 'Upgrade changed imported data.'
+    # The in-app path should preserve preferences even when Inno has no
+    # previous-task registry in this isolated build.
+    $marker = Join-Path $app 'farmmods.install'
+    [IO.File]::WriteAllText($marker, '1.0.0')
+    Invoke-TestSetup 'app-update' '/FARMMODSUPDATE=1.0.0 /NOCLOSEAPPLICATIONS'
+    Assert-InstallerTest ([IO.File]::ReadAllText($marker).Trim() -ceq $version) 'App update did not install the new version.'
+    Assert-TestPath "$original;$bin" 'ExpandString'
+    Assert-InstallerTest ([IO.File]::ReadAllText($modernProfile) -ceq $newHook) 'App update changed completion.'
+    Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq ('"{0}"' -f $exe)) 'App update changed startup.'
+    Assert-InstallerTest ([IO.File]::ReadAllText($migrated) -ceq $owner) 'App update changed user data.'
     Set-TestValue 'Environment' 'Path' "$original;$bin;AfterInstall" 'ExpandString'
     Invoke-TestSetup 'uninstall' -Remove
     Assert-InstallerTest ([Convert]::ToBase64String([IO.File]::ReadAllBytes($legacyProfile)) -ceq $originalProfile) 'Uninstall changed the original profile.'
@@ -173,6 +183,10 @@ try {
     foreach ($path in $linkPaths) { Assert-InstallerTest (-not (Test-Path -LiteralPath $path)) 'Ignored /NOICONS.' }
     Assert-InstallerTest ((Get-TestValue $extKey) -ceq 'Other.Pack') 'Replaced a different default.'
     Assert-InstallerTest ((Get-TestValue $runKey 'FarmMods') -ceq 'Other.exe') 'Replaced a different startup command.'
+    Invoke-TestSetup 'app-update-existing' "/FARMMODSUPDATE=$version /NOCLOSEAPPLICATIONS"
+    foreach ($path in $linkPaths) { Assert-InstallerTest (-not (Test-Path -LiteralPath $path)) 'App update added icons.' }
+    Assert-InstallerTest (-not (Test-Path -LiteralPath $modernProfile)) 'App update enabled completion.'
+    Assert-TestPath $existing 'String'
     Invoke-TestSetup 'existing-uninstall' -Remove
     Assert-TestPath $existing 'String'
     Assert-InstallerTest ((Get-TestValue $extKey) -ceq 'Other.Pack') 'Removed a different default.'

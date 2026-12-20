@@ -86,11 +86,16 @@ Name: "importportable"; Description: "从便携版导入数据，保留原目录
 Source: "{#StageDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
 [Icons]
-Name: "{#DesktopDir}\FarmMods"; Filename: "{app}\FarmMods.exe"; IconFilename: "{app}\FarmMods.exe"; IconIndex: 0; WorkingDir: "{app}"; Tasks: desktopicon; Check: not WizardNoIcons
-Name: "{#StartDir}\FarmMods"; Filename: "{app}\FarmMods.exe"; IconFilename: "{app}\FarmMods.exe"; IconIndex: 0; WorkingDir: "{app}"; Tasks: startmenu; Check: not WizardNoIcons
+Name: "{#DesktopDir}\FarmMods"; Filename: "{app}\FarmMods.exe"; IconFilename: "{app}\FarmMods.exe"; IconIndex: 0; WorkingDir: "{app}"; Tasks: desktopicon; Check: (not WizardNoIcons) and (not IsAppUpdate)
+Name: "{#StartDir}\FarmMods"; Filename: "{app}\FarmMods.exe"; IconFilename: "{app}\FarmMods.exe"; IconIndex: 0; WorkingDir: "{app}"; Tasks: startmenu; Check: (not WizardNoIcons) and (not IsAppUpdate)
 
 [Run]
 Filename: "{app}\FarmMods.exe"; Description: "启动 FarmMods"; Flags: postinstall skipifsilent nowait unchecked; Check: CanLaunch
+#ifdef TestRoot
+Filename: "{app}\bin\sdv.exe"; Parameters: "--version"; Flags: runhidden waituntilterminated; Check: IsAppUpdate
+#else
+Filename: "{app}\FarmMods.exe"; WorkingDir: "{app}"; Flags: nowait; Check: IsAppUpdate
+#endif
 
 [Code]
 const
@@ -106,6 +111,11 @@ const
 var
   ImportPage: TInputDirWizardPage;
   ImportFailed, TasksShown: Boolean;
+
+function IsAppUpdate: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:FARMMODSUPDATE|}') <> '');
+end;
 
 function AppCommand: String;
 begin
@@ -291,6 +301,38 @@ begin
   Result := (PageID = ImportPage.ID) and not WizardIsTaskSelected('importportable');
 end;
 
+function ReadyToReplace(Path: String): Boolean;
+var
+  Stream: TFileStream;
+begin
+  try
+    Stream := TFileStream.Create(Path, fmOpenReadWrite or fmShareExclusive);
+    Stream.Free;
+    Result := True;
+  except
+    Result := False;
+  end;
+end;
+
+function CheckAppUpdate(Folder: String): String;
+var
+  Marker: AnsiString;
+  Attempt: Integer;
+begin
+  Result := '原安装记录已变化，请重新打开 FarmMods 检查更新。';
+  if not LoadStringFromFile(Folder + '\farmmods.install', Marker) then Exit;
+  if Trim(String(Marker)) <> ExpandConstant('{param:FARMMODSUPDATE|}') then Exit;
+  Result := '程序仍被占用，请关闭其他 FarmMods 和 sdv 窗口后重试。';
+  for Attempt := 1 to 100 do begin
+    if ReadyToReplace(Folder + '\FarmMods.exe') and
+       ReadyToReplace(Folder + '\bin\sdv.exe') then begin
+      Result := '';
+      Exit;
+    end;
+    Sleep(150);
+  end;
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Folder, Source, DataDir: String;
@@ -303,6 +345,8 @@ begin
   else if DirExists(Folder + '\local') or
       (FileExists(Folder + '\FarmMods.exe') and not FileExists(Folder + '\farmmods.install')) then
     Result := '该目录已有其他版本或便携版数据，请选择独立的安装目录。'
+  else if IsAppUpdate then
+    Result := CheckAppUpdate(Folder)
   else if WizardIsTaskSelected('addpath') and (Pos(';', Folder) > 0) then
     Result := '要将 sdv 添加到 PATH，请使用不含分号的安装目录。'
   else if WizardIsTaskSelected('importportable') then begin
@@ -360,7 +404,7 @@ end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  if CurStep <> ssPostInstall then Exit;
+  if (CurStep <> ssPostInstall) or IsAppUpdate then Exit;
   if WizardIsTaskSelected('addpath') then begin
     if not AddUserPath then Warn('无法设置用户 PATH。仍可从安装目录的 bin 文件夹运行 sdv.exe。');
   end else RemoveOwnedPath;

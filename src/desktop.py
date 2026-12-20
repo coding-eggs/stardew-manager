@@ -6,6 +6,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from profile_dialog import ProfileDialog, sprout
 import webbrowser
+import app_updates
 from manager import APP, IncompleteInstall, Manager, Problem, NO_AUTO, NO_INSTALL, SEED, token
 from mod_tree import ModTree, translation_source
 from repository import available_packages
@@ -81,6 +82,8 @@ class Window:
         self.stats=tk.StringVar()
         self.current_key=None
         self.buttons=[]
+        self.app_ticket=self.app_tag=None
+        self.app_dismissed=False
         from update_window import UpdateChecks
         self.updates=UpdateChecks(self,automatic=manager is None)
         self.style()
@@ -96,6 +99,10 @@ class Window:
         root.bind('<Configure>',self.monitor_changed,add='+')
         self.poll_job=root.after(100,self.poll)
         root.bind('<Destroy>',self.cancel_timers,add='+')
+        if manager is None and app_updates.supported():
+            self.app_ticket=object()
+            app_updates.start_check(self.events,self.app_ticket)
+            root.after(5000,app_updates.cleanup)
 
     def cancel_timers(self,event):
         if event.widget is self.root:
@@ -201,8 +208,17 @@ class Window:
         self.repo_btn=self.button(bar,self.repo_label(),self.warehouse,side='right',padx=(0,px(9)))
         self.pane=pane=ttk.Frame(root,padding=(px(17),px(12)))
         pane.pack(fill='both',expand=True)
+        self.app_banner=tk.Frame(pane,bg='#deeee2',padx=px(12),pady=px(5))
+        self.app_notice=tk.Label(self.app_banner,bg='#deeee2',fg=INK,font=self.font(14))
+        self.app_notice.pack(side='left')
+        self.button(self.app_banner,'稍后',self.hide_app_update,side='right',padx=(px(8),0))
+        self.app_install_btn=self.button(self.app_banner,'立即更新',self.install_app,True,side='right')
+        self.button(self.app_banner,'发布说明 ↗',lambda:webbrowser.open(f'{app_updates.RELEASES}/tag/{self.app_tag}'),
+                    side='right',padx=px(8))
         row=ttk.Frame(pane)
+        self.launch_row=row
         row.pack(fill='x')
+        self.show_app_update(self.app_tag)
         ttk.Label(row,text='启动方式  ',font=self.font(15,'bold')).pack(side='left')
         self.profiles=ttk.Combobox(row,font=self.font(15),textvariable=self.name,state='readonly',width=18)
         self.profiles.pack(side='left',padx=(px(0),px(7)))
@@ -683,9 +699,16 @@ class Window:
                         self.set_stock(stock,message)
                         self.render()
                         if hasattr(self.profile_dialog,'estimate'):self.profile_dialog.estimate()
+                elif event=='app-installing':
+                    if hasattr(self.profile_dialog,'begin_install'):
+                        self.profile_dialog.begin_install()
+                        value.set()
                 elif event=='app-release':
                     ticket,tag,error=value
-                    if getattr(self.profile_dialog,'release_ticket',None) is ticket:
+                    if ticket is self.app_ticket and ticket is not None:
+                        self.app_ticket=None
+                        if tag:self.show_app_update(tag)
+                    if ticket is not None and getattr(self.profile_dialog,'release_ticket',None) is ticket:
                         self.profile_dialog.release_result(tag,error)
                 elif event.startswith('update-'):self.updates.receive(event,value)
                 elif event=='done':
@@ -704,6 +727,26 @@ class Window:
     def presets(self):
         from preset_window import PresetWindow
         return PresetWindow(self)
+
+    def hide_app_update(self):
+        self.app_dismissed=True
+        self.app_banner.pack_forget()
+
+    def show_app_update(self,tag):
+        self.app_tag=tag
+        if not tag or self.app_dismissed:
+            self.app_banner.pack_forget()
+            return
+        self.app_notice.configure(text=f'FarmMods {tag} 可用　校验后自动安装并重启管理器')
+        self.app_banner.pack(fill='x',before=self.launch_row,pady=(0,self.px(9)))
+
+    def install_app(self):
+        from settings_window import InstallProgress
+        if self.busy or self.profile_dialog or not self.app_tag:return
+        if self.edited():
+            messagebox.showinfo('还有未应用的选择','请先应用或撤销当前 Profile 的更改，再更新管理器。')
+            return
+        InstallProgress(self,self.app_tag)
 
     def settings_dialog(self):
         from settings_window import SettingsWindow

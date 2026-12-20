@@ -1,6 +1,7 @@
 """FarmMods application settings. Editing the form never changes the system."""
 import os
 from pathlib import Path
+import threading
 import tkinter as tk
 from tkinter import filedialog, ttk
 import webbrowser
@@ -9,6 +10,59 @@ import app_updates
 from app_version import VERSION
 import startup
 from profile_dialog import Modal, dialog_styles, WHITE, INK, GREEN, MUTED, RED
+
+
+class InstallProgress(Modal):
+    def __init__(self,ui,tag):
+        super().__init__(ui,'正在更新 FarmMods',f'v{VERSION}  →  {tag}　完成后将自动重启管理器。',444)
+        self.cancel=threading.Event()
+        self.installing=False
+        self.saving=True
+        px=ui.px
+        style=dialog_styles(ui)
+        tk.Label(self.panel,textvariable=ui.status,bg=WHITE,fg=INK,font=ui.font(15),
+                 wraplength=px(440),justify='left').pack(anchor='w',pady=px(20))
+        self.cancel_btn=ttk.Button(self.panel,text='取消下载',style=style+'Cancel.TButton',command=self.close)
+        self.cancel_btn.pack(side='right')
+        self.present(self.cancel_btn)
+        events,cancel=ui.events,self.cancel
+        if ui.updates.running:ui.updates.stop()
+        def before_install():
+            ready=threading.Event()
+            events.put(('app-installing',ready))
+            if not ready.wait(15):
+                raise app_updates.Problem('管理器未响应，本次更新已停止。')
+        def run():
+            try:
+                app_updates.install(tag,lambda text:events.put(('log',text)),cancel.is_set,before_install)
+            except app_updates.Problem:raise
+            except PermissionError:
+                raise app_updates.Problem('程序目录不可写或文件被占用。请关闭其他 FarmMods 和 sdv 后重试。') from None
+            except Exception as exc:
+                raise app_updates.Problem(f'下载或启动更新失败（{type(exc).__name__}）。请重试或查看发布说明。') from None
+        def failed(text):
+            self.win.destroy()
+            ui.status.set(text[:55])
+            if not cancel.is_set():
+                from tkinter import messagebox
+                messagebox.showerror('管理器更新未完成',text,parent=ui.root)
+        ui.work(run,lambda:ui.root.after_idle(ui.root.destroy),failed)
+        ui.status.set('正在核对 GitHub 正式版…')
+
+    def begin_install(self):
+        if self.cancel.is_set():return
+        self.installing=True
+        self.dismiss.configure(state='disabled')
+        self.cancel_btn.configure(text='正在安装…',state='disabled')
+
+    def close(self):
+        if self.installing:return 'break'
+        self.cancel.set()
+        self.cancel_btn.configure(text='正在取消…',state='disabled')
+        return 'break'
+
+    def enter(self,event):
+        return self.close()
 
 
 def switch_image(ui,on):
@@ -117,27 +171,39 @@ class SettingsWindow(Modal):
         self.cancel_btn.pack(side='right',padx=(0,px(10)))
         self.reset_btn=link(self.actions,'恢复默认位置',lambda:self.choose(self.default))
         self.changed()
+        if ui.app_tag:self.release_result(ui.app_tag,'')
+        elif ui.app_ticket is not None:self.check_release()
         self.present(self.browse_btn)
 
     def check_release(self):
         if self.saving or self.release_ticket is not None:return
         if self.release_tag:
+            if app_updates.supported():
+                if not self.submit_btn.instate(['disabled']):
+                    self.message('请先保存设置或取消修改，再更新管理器。')
+                    return
+                self.close()
+                self.ui.install_app()
+                return
             # Never follow a URL from the release payload.
             try:opened=webbrowser.open(f'{app_updates.RELEASES}/tag/{self.release_tag}')
             except (OSError,webbrowser.Error):opened=False
             if not opened:self.release_note.configure(text='无法打开浏览器',fg=RED)
             return
-        self.release_ticket=object()
+        self.release_ticket=self.ui.app_ticket or object()
         self.release_btn.configure(state='disabled',text='检查中…')
         self.release_note.configure(text='正在查询 GitHub',fg=MUTED)
-        app_updates.start_check(self.ui.events,self.release_ticket)
+        if self.ui.app_ticket is None:app_updates.start_check(self.ui.events,self.release_ticket)
 
     def release_result(self,tag,error):
         self.release_ticket=None
         self.release_tag=tag
         text=error or ('发现新版 '+tag if tag else '已是最新版本')
         self.release_note.configure(text=text,fg=RED if error else GREEN)
-        self.release_btn.configure(text='查看新版 ↗' if tag else '检查管理器更新',
+        automatic=tag and app_updates.supported()
+        if automatic:self.ui.show_app_update(tag)
+        action='立即更新' if automatic else '查看新版 ↗'
+        self.release_btn.configure(text=action if tag else '检查管理器更新',
                                    state='disabled' if self.saving else 'normal')
 
     def warehouse(self):

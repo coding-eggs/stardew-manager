@@ -16,6 +16,58 @@ class Profiles(unittest.TestCase):
         self.m.create('甲')
         self.lib=self.m.lib
 
+    def test_poly_flowers_only_change_chinese_display_fields(self):
+        folder=Path(self.temp.name)/'flowers'
+        path=folder/sd.POLY_CONTENT
+        path.parent.mkdir(parents=True)
+        original=b'{"Changes":[{"Action":"EditData","Target":"Data/Objects"}]}//end'
+        path.write_bytes(original)
+        entry=self.lib.items['20599']
+        hashes={}
+        self.assertFalse(sd.fix_poly_flowers(entry,folder,hashes,True))
+        with patch.object(sd,'POLY_ORIGINAL',sd.digest(path)):
+            self.assertFalse(sd.fix_poly_flowers(dict(entry,fileId=0),folder,hashes,True))
+            self.assertTrue(sd.fix_poly_flowers(entry,folder,hashes,True))
+            self.assertFalse(sd.fix_poly_flowers(entry,folder,hashes,True))
+            self.assertEqual(hashes[sd.POLY_CONTENT],sd.digest(path))
+            changes=sd.manifest(path)['changes']
+            self.assertEqual(len(changes),2)
+            overlay=changes[-1]
+            self.assertEqual(overlay['When'],{'Language':'zh'})
+            self.assertEqual(overlay['Target'],'Data/Objects')
+            self.assertEqual(overlay['Action'],'EditData')
+            self.assertEqual({f['DisplayName'] for f in overlay['Fields'].values()},
+                             {'安雅花','安雅花种子','阿芙洛狄忒花','阿芙洛狄忒花种子'})
+            for fields in overlay['Fields'].values():
+                self.assertEqual(set(fields),{'DisplayName','Description'})
+                self.assertTrue(fields['Description'])
+            self.assertTrue(sd.fix_poly_flowers(entry,folder,hashes,False))
+            self.assertEqual(path.read_bytes(),original)
+            self.assertEqual(hashes[sd.POLY_CONTENT],sd.digest(path))
+
+    def test_poly_flower_shop_incremental_upgrade(self):
+        import incremental
+        plan=self.lib.plan(['20599'])
+        if not all((sd.SEED/e['key']).is_file() for e in plan.files):
+            self.skipTest('requires local PolyamorySweet archives')
+        with patch.object(sd,'fix_poly_flowers',return_value=False):
+            self.m.apply('甲',plan,offline=True)
+        original=self.m.release('甲')/'Mods/20599'/sd.POLY_CONTENT
+        self.assertEqual(sd.digest(original),sd.POLY_ORIGINAL)
+        changes=sd.manifest(original)['changes']
+        shop={v['ItemId'] for c in changes if c.get('TargetField')==['SeedShop','Items']
+              for v in c['Entries'].values()}
+        with patch.object(sd,'unpack',side_effect=AssertionError('unnecessary download')):
+            for _ in range(2):
+                self.m.apply('甲',plan,offline=True)
+                mods=self.m.release('甲')/'Mods'
+                path=mods/'20599'/sd.POLY_CONTENT
+                updated=sd.manifest(path)['changes']
+                self.assertEqual(updated[:-1],changes)
+                self.assertEqual(set(updated[-1]['Fields']),shop)
+                files=sd.read(mods/incremental.INDEX)['packages']['20599']['files']
+                self.assertEqual(files[sd.POLY_CONTENT],sd.digest(path))
+
     def test_nora_world_map_modes_and_incremental_upgrade(self):
         import incremental
         plan=self.lib.plan(['18176'])
