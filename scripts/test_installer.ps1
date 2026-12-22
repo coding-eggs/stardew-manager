@@ -134,7 +134,13 @@ try {
         Assert-InstallerTest (($LASTEXITCODE -eq 0) -and ($result -eq "FarmMods $version")) 'Unexpected sdv version.'
         $result = & sdv doctor
         Assert-InstallerTest (($LASTEXITCODE -eq 0) -and (($result -join ' ').Contains($dataDir))) 'sdv doctor failed or used another home.'
-        Assert-InstallerTest (($result -join ' ') -match '7-Zip .*RAR5') 'Missing embedded archive runtime.'
+        if ($info.FileMajorPart -ge 2) {
+            $runtime = Join-Path $bin 'data\7zip'
+            Assert-InstallerTest ((Get-FileHash -LiteralPath "$runtime\7z.dll").Hash -eq '500DB9EB17F3C21B729BA41DD02ECFE1823DA05028C7E4BA129084CC74CC364E') 'Unexpected 7z.dll.'
+            Assert-InstallerTest ((Get-FileHash -LiteralPath "$runtime\7z.exe").Hash -eq 'DC0493429FE28136FCB177A0E77C9875CBB3B0BFF5F2F8EEBA4DF302E98CEF76') 'Unexpected 7z.exe.'
+        } else {
+            Assert-InstallerTest (($result -join ' ') -match '7-Zip .*RAR5') 'Missing embedded archive runtime.'
+        }
         Assert-InstallerTest (Test-Path -LiteralPath (Join-Path $app 'ThirdParty\7-Zip\License.txt')) 'Missing 7-Zip notices.'
     } finally {
         $env:Path = $before['Path']

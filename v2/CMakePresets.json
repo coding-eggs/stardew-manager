@@ -1,0 +1,23 @@
+{
+    "version": 5,
+    "configurePresets": [
+        {
+            "name": "vs2026",
+            "displayName": "FarmMods 2 · Visual Studio 2026 x64",
+            "generator": "Visual Studio 18 2026",
+            "architecture": "x64",
+            "toolset": "v145",
+            "binaryDir": "${sourceDir}/../local/vs2026-native",
+            "cacheVariables": {
+                "CMAKE_PREFIX_PATH": "${sourceDir}/../local/Qt/6.8.3/msvc2022_64",
+                "BUILD_TESTING": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "vs2026", "configurePreset": "vs2026", "configuration": "Release", "jobs": 4 }
+    ],
+    "testPresets": [
+        { "name": "vs2026", "configurePreset": "vs2026", "configuration": "Release", "output": { "outputOnFailure": true } }
+    ]
+}
