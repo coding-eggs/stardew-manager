@@ -1,5 +1,6 @@
 #include "preview.h"
 #include "bridge.h"
+#include "rendering.h"
 
 #include <QColor>
 #include <QGuiApplication>
@@ -108,7 +109,8 @@ bool hasSelectionInk(QQuickWindow *window, const QString &key)
     if (!mark) return false;
     const auto center = mark->mapToScene(mark->boundingRect().center());
     const auto frame = window->grabWindow();
-    const auto scale = frame.devicePixelRatio();
+    // A raster grab can return physical pixels with a default image DPR.
+    const auto scale = qreal(frame.width()) / window->width();
     const auto area = QRectF((center - QPointF(6, 6)) * scale, QSizeF(12, 12) * scale).toRect();
     if (frame.isNull() || !frame.rect().contains(area)) return false;
     int ink = 0;
@@ -156,6 +158,8 @@ int main(int argc, char **argv)
     }
     Preview session(nullptr, !live);
     Bridge bridge(&session, live, false, temp.path(), app.arguments().value(2));
+    CHECK(bridge.hardwareAcceleration());
+    configureRendering(bridge.hardwareAcceleration());
     QObject::connect(&bridge, &Bridge::failed, &app,
                      [](const QString &op, const QString &error){ qWarning() << op << error; });
     QQmlApplicationEngine engine;
@@ -168,6 +172,10 @@ int main(int argc, char **argv)
     CHECK(window);
     window->resize(1320, 840);
     CHECK(QTest::qWaitForWindowExposed(window));
+#ifdef Q_OS_WIN
+    if (qEnvironmentVariableIsEmpty("QT_QUICK_BACKEND") && qEnvironmentVariableIsEmpty("QSG_RHI_BACKEND"))
+        CHECK(window->rendererInterface()->graphicsApi() != QSGRendererInterface::Software);
+#endif
     if (live) {
         CHECK(bridge.run("snapshot", {}));
         CHECK(QTest::qWaitFor([&] { return bridge.loaded() && !bridge.busy(); }, 15000));
@@ -175,7 +183,33 @@ int main(int argc, char **argv)
     }
     const auto originalColor = window->color();
     CHECK(!window->property("darkMode").toBool() && luminance(originalColor) > 0.5);
+    if (app.arguments().contains("--hover")) {
+        // Use the offscreen platform so desktop mouse input cannot replace test moves.
+        auto *create = findVisible(window->contentItem(), "newProfile");
+        auto *launch = findVisible(window->contentItem(), "launchButton");
+        CHECK(create && launch);
+        for (int i = 0; i < 16; ++i) {
+            auto *target = (i % 2) ? launch : create;
+            auto *other = (i % 2) ? create : launch;
+            QTest::mouseMove(window, target->mapToScene(target->boundingRect().center()).toPoint());
+            QTest::qWait(25);
+            CHECK(target->property("hovered").toBool() && !other->property("hovered").toBool());
+            CHECK(window->isExposed() && window->color() == originalColor && !session.dirty());
+        }
+        return 0;
+    }
     CHECK(click(window, "settingsButton"));
+    if (live) {
+        WAIT(findVisible(window->contentItem(), "hardwareToggle"));
+        auto *toggle = findVisible(window->contentItem(), "hardwareToggle");
+        CHECK(toggle && toggle->property("text").toString() == "已开启");
+        const auto api = window->rendererInterface()->graphicsApi();
+        CHECK(click(window, "hardwareToggle"));
+        CHECK(!bridge.hardwareAcceleration() && toggle->property("text").toString() == "已关闭");
+        CHECK(window->rendererInterface()->graphicsApi() == api);
+        CHECK(click(window, "hardwareToggle"));
+        CHECK(bridge.preference("hardwareAcceleration", false));
+    }
     CHECK(click(window, "darkModeToggle"));
     WAIT(window->property("darkMode").toBool() && luminance(window->color()) < 0.15);
     WAIT(searchHasDarkContrast(window));

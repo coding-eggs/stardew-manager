@@ -2,9 +2,9 @@
 
 在同一台电脑上玩多座农场，每座农场都可以有自己的模组、版本和存档。**模组下载一次，多个配置共享原包**，切换玩法时无需手动搬动 `Mods` 文件夹。
 
-[**下载安装版**](https://github.com/coding-eggs/stardew-manager/releases/download/v2.0.0/FarmMods-Setup.exe)　·　[下载便携版](https://github.com/coding-eggs/stardew-manager/releases/download/v2.0.0/FarmMods-Portable.zip)　·　[版本说明与 SHA-256](https://github.com/coding-eggs/stardew-manager/releases/tag/v2.0.0)　·　[使用手册](v2/README.md)
+[**下载安装版**](https://github.com/coding-eggs/stardew-manager/releases/download/v2.0.1/FarmMods-Setup.exe)　·　[下载便携版](https://github.com/coding-eggs/stardew-manager/releases/download/v2.0.1/FarmMods-Portable.zip)　·　[版本说明与 SHA-256](https://github.com/coding-eggs/stardew-manager/releases/tag/v2.0.1)　·　[使用手册](v2/README.md)
 
-**Windows 10 / 11 x64**　·　**v2.0.0**　·　C++20 / Qt 6　·　中文界面与命令行　·　[MIT](LICENSE)
+**Windows 10 / 11 x64**　·　**v2.0.1**　·　C++20 / Qt 6　·　中文界面与命令行　·　[MIT](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-detail.png">
@@ -67,13 +67,17 @@ sdv launch --dry-run
 
 `sdv profiles` 列出配置，`sdv list` 查看仓库及当前配置的安装情况。首次从 Nexus 获取文件时，免费账号按提示在浏览器确认下载，命令行可等待下载目录里的原包。用 `sdv --help` 查看全部命令。
 
+## 鼠标悬停时屏幕轻微闪烁怎么办？
+
+v2.0.1 新增「设置 → 界面硬件加速」，默认开启。遇到闪烁时，可以先关闭这个选项并重启 FarmMods。这样只改变管理器的渲染方式，游戏仍可使用显卡加速。若想保留管理器的硬件加速，也可以在 NVIDIA 控制面板中关闭 G-SYNC。FarmMods 不会修改显卡驱动设置。
+
 ## 从 1.x 升级
 
 - **安装版**　先退出游戏和旧版管理器，备份重要存档，再运行新安装包。默认继续使用 `%LOCALAPPDATA%\FarmMods` 中的设置、配置和仓库。
 - **便携版**　手动下载并解压到新目录，保留旧版的 `local` 文件夹。通过「设置 → 在新窗口打开其他数据」选择旧 `local`，或在新程序首次运行前把它完整复制到新程序旁。改用安装版时可以在安装向导中导入旧便携版根目录。
 - **换电脑或 Windows 账号**　请重新配置 Nexus 和 S3 密钥。切勿上传自己的数据目录、存档或密钥。
 
-管理器可在「关于」检查版本，2.0.0 需从发布页手动下载升级。当前 Windows 构建未做代码签名，可能出现 SmartScreen 提示。可用 `Get-FileHash .\FarmMods-Setup.exe -Algorithm SHA256` 与发布页的同名 `.sha256` 文件核对。
+管理器可在「关于」检查版本，2.0.1 需从发布页手动下载升级。当前 Windows 构建未做代码签名，可能出现 SmartScreen 提示。可用 `Get-FileHash .\FarmMods-Setup.exe -Algorithm SHA256` 与发布页的同名 `.sha256` 文件核对。
 
 ## 项目与许可
 

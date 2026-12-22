@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(FarmMods2 VERSION 2.0.0 LANGUAGES CXX)
+project(FarmMods2 VERSION 2.0.1 LANGUAGES CXX)
 add_compile_definitions(FARMMODS_VERSION="${PROJECT_VERSION}")
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -84,6 +84,10 @@ if(BUILD_TESTING)
     target_link_libraries(PreviewUiTests PRIVATE preview_assets farm_data Qt6::Test Qt6::Quick Qt6::QuickControls2 Qt6::Svg)
     add_catalog(PreviewUiTests)
     add_test(NAME PreviewInteractions COMMAND PreviewUiTests)
+    add_test(NAME HoverTransitions COMMAND PreviewUiTests --hover)
+    set_tests_properties(HoverTransitions PROPERTIES TIMEOUT 20
+        ENVIRONMENT "QT_FORCE_STDERR_LOGGING=1;QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=2;QT_QUICK_BACKEND=software"
+        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
     add_dependencies(PreviewUiTests sdv)
     add_test(NAME LiveProfileInteractions COMMAND PreviewUiTests --live "$<TARGET_FILE_DIR:sdv>")
     set_tests_properties(LiveProfileInteractions PROPERTIES TIMEOUT 70

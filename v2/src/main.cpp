@@ -1,5 +1,6 @@
 #include "preview.h"
 #include "bridge.h"
+#include "rendering.h"
 
 #include <QGuiApplication>
 #include <QFileInfo>
@@ -27,6 +28,7 @@ int main(int argc, char *argv[])
     const bool readOnly = args.contains("--read-only") || index > 0;
     Preview session(nullptr, demo);
     Bridge bridge(&session, !demo, readOnly, home > 0 ? args.value(home+1) : QString{});
+    configureRendering(bridge.hardwareAcceleration());
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty("session", &session);
     engine.rootContext()->setContextProperty("bridge", &bridge);

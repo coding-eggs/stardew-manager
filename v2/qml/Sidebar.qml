@@ -116,7 +116,7 @@ Rectangle {
             onClicked:ui.toggleTheme()
         }
     }
-    Entry { id:about; anchors.bottom:meadow.top; text:bridge.live?(bridge.readOnly?"只读模式":"FarmMods  2.0.0"):(ui.narrow?"预览说明":"v2.0  界面预览"); glyph:"info"; onClicked:ui.openPanel("about") }
+    Entry { id:about; anchors.bottom:meadow.top; text:bridge.live?(bridge.readOnly?"只读模式":"FarmMods  2.0.1"):(ui.narrow?"预览说明":"v2.0  界面预览"); glyph:"info"; onClicked:ui.openPanel("about") }
     Image {
         id:meadow
         anchors.bottom:parent.bottom; width:parent.width-1

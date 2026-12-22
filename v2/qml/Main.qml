@@ -6,7 +6,7 @@ import "Style.js" as S
 ApplicationWindow {
     id: win
     visible: true
-    title: "FarmMods  ·  星露谷物语模组管理器  ·  " + (!bridge.live ? "界面预览" : bridge.readOnly ? "只读模式" : "2.0.0")
+    title: "FarmMods  ·  星露谷物语模组管理器  ·  " + (!bridge.live ? "界面预览" : bridge.readOnly ? "只读模式" : "2.0.1")
     width: Math.max(minimumWidth, Math.min(1460, Screen.desktopAvailableWidth-62))
     height: Math.max(minimumHeight, Math.min(902, Screen.desktopAvailableHeight-75))
     minimumWidth: 920; minimumHeight: 580

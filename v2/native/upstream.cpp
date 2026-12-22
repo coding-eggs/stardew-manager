@@ -79,12 +79,12 @@ QJsonDocument request(Context &c, QUrl url, const Keys &hosts, const Str &key = 
         QNetworkRequest req(url);
         req.setTransferTimeout(download ? 60000 : 17000);
         req.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
-        req.setHeader(QNetworkRequest::UserAgentHeader, "FarmMods/2.0.0");
+        req.setHeader(QNetworkRequest::UserAgentHeader, "FarmMods/2.0.1");
         req.setRawHeader("Accept", download ? "application/octet-stream" : "application/json");
         if (!key.isEmpty()) {
             req.setRawHeader("apikey", checked(key).toLatin1());
             req.setRawHeader("application-name", "FarmMods");
-            req.setRawHeader("application-version", "2.0.0");
+            req.setRawHeader("application-version", "2.0.1");
         }
 
         QEventLoop loop;

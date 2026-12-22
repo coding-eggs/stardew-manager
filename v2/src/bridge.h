@@ -29,6 +29,7 @@ public:
     Q_INVOKABLE bool run(const QString &op, QVariantMap params);
     Q_INVOKABLE void cancel();
     Q_INVOKABLE bool preference(const QString &name, bool fallback) const;
+    Q_INVOKABLE bool hardwareAcceleration() const { return preference(QStringLiteral("hardwareAcceleration"), true); }
     Q_INVOKABLE void setPreference(const QString &name, bool value);
     Q_INVOKABLE void applyWindowTheme(QObject *window, bool dark) const;
     Q_INVOKABLE bool openGuide();

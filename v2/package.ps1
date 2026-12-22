@@ -1,13 +1,13 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^FarmModsNative-[a-zA-Z0-9-]+$')]
-    [string]$OutputName = 'FarmModsNative-Release200',
+    [string]$OutputName = 'FarmModsNative-Release201',
     [string]$Crt = 'C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Redist\MSVC\14.52.37025\x64\Microsoft.VC145.CRT',
     [string]$Inno = (Join-Path $PSScriptRoot '..\local\inno-6.7.4'),
     [switch]$TestInstaller
 )
 $ErrorActionPreference = 'Stop'
-$version = '2.0.0'
+$version = '2.0.1'
 $repo = (Resolve-Path -LiteralPath "$PSScriptRoot\..").Path
 $local = "$repo\local"
 $build = "$local\$OutputName"

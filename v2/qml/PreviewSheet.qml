@@ -15,6 +15,7 @@ Popup {
     readonly property bool writable: !waiting && !bridge.readOnly
     readonly property var review: ui.review
     property string warning
+    property bool hardwareAcceleration: bridge.hardwareAcceleration()
     Native.FolderDialog {
         id:chooseHome
         title:"选择已有数据目录（含 repository.json 或 selection.json）"
@@ -265,6 +266,18 @@ Popup {
                     Note {visible:!bridge.live;text:"设置仅在本次预览中生效。小窗口会自动缩短行距。";size:13}
                     Column {
                         visible:bridge.live;width:parent.width;spacing:10
+                        Option {
+                            label:"界面硬件加速"; buttonName:"hardwareToggle"; enabled:popup.writable
+                            enabledOption:popup.hardwareAcceleration
+                            onFlip:{
+                                popup.hardwareAcceleration=!popup.hardwareAcceleration
+                                bridge.setPreference("hardwareAcceleration",popup.hardwareAcceleration)
+                            }
+                        }
+                        Note {
+                            text:"若鼠标悬停时屏幕轻微闪烁，可关闭此选项并重启 FarmMods，或在 NVIDIA 控制面板中关闭 G-SYNC。"
+                            size:13
+                        }
                         Option{label:"登录 Windows 时启动 FarmMods 2";enabled:popup.writable;enabledOption:bridge.autoStart
                             onFlip:if(!bridge.setAutoStart(!bridge.autoStart))ui.problem="未修改启动项，请先检查同名启动项。"}
                         Type{text:"数据目录";strong:true}
@@ -287,7 +300,7 @@ Popup {
                         ActionButton{text:"重新读取配置和仓库";glyph:"history";enabled:!bridge.busy;onClicked:{popup.close();bridge.run("snapshot",{})}}
                     }
                 }
-                Note {visible:popup.kind==="about"&&bridge.live;text:"FarmMods 2.0.0    ·    C++ / Qt 6\n\n桌面端和 sdv 共用原生 C++ 引擎，可直接使用 1.x 的配置和仓库。更新模组需要你确认。\n\nCtrl + F  搜索     Ctrl + N  新建配置\nCtrl + Enter  预览更改"}
+                Note {visible:popup.kind==="about"&&bridge.live;text:"FarmMods 2.0.1    ·    C++ / Qt 6\n\n桌面端和 sdv 共用原生 C++ 引擎，可直接使用 1.x 的配置和仓库。更新模组需要你确认。\n\nCtrl + F  搜索     Ctrl + N  新建配置\nCtrl + Enter  预览更改"}
                 ActionButton {visible:popup.kind==="about"&&bridge.live;text:"打开内置参考清单";glyph:"book";onClicked:if(!bridge.openGuide())ui.problem="请检查程序旁的 index.html 是否完整。"}
                 ActionButton {visible:popup.kind==="about"&&bridge.live;enabled:popup.writable;text:"检查管理器版本";glyph:"history";onClicked:{ui.appRelease="";bridge.run("app.check",{})}}
                 Note {visible:popup.kind==="about"&&!!ui.appRelease; text:ui.appRelease}
